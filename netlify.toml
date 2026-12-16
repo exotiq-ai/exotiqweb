@@ -1,100 +1,75 @@
 [build]
   publish = "dist"
-  # Production runs the full static-prerender pipeline so every public route is
-  # served as crawlable HTML (real content + per-page meta/canonical/JSON-LD)
-  # for search engines and non-JS AI crawlers (GPTBot, ClaudeBot, PerplexityBot).
-  command = "npx playwright install chromium && npm run build:prerendered"
+  command = "npm run build && npm run verify"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
-# --- Prerender validation contexts -----------------------------------------
-# Deploy previews (PRs) and branch deploys run the full static-prerender
-# pipeline so we can confirm crawlable HTML on a live URL before switching
-# production. Chromium is installed for Playwright; if the preview logs report
-# missing shared libraries, change to `--with-deps chromium`.
 [context.deploy-preview]
-  command = "npx playwright install chromium && npm run build:prerendered"
-
-[context.deploy-preview.environment]
-  NODE_VERSION = "20"
+  command = "npm run build && npm run verify"
 
 [context.branch-deploy]
-  command = "npx playwright install chromium && npm run build:prerendered"
+  command = "npm run build && npm run verify"
 
-[context.branch-deploy.environment]
-  NODE_VERSION = "20"
+# Clean canonical redirects for moved or legacy paths
+[[redirects]]
+  from = "/platform"
+  to = "/features"
+  status = 301
 
-# Production prerender is now ACTIVE (see [build] command above). The preview/
-# branch contexts below keep parity so prerender is validated on every deploy.
-# NOTE: if deploying from a LOCAL build instead of Netlify CI, run
-# `npm run build:prerendered` (NOT `npm run build`) or you ship the empty SPA shell.
+[[redirects]]
+  from = "/test"
+  to = "/"
+  status = 301
 
-# Redirects - SPA fallback
+[[redirects]]
+  from = "/gtm-test"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/simple-gtm"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/"
+  status = 302
+
+# True HTTP 404 for unknown routes (never soft-404 with status 200)
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
-  # Don't apply to files that exist
-  force = false
+  to = "/404.html"
+  status = 404
 
-# Headers for AI/Bot detection and caching
+# Security & caching headers
 [[headers]]
   for = "/*"
   [headers.values]
-    # Security headers
     X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    
-    # Cache control for HTML (allow revalidation for fresh content)
+    Permissions-Policy = "camera=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
     Cache-Control = "public, max-age=0, must-revalidate"
-    
-    # Help AI models identify content
-    X-Robots-Tag = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
 
-# Static assets - aggressive caching
 [[headers]]
-  for = "/assets/*"
+  for = "/thanks/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# NOTE: a "*.js" immutable rule used to live here. It also matched the
-# UNHASHED root scripts (/error-recovery.js, /browser-compatibility.js,
-# /performance-optimizer.js) and would have pinned them in browser caches for a
-# year, making any fix to them undeployable. Hashed assets are covered by the
-# "/assets/*" rule above. Header rules that must reach production live in
-# public/_headers — see the comment at the top of that file.
-
 [[headers]]
-  for = "*.css"
+  for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "text/css"
-
-# Images - long cache
-[[headers]]
-  for = "*.jpg"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "image/jpeg"
 
 [[headers]]
-  for = "*.webp"
+  for = "/brand/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "image/webp"
-
-[[headers]]
-  for = "*.png"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "image/png"
-
-# Fonts - long cache
-[[headers]]
-  for = "*.woff2"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "font/woff2"
+    Cache-Control = "public, max-age=2592000"

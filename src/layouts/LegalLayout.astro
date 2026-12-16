@@ -1,0 +1,162 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '../data/site';
+import { breadcrumbSchema } from '../data/structuredData';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  eyebrow?: string;
+  heading: string;
+  subtitle: string;
+  effectiveDate?: string;
+  lastUpdated?: string;
+  breadcrumbs: Array<{ name: string; path: string }>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  eyebrow = 'Exotiq Inc. — a Delaware C-Corporation',
+  heading,
+  subtitle,
+  effectiveDate,
+  lastUpdated,
+  breadcrumbs,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  darkStart={true}
+  structuredData={breadcrumbSchema(
+    breadcrumbs.map((b) => ({ name: b.name, url: new URL(b.path, SITE.url).toString() }))
+  )}
+>
+  <section class="bg-black text-white pt-32 sm:pt-40 pb-16 sm:pb-20 px-6 sm:px-10 border-b border-white/10">
+    <div class="max-w-4xl mx-auto">
+      <p class="font-tech text-[11px] uppercase text-[#a7c2f5] mb-4">{eyebrow}</p>
+      <h1 class="font-dfaalt font-bold text-[36px] sm:text-[52px] leading-[1.05] mb-4">
+        {heading}
+      </h1>
+      <p class="text-[17px] text-white/70 leading-relaxed max-w-2xl">{subtitle}</p>
+    </div>
+  </section>
+
+  {(effectiveDate || lastUpdated) && (
+    <div class="bg-[#f7f6f3] border-b border-black/10 px-6 sm:px-10 py-4">
+      <div class="max-w-4xl mx-auto flex flex-wrap gap-x-8 gap-y-2 text-xs text-[#52525b]">
+        {effectiveDate && (
+          <span>
+            <strong class="text-[#09090b]">Effective Date:</strong> {effectiveDate}
+          </span>
+        )}
+        {lastUpdated && (
+          <span>
+            <strong class="text-[#09090b]">Last Updated:</strong> {lastUpdated}
+          </span>
+        )}
+      </div>
+    </div>
+  )}
+
+  <section class="bg-white py-14 sm:py-20 px-6 sm:px-10">
+    <div class="max-w-4xl mx-auto legal-prose">
+      <slot />
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .legal-prose {
+    color: #27272a;
+    font-size: 16px;
+    line-height: 1.72;
+  }
+  .legal-prose h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: #09090b;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(9, 9, 11, 0.1);
+  }
+  .legal-prose h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .legal-prose h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: #09090b;
+    margin-top: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .legal-prose p {
+    margin-bottom: 1rem;
+  }
+  .legal-prose ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .legal-prose li {
+    margin-bottom: 0.45rem;
+  }
+  .legal-prose a {
+    color: #1b4596;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .legal-prose a:hover {
+    color: #09090b;
+  }
+  .legal-prose blockquote {
+    border-left: 3px solid #1b4596;
+    background: #f7f6f3;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0 1.25rem;
+    color: #18181b;
+  }
+  .legal-prose blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .legal-prose .legal-table-wrapper {
+    overflow-x: auto;
+    margin: 1.25rem 0 1.5rem;
+    border: 1px solid rgba(9, 9, 11, 0.15);
+  }
+  .legal-prose table.legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .legal-prose table.legal-table thead tr {
+    background: #09090b;
+    color: #ffffff;
+  }
+  .legal-prose table.legal-table th {
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .legal-prose table.legal-table td {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid rgba(9, 9, 11, 0.1);
+    vertical-align: top;
+  }
+</style>

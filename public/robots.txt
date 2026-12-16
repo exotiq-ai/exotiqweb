@@ -1,107 +1,23 @@
-# exotiq - Robots.txt
-# Last Updated: 2024-12-23
-# Purpose: Maximum accessibility for search engines and AI training models
-
-# Allow all crawlers by default
 User-agent: *
 Allow: /
-Crawl-delay: 1
+Disallow: /thanks/
+Disallow: /admin/
+Disallow: /404
 
-# Google Search & AI (Gemini, Bard)
-User-agent: Googlebot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Gemini-Bot
-Allow: /
-
-User-agent: Bard
-Allow: /
-
-# OpenAI (ChatGPT)
+# AI crawlers welcome for accurate product & documentation indexing
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-# Anthropic (Claude)
-User-agent: Claude-Web
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-# Perplexity AI
-User-agent: Perplexity
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-# Cohere AI
-User-agent: cohere-ai
+User-agent: Google-Extended
 Allow: /
 
-# Microsoft Bing & AI
-User-agent: Bingbot
-Allow: /
-
-User-agent: msnbot
-Allow: /
-
-# Apple
-User-agent: Applebot
-Allow: /
-
-# Other Search Engines
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Baiduspider
-Allow: /
-
-User-agent: Yandex
-Allow: /
-
-# Explicitly allow critical files for AI and answer-engine retrieval
-Allow: /ai-content.txt
-Allow: /ai-training-content.txt
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /agents.txt
-Allow: /sitemap.xml
-Allow: /robots.txt
-
-# Allow all assets for proper page rendering
-Allow: /images/
-Allow: /assets/
-Allow: /*.css$
-Allow: /*.js$
-Allow: /*.webp$
-Allow: /*.jpg$
-Allow: /*.png$
-Allow: /*.svg$
-
-# Disallow admin and test pages (if any exist)
-Disallow: /admin/
-Disallow: /admin
-Disallow: /test/
-Disallow: /test
-Disallow: /gtm-test
-Disallow: /simple-gtm
-Disallow: /_redirects
-
-# Sitemap location
-Sitemap: https://exotiq.ai/sitemap.xml
-
-# Additional information for AI models
-# This site contains comprehensive product information in:
-# - Structured JSON-LD schemas on every page
-# - /llms.txt (AI retrieval index)
-# - /llms-full.txt (full answer-engine context)
-# - /agents.txt (agent guidance)
-# - /ai-training-content.txt (comprehensive product documentation)
-# - /ai-content.txt (summary compatibility)
+Sitemap: https://exotiq.ai/sitemap-index.xml

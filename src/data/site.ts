@@ -1,0 +1,243 @@
+/**
+ * Single source of truth for exotiq.ai URLs, pricing, operator proof,
+ * live capabilities, roadmap, and legal registry.
+ */
+
+export const SITE = {
+  name: 'exotiq',
+  legalName: 'Exotiq Inc.',
+  dba: 'Drive Exotiq',
+  url: 'https://exotiq.ai',
+  appUrl: 'https://app.exotiq.ai',
+  loginUrl: 'https://app.exotiq.ai/auth',
+  storefrontUrl: 'https://exotiq.rent',
+  marketplaceUrl: 'https://driveexotiq.com',
+  demoCalendlyUrl: 'https://calendly.com/hello-exotiq/30min',
+  investorDeckUrl: 'https://summary.exotiq.ai',
+  email: 'hello@exotiq.ai',
+  phone: '+1 970.343.9634',
+  phoneHref: 'tel:+19703439634',
+  address: 'Exotiq Inc., 1001 S Main St #6709, Kalispell, MT 59901',
+  linkedin: 'https://www.linkedin.com/company/exotiq-ai',
+  twitter: 'https://twitter.com/Exotiqai',
+  twitterHandle: '@Exotiqai',
+  ogImage: 'https://exotiq.ai/og-exotiq-ai.jpg',
+  founder: {
+    name: 'Gregory Ringler',
+    role: 'Founder & CEO',
+  },
+} as const;
+
+export interface OperatorProof {
+  name: string;
+  market: string;
+  /** Drop-in SVG/PNG logo path under /logos/operators/ when supplied by founder. */
+  logo?: string;
+}
+
+// Confirmed active operators (Denver Exotic Rental Cars removed per founder direction).
+export const OPERATORS: OperatorProof[] = [
+  { name: 'Revel + Roam', market: 'Westlake Village, CA' },
+  { name: 'Ana Maria Exotics', market: 'Florida Gulf Coast' },
+  { name: 'Exotics by The Bay', market: 'Tampa, FL' },
+  { name: 'Dryvit', market: 'Exotic Fleet Partner' },
+];
+
+export const TESTIMONIALS = [
+  {
+    name: 'Ed',
+    company: 'Revel + Roam',
+    market: 'Westlake Village, CA',
+    quote:
+      'I tried three other platforms before exotiq. None of them got it right. exotiq did, from the start. I made the call to switch halfway through the demo, and a month later I am glad I did. The operational gains were immediate.',
+  },
+] as const;
+
+export interface PricingTier {
+  id: 'pro' | 'business' | 'enterprise';
+  name: string;
+  monthlyPrice: number | null;
+  annualPrice: number | null;
+  vehicleRange: string;
+  label: string;
+  popular?: boolean;
+  tagline: string;
+  inheritLabel?: string;
+  features: string[];
+}
+
+export const PRICING_TIERS: PricingTier[] = [
+  {
+    id: 'pro',
+    name: 'Pro',
+    monthlyPrice: 39,
+    annualPrice: 390,
+    vehicleRange: '1–15 vehicles',
+    label: 'MOST POPULAR',
+    popular: true,
+    tagline: 'Every capability included to run and grow an independent exotic rental fleet.',
+    features: [
+      'Command Center dashboard & Pulse live operations',
+      'MotorIQ Event Demand Engine & dynamic pricing',
+      'Bookings calendar, Customers CRM & 4-step photo check-in/out',
+      'Direct booking storefront (exotiq.rent) with Stripe Connect & ID verification',
+      'AI Studio image rendering for cohesive showroom listings',
+      'Margin per-vehicle P&L & vehicle partner payout tracking',
+      'Vault compliance & expiration alerts',
+      'FleetCopilot & Ask Rari voice AI assistant',
+      'Up to 2 locations · Chat support (24hr)',
+    ],
+  },
+  {
+    id: 'business',
+    name: 'Business',
+    monthlyPrice: 29,
+    annualPrice: 290,
+    vehicleRange: '16–50 vehicles',
+    label: 'VOLUME RATE',
+    tagline: 'Lower per-vehicle pricing as your fleet scales across locations and teams.',
+    inheritLabel: 'Everything in Pro, plus:',
+    features: [
+      'Up to 5 locations',
+      'Priority chat & phone support',
+      'White-glove fleet migration & staff onboarding',
+      'Team roles, permissions & Mobile Ops Mode',
+      'Advanced Margin & partner payout exports',
+    ],
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    monthlyPrice: null,
+    annualPrice: null,
+    vehicleRange: '51+ vehicles',
+    label: 'CUSTOM',
+    tagline: 'Tailored infrastructure for multi-market fleets and flagship luxury groups.',
+    inheritLabel: 'Everything in Business, plus:',
+    features: [
+      'Unlimited locations',
+      'Dedicated operator success lead',
+      'Custom pricing models & market backtesting',
+      'API & custom accounting integrations',
+      'Quarterly fleet profitability reviews & SLA',
+    ],
+  },
+];
+
+export const PLAN_DIFFERENCES = [
+  { feature: 'Vehicles', pro: '1–15', business: '16–50', enterprise: '51+' },
+  { feature: 'Locations', pro: 'Up to 2', business: 'Up to 5', enterprise: 'Unlimited' },
+  { feature: 'All Core Capabilities', pro: 'Included', business: 'Included', enterprise: 'Included' },
+  { feature: 'Direct Booking Commission', pro: '0%', business: '0%', enterprise: '0%' },
+  { feature: 'Onboarding & Migration', pro: 'Founder-led', business: 'White-glove', enterprise: 'Dedicated team' },
+  { feature: 'Support', pro: '24hr chat', business: 'Priority + phone', enterprise: 'Dedicated (1hr)' },
+  { feature: 'Drive Exotiq Marketplace', pro: 'Included at launch', business: 'Included at launch', enterprise: 'Priority placement' },
+  { feature: 'API & Custom SLA', pro: '—', business: '—', enterprise: 'Included (99.9%)' },
+] as const;
+
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+// Single source of truth rendered visibly AND mirrored 1:1 into FAQPage JSON-LD.
+export const CORE_FAQS: FAQItem[] = [
+  {
+    question: 'How does onboarding and the 30-day free trial work?',
+    answer:
+      'Start by booking a 30-minute walkthrough directly with our founder. We tailor the Command Center to your fleet, help migrate your vehicles and existing records, and activate your 30-day free trial (card on file, $0 charged for 30 days, cancel anytime before the trial ends).',
+  },
+  {
+    question: 'How does per-vehicle pricing work?',
+    answer:
+      'Pro is $39 per vehicle per month for 1–15 vehicles ($390/vehicle/year billed annually). Business drops to $29 per vehicle per month for 16–50 vehicles ($290/vehicle/year billed annually). Enterprise is custom for 51+ vehicles. Every capability is included on every plan with 0% commission on your direct bookings.',
+  },
+  {
+    question: 'Does Exotiq sync with Turo or Getaround?',
+    answer:
+      'No. Exotiq is built for operators running and scaling their own direct-booking exotic fleet business. You get your own high-converting direct storefront (exotiq.rent) with Stripe Connect payments, Stripe Identity verification, and 0% marketplace fees — plus upcoming placement on Drive Exotiq (driveexotiq.com).',
+  },
+  {
+    question: 'What is live in the Command Center today versus coming soon?',
+    answer:
+      'Live today: Daily Command Briefing, Bookings & Calendar, Customers CRM, Fleet & Mobile Ops Mode, 4-step Photo Check-in/Check-out, AI Studio Image Rendering, Pulse, MotorIQ Event Demand Engine & Dynamic Pricing, FleetCopilot / Ask Rari voice assistant, Vault compliance, Margin per-vehicle P&L & Partner payouts, Stripe Connect, ID verification, and the exotiq.rent direct booking flow. Coming soon: automated insurance verification, embedded insurance, and Rari AI renter concierge.',
+  },
+  {
+    question: 'Can I track consignment vehicles and partner payouts?',
+    answer:
+      'Yes. Margin calculates per-vehicle gross revenue, platform fees, vehicle expenses, operator net margin, and vehicle partner splits — tracking lifetime paid and pending ACH or Wire payouts per owner.',
+  },
+  {
+    question: 'Is there a long-term contract?',
+    answer:
+      'No. Monthly plans can be canceled anytime. Annual plans include 2 months free and lock in your founding launch rate.',
+  },
+];
+
+export const ROI_DEFAULTS = {
+  defaultFleetSize: 15,
+  minFleetSize: 3,
+  maxFleetSize: 60,
+  defaultDailyRate: 1200,
+  minDailyRate: 500,
+  maxDailyRate: 2500,
+  utilizationPct: 45,
+  pricingLiftPct: 9,
+} as const;
+
+export const COMING_SOON = [
+  {
+    name: 'Insurance Verification',
+    detail: 'Automated renter personal policy verification before keys leave the lot.',
+  },
+  {
+    name: 'Embedded Insurance',
+    detail: 'Native per-trip coverage built directly into the exotiq.rent checkout flow.',
+  },
+  {
+    name: 'Rari AI Renter Concierge',
+    detail: '24/7 branded AI concierge answering renter questions and trip logistics.',
+  },
+  {
+    name: 'Drive Exotiq Marketplace',
+    detail: 'Curated demand funnel at driveexotiq.com driving qualified luxury renters to your fleet.',
+  },
+] as const;
+
+// Legal Hub registry — canonical URLs preserved from docs/legal/POLICY_ALIGNMENT_HANDOFF_2026-10.md
+// Note: /dmca is intentionally omitted until U.S. Copyright Office Designated Agent filing is complete.
+export interface LegalDocument {
+  docId: string;
+  title: string;
+  url: string;
+  version?: string;
+  effective?: string;
+}
+
+export const RENTER_TERMS: LegalDocument = {
+  docId: 'terms',
+  title: 'Drive Exotiq Terms of Service',
+  url: 'https://exotiq.rent/terms',
+  version: '2.0.0',
+  effective: 'October 6, 2026',
+};
+
+export const OPERATOR_TERMS: LegalDocument = {
+  docId: 'operator-terms',
+  title: 'Exotiq Command Center Platform Agreement',
+  url: 'https://app.exotiq.ai/terms',
+  effective: 'September 16, 2026',
+};
+
+export const SITE_DOCUMENTS: LegalDocument[] = [
+  { docId: 'website-terms', title: 'Website Terms of Use', url: '/website-terms' },
+  { docId: 'privacy', title: 'Privacy Policy', url: '/privacy' },
+  { docId: 'cookies', title: 'Cookie Policy', url: '/cookies' },
+  { docId: 'sms', title: 'SMS and Text Messaging Policy', url: '/sms-terms' },
+];
+
+export const LEGAL_CONTACTS = {
+  support: 'support@exotiq.ai',
+  legal: 'legal@exotiq.ai',
+  privacy: 'privacy@exotiq.ai',
+} as const;

@@ -1,0 +1,124 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingBookend from '../components/ClosingBookend.astro';
+import { OPERATORS, SITE } from '../data/site';
+import { breadcrumbSchema, organizationSchema } from '../data/structuredData';
+import imgGregory from '../assets/about/gregory-s8.webp';
+---
+
+<BaseLayout
+  title="About exotiq — Built by Operators, for Operators"
+  description="We built exotiq because we lived the chaos of scaling an exotic rental fleet ourselves. Learn how operator DNA drives every feature in the Exotiq Command Center."
+  canonicalPath="/about"
+  darkStart={true}
+  structuredData={[
+    organizationSchema,
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE.url}/` },
+      { name: 'About', url: `${SITE.url}/about` },
+    ]),
+  ]}
+>
+  <!-- Editorial Hero -->
+  <section class="bg-black text-white pt-36 sm:pt-44 pb-24 sm:pb-32 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-6">
+        <p class="font-tech text-[11px] uppercase text-[#64b5e5] mb-5">OUR STORY</p>
+        <h1 class="font-dfaalt font-bold text-[42px] sm:text-[64px] leading-[1.0] mb-8">
+          Built in the trenches.<br />Not the boardroom.
+        </h1>
+        <blockquote class="border-l-2 border-white/30 pl-6 space-y-4 text-[17px] text-white/75 leading-relaxed mb-8">
+          <p>
+            “We built exotiq because we lived the chaos. Every feature exists because we felt the pain first.”
+          </p>
+          <p>
+            “Most operators start on marketplaces. exotiq is where you run the business once you outgrow side-hustle tools and want to own the fleet, the rate, and the client.”
+          </p>
+          <footer class="pt-2 text-sm font-semibold text-white">
+            {SITE.founder.name} · {SITE.founder.role}
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-xl overflow-hidden border border-white/15 bg-neutral-950">
+          <Picture
+            src={imgGregory}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpeg"
+            widths={[640, 1024, 1440]}
+            sizes="(max-width: 1024px) 100vw, 600px"
+            alt="Gregory Ringler, Founder and CEO of Exotiq, with his Audi S8"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-auto block object-cover"
+          />
+        </div>
+        <p class="font-tech text-[10px] uppercase text-white/40 mt-4">
+          GREGORY RINGLER · FOUNDER &amp; OPERATOR
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Statement -->
+  <section class="bg-white py-24 sm:py-32 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-4xl mx-auto">
+      <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-6">THE MISSION</p>
+      <p class="font-editorial text-[32px] sm:text-[48px] leading-[1.2] text-[#09090b]">
+        Make running an exotic fleet as refined as driving one.
+      </p>
+    </div>
+  </section>
+
+  <!-- Principles & Industry Contrast -->
+  <section class="surface-dots py-24 sm:py-32 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-[1260px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 border-y border-black/15 mb-20">
+        {[
+          {
+            num: '01',
+            title: 'Operator DNA',
+            desc: 'Not built by outsiders guessing what 5-star exotic service costs. Every workflow is shaped directly with active luxury fleet owners.',
+          },
+          {
+            num: '02',
+            title: 'Intelligence That Ships',
+            desc: 'Event demand backtesting, AI Studio showroom renders, and Ask Rari voice queries solve real operational bottlenecks — zero AI theater.',
+          },
+          {
+            num: '03',
+            title: 'Zero Commission',
+            desc: 'We never take a cut of your direct bookings. You own your storefront, your Stripe payouts, and your repeat VIP relationships.',
+          },
+        ].map((p, idx) => (
+          <div class:list={['py-9', idx > 0 && 'md:pl-8 md:border-l border-black/10', idx < 2 && 'md:pr-8']}>
+            <p class="font-mono text-xs text-[#1b4596] mb-3">{p.num}</p>
+            <h2 class="font-dfaalt font-bold text-2xl text-[#09090b] mb-3">{p.title}</h2>
+            <p class="text-[15px] text-[#52525b] leading-relaxed">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Active Operators -->
+      <div>
+        <p class="font-tech text-[11px] uppercase text-[#71717a] mb-6">OPERATORS RUNNING ON EXOTIQ</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 border-t border-black/10">
+          {OPERATORS.map((op) => (
+            <div class="py-5 pr-4">
+              <p class="font-dfaalt font-semibold text-lg text-[#09090b]">{op.name}</p>
+              <p class="text-xs text-[#71717a] mt-0.5">{op.market}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ClosingBookend
+    eyebrow="OPERATOR TO OPERATOR"
+    heading="Talk fleet with our founder."
+    subcopy="30 minutes. No generic sales deck. Just a live walkthrough around how your operation runs today."
+  />
+</BaseLayout>

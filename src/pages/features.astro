@@ -1,0 +1,294 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingBookend from '../components/ClosingBookend.astro';
+import { COMING_SOON, SITE } from '../data/site';
+import { breadcrumbSchema, softwareApplicationSchema } from '../data/structuredData';
+
+import imgDashboard from '../assets/command-center/dashboard.png';
+import imgDemand from '../assets/command-center/motoriq-demand.png';
+import imgPricing from '../assets/command-center/motoriq-pricing.png';
+import imgCalendar from '../assets/command-center/bookings-calendar.png';
+import imgCheckin from '../assets/command-center/checkin-wizard.png';
+import imgAiStudio from '../assets/command-center/ai-studio.png';
+import imgMargin from '../assets/command-center/margin-pnl.png';
+import imgVault from '../assets/command-center/vault.png';
+import imgRari from '../assets/command-center/fleetcopilot.png';
+import imgRent from '../assets/storefront/exotiq-rent-checkout.png';
+
+const chapters = [
+  {
+    id: 'command',
+    num: '01',
+    kicker: 'OPERATIONS · DASHBOARD & PULSE',
+    title: 'One morning briefing for every location.',
+    body: 'See vehicles out, pickups, returns, collected cash, overdue alerts, open balances, and MotorIQ pricing opportunities on a single calm screen — across one location or five.',
+    bullets: [
+      'Real-time Pulse operational status across every car',
+      'Actionable morning briefing flagging balances & overdue returns',
+      'One-click weekly summaries powered by Ask Rari',
+    ],
+    img: imgDashboard,
+    alt: 'Exotiq Command Center morning briefing dashboard',
+  },
+  {
+    id: 'motoriq',
+    num: '02',
+    kicker: 'INTELLIGENCE · MOTORIQ & EVENT DEMAND ENGINE',
+    title: 'Event-driven dynamic pricing with closed-loop proof.',
+    body: 'MotorIQ tracks conferences, races, and collector weekends in your cities, models class-specific surge ranges, suggests 1-click date quotes without overwriting base rates, and backtests past events against real bookings.',
+    bullets: [
+      'City-level Event Demand Forecast with attendance & buyer class breakdown',
+      'Confidence-scored rate moves within your floor & ceiling guardrails',
+      'Historical backtesting (e.g. Art Basel Miami) showing actual lift',
+    ],
+    img: imgDemand,
+    alt: 'MotorIQ Event Demand Engine for Miami',
+    secondaryImg: imgPricing,
+    secondaryAlt: 'MotorIQ Dynamic Pricing rate suggestions and event quotes',
+  },
+  {
+    id: 'bookings',
+    num: '03',
+    kicker: 'REVENUE · BOOKINGS, CRM & CHECK-IN INSPECTIONS',
+    title: 'From direct reservation to 4-step photo walkaround.',
+    body: 'Manage monthly fleet calendars, VIP customer profiles with lifetime value, Stripe Connect settlements, Stripe Identity KYC, and mobile 4-step vehicle check-in/out inspections (odometer, fuel slider, photos, checklist).',
+    bullets: [
+      'Unified multi-location Bookings calendar & 1-click approval queue',
+      'Customers CRM with VIP tiers, lifetime spend & Stripe Identity status',
+      '4-step Check-In/Out wizard locking timestamped photos to every trip',
+    ],
+    img: imgCalendar,
+    alt: 'Exotiq Bookings unified calendar view',
+    secondaryImg: imgCheckin,
+    secondaryAlt: 'Exotiq 4-step check-in inspection wizard',
+  },
+  {
+    id: 'studio',
+    num: '04',
+    kicker: 'FLEET · AI STUDIO RENDERING & MOBILE OPS MODE',
+    title: 'Showroom-grade listings and one-tap lot readiness.',
+    body: 'Turn phone lot photos into cohesive dark-floor studio renders with AI Studio, track angle coverage per vehicle, and flip into Mobile Ops Mode so lot attendants update washing, fueling, and pickup readiness in seconds.',
+    bullets: [
+      'Signature dark-floor AI Studio hero photo rendering',
+      'Angle coverage tracking per vehicle across your fleet',
+      'Mobile Ops Mode for lot staff on 390px phone screens',
+    ],
+    img: imgAiStudio,
+    alt: 'Exotiq AI Studio rendering a 2023 Porsche 911 Turbo S',
+  },
+  {
+    id: 'margin',
+    num: '05',
+    kicker: 'PROFITABILITY · MARGIN & VEHICLE PARTNERS',
+    title: 'True per-vehicle P&L and automated partner splits.',
+    body: 'Stop reconciling consignment payouts in spreadsheets. Margin tracks gross booked, collected vs. outstanding, platform fees, expenses, and ACH/Wire payouts owed to every private owner or capital partner.',
+    bullets: [
+      'Ranked per-vehicle P&L with gross, expenses, fees & net margin',
+      'Vehicle partner directory with lifetime paid & pending payouts',
+      'Expense review queue matched directly to vehicles and trips',
+    ],
+    img: imgMargin,
+    alt: 'Exotiq Margin per-vehicle P&L dashboard',
+  },
+  {
+    id: 'vault',
+    num: '06',
+    kicker: 'PROTECTION · VAULT COMPLIANCE & CLAIMS',
+    title: 'Zero missed renewals. Every document locked down.',
+    body: 'Track insurance policies, registrations, inspections, e-signature agreements, renter verifications, and damage claims in one encrypted vault with automated 30/14/7-day expiration alerts.',
+    bullets: [
+      'Live fleet compliance score with category progress bars',
+      'Automated expiration radar before any policy lapses',
+      'Customer KYC verification & damage claims audit trail',
+    ],
+    img: imgVault,
+    alt: 'Exotiq Vault compliance dashboard',
+  },
+  {
+    id: 'fleetcopilot',
+    num: '07',
+    kicker: 'AI OPERATIONS · FLEETCOPILOT & ASK RARI',
+    title: 'Ask your fleet anything — by voice or text.',
+    body: 'FleetCopilot connects Ask Rari directly to your live operational data. Ask about overdue returns, open balances, weekend availability, or weekly revenue digests without hunting through menus.',
+    bullets: [
+      'Voice & text operational queries connected to live fleet data',
+      'Full searchable conversation transcripts & operational alerts',
+      'Always accessible globally from the Command Center sidebar',
+    ],
+    img: imgRari,
+    alt: 'Exotiq FleetCopilot Ask Rari voice AI assistant',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Platform — Exotiq Command Center"
+  description="Explore every live capability in the Exotiq Command Center: Morning Briefing, MotorIQ Event Demand Engine, Bookings & 4-step Photo Check-In, AI Studio Rendering, Margin & Partner Payouts, Vault, FleetCopilot, and exotiq.rent."
+  canonicalPath="/features"
+  darkStart={true}
+  structuredData={[
+    softwareApplicationSchema,
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE.url}/` },
+      { name: 'Platform', url: `${SITE.url}/features` },
+    ]),
+  ]}
+>
+  <!-- Dark Opening Header -->
+  <section class="bg-black text-white pt-36 sm:pt-44 pb-20 sm:pb-24 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto">
+      <p class="font-tech text-[11px] uppercase text-[#64b5e5] mb-5">PLATFORM ARCHITECTURE</p>
+      <h1 class="font-dfaalt font-bold text-[42px] sm:text-[66px] leading-[1.0] max-w-4xl mb-6">
+        Every workflow your exotic fleet runs on — under one roof.
+      </h1>
+      <p class="text-[17px] sm:text-[19px] text-white/65 max-w-2xl leading-relaxed mb-10">
+        No stitched-together spreadsheets or legacy sedan software. Inspect every live capability inside the Command Center below.
+      </p>
+
+      <!-- Clean Jump Rail -->
+      <div class="flex flex-wrap gap-2.5 pt-6 border-t border-white/15">
+        {chapters.map((c) => (
+          <a
+            href={`#${c.id}`}
+            class="px-4 py-2 rounded-full border border-white/15 text-xs font-medium text-white/75 hover:text-white hover:border-white/40 transition-colors"
+          >
+            <span class="font-mono opacity-55 mr-1.5">{c.num}</span>
+            {c.kicker.split('·')[1]?.trim() || c.kicker}
+          </a>
+        ))}
+        <a
+          href="#storefront"
+          class="px-4 py-2 rounded-full border border-[#d4b46a]/40 text-xs font-medium text-[#d4b46a] hover:border-[#d4b46a] transition-colors"
+        >
+          <span class="font-mono opacity-65 mr-1.5">08</span>
+          EXOTIQ.RENT STOREFRONT
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crisp Alternating Chapters -->
+  <section class="bg-white text-[#09090b]">
+    {chapters.map((ch, idx) => (
+      <div
+        id={ch.id}
+        class:list={[
+          'scroll-mt-24 py-20 sm:py-28 px-6 sm:px-10 border-t border-black/10',
+          idx % 2 === 1 ? 'bg-[#f7f6f3]' : 'surface-dots',
+        ]}
+      >
+        <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class:list={['lg:col-span-5', idx % 2 === 1 && 'lg:order-2']}>
+            <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">
+              {ch.num} / {ch.kicker}
+            </p>
+            <h2 class="font-dfaalt font-bold text-[32px] sm:text-[44px] leading-[1.04] mb-5">
+              {ch.title}
+            </h2>
+            <p class="text-[16px] text-[#52525b] leading-[1.68] mb-7">{ch.body}</p>
+            <ul class="space-y-3 border-t border-black/10 pt-6 text-sm text-[#3f3f46] mb-8">
+              {ch.bullets.map((b) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="font-mono text-[#1b4596]">+</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="/demo"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-[#09090b] hover:text-[#1b4596] transition-colors"
+            >
+              See this live on a 30-min demo <span>→</span>
+            </a>
+          </div>
+
+          <div class:list={['lg:col-span-7 space-y-5', idx % 2 === 1 && 'lg:order-1']}>
+            <div class="rounded-xl overflow-hidden frame-elevation bg-white">
+              <Picture
+                src={ch.img}
+                formats={['avif', 'webp']}
+                widths={[640, 1024, 1440]}
+                sizes="(max-width: 1024px) 100vw, 760px"
+                alt={ch.alt}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="w-full h-auto block"
+              />
+            </div>
+            {'secondaryImg' in ch && ch.secondaryImg && (
+              <div class="rounded-xl overflow-hidden frame-elevation bg-white">
+                <Picture
+                  src={ch.secondaryImg}
+                  formats={['avif', 'webp']}
+                  widths={[640, 1024, 1440]}
+                  sizes="(max-width: 1024px) 100vw, 760px"
+                  alt={ch.secondaryAlt}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-auto block"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Chapter 08: Obsidian Direct Booking Storefront -->
+  <section id="storefront" class="scroll-mt-24 bg-[#08090c] text-white py-24 sm:py-32 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5">
+        <p class="font-tech text-[11px] uppercase text-[#d4b46a] mb-4">08 / DIRECT STOREFRONT · EXOTIQ.RENT</p>
+        <h2 class="font-dfaalt font-bold text-[34px] sm:text-[48px] leading-[1.03] mb-5">
+          Own the renter checkout. Keep 100% of direct bookings.
+        </h2>
+        <p class="text-[16px] text-white/65 leading-[1.68] mb-8">
+          Publish ready vehicles straight to <strong class="text-white">exotiq.rent</strong> with Stripe Connect deposits, Stripe Identity verification, and zero marketplace cut — seamlessly tied into the upcoming <strong class="text-white">driveexotiq.com</strong> marketplace.
+        </p>
+        <a
+          href="/demo"
+          class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[#d4b46a] text-[#09090b] text-sm font-semibold hover:bg-[#e1c47f] transition-colors"
+        >
+          See your fleet storefront live →
+        </a>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="rounded-xl overflow-hidden dark-frame-elevation bg-[#11141c]">
+          <Picture
+            src={imgRent}
+            formats={['avif', 'webp']}
+            widths={[640, 1024, 1440]}
+            sizes="(max-width: 1024px) 100vw, 760px"
+            alt="exotiq.rent dark-mode direct checkout experience"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Coming Soon Strip -->
+  <section class="bg-white py-20 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-[1260px] mx-auto">
+      <p class="font-tech text-[11px] uppercase text-[#71717a] mb-3">TRANSPARENT ROADMAP</p>
+      <h2 class="font-dfaalt font-bold text-3xl sm:text-4xl text-[#09090b] mb-10">
+        Shipping next.
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-black/15">
+        {COMING_SOON.map((item, i) => (
+          <div class:list={['py-6 sm:pr-6', i > 0 && 'lg:pl-6 lg:border-l border-black/10']}>
+            <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-2">COMING SOON</p>
+            <h3 class="font-dfaalt font-bold text-lg text-[#09090b] mb-2">{item.name}</h3>
+            <p class="text-sm text-[#52525b] leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ClosingBookend />
+</BaseLayout>

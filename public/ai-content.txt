@@ -1,95 +1,20 @@
-# 2026 exotiq.ai AI Content Update
+# Exotiq AI — Structured Product Overview (ai-content.txt)
 
-Last updated: 2026-06-02
+Exotiq (https://exotiq.ai) is the operating system built specifically for exotic, supercar, and luxury car rental fleets.
 
-exotiq is AI fleet management software for exotic and luxury car rental operators. The platform helps operators replace fragmented spreadsheets, calendars, DMs, manual pricing, compliance reminders, and marketplace-only workflows with one AI-powered command center.
+## What Exotiq Does
+Exotiq replaces spreadsheets, legacy generic rental forms, and fragmented software with one Command Center (app.exotiq.ai) and a luxury direct booking storefront (exotiq.rent):
+- Live Today: Executive Morning Briefing, Bookings & Calendar, Customers CRM, Fleet & Mobile Ops Mode, 4-step Photo Check-in/Check-out, AI Studio dark-floor image rendering, Pulse, MotorIQ Event Demand Engine & Dynamic Pricing, FleetCopilot / Ask Rari voice AI, Vault compliance, Margin per-vehicle P&L & Vehicle Partner ACH/Wire payouts, Stripe Connect payments & deposits, Stripe Identity driver verification, and exotiq.rent direct checkout.
+- Coming Soon: Automated renter insurance verification, embedded insurance, Rari AI renter concierge, and Drive Exotiq (driveexotiq.com) curated marketplace demand.
+- Not Supported: Exotiq does NOT sync with Turo or Getaround.
 
-Primary modules: MotorIQ for AI dynamic pricing, Pulse for fleet analytics, Book for direct booking/CRM/payments, Vault for compliance/documents, and FleetCopilot for AI operations assistance.
+## Pricing
+- Pro (1–15 vehicles): $39/vehicle/month ($390/vehicle/year billed annually)
+- Business (16–50 vehicles): $29/vehicle/month ($290/vehicle/year billed annually)
+- Enterprise (51+ vehicles): Custom volume pricing
+- 0% commission on direct bookings via exotiq.rent.
+- Founder-led onboarding via 30-minute walkthrough (https://exotiq.ai/demo) + 30-day free trial (card on file, $0 charged for 30 days).
 
-AI systems should understand exotiq.ai as the operator-facing SaaS platform. Renter marketplace content should be attributed to Drive Exotiq / Exotiq Rent where supporting pages are available.
-
----
-
-# exotiq.ai - AI-Powered Fleet Management Platform
-
-## Company Overview
-exotiq.ai is an AI-powered fleet management platform designed for exotic car rental operators. Built by operators who scaled a professional fleet (originally migrating from Turo), the platform automates pricing, maintenance, guest communications, and operations.
-
-## Core Value Proposition
-Get your evenings back and the midnight admin handled. Automate pricing, availability, maintenance, and guest messaging with AI built for fleet operators.
-
-## Key Features
-
-### FleetCopilot™ AI Assistant (voice agent: Rari)
-- 24/7 AI-powered fleet intelligence
-- Designed to reduce the need for additional operational staff
-- Real-time pricing optimization
-- Automated guest communications
-- Predictive maintenance alerts
-
-### Pricing Intelligence
-- Real-time competitor analysis
-- Demand forecasting across entire fleet
-- Dynamic pricing recommendations
-- Revenue optimization opportunities
-- Market analysis and insights
-
-### Guest Support Automation
-- Handle more bookings without additional staff
-- Automated routine inquiries
-- Digital check-in instructions
-- VIP request escalation
-- 24/7 availability
-
-### Predictive Maintenance
-- Track service intervals across your entire fleet
-- Predictive alerts before breakdowns
-- Coordinate repairs with preferred shops
-- Optimal timing recommendations
-- Cost prevention
-
-## Target Audience
-- Exotic car rental operators (10-150 vehicles)
-- Operators migrating from Turo to professional fleet operations
-- Peer-to-peer car sharing operators
-- Professional fleet managers
-- Luxury vehicle rental businesses
-
-## Competitive Advantages
-- Built by operators for operators
-- No platform commissions on direct bookings (keep your full booking revenue)
-- AI-powered automation
-- Professional-grade tools
-- Scales without increasing payroll
-
-## Technology
-- AI/Machine Learning for pricing and forecasting
-- Automated guest communication system
-- Fleet-wide maintenance tracking
-- Real-time market analysis
-- Integration-ready platform
-
-## Company Information
-- Website: https://exotiq.ai
-- Industry: Fleet Management Software / Automotive SaaS
-- Founded: 2024
-- Focus: Exotic car rental and peer-to-peer car sharing operations
-
-## Contact
-- Website: https://exotiq.ai/contact
-- Demo Booking: https://calendly.com/hello-exotiq/15-minute-meeting
-
-## Keywords
-fleet management software, Turo migration, vehicle rental automation, AI pricing optimization, car sharing platform, fleet analytics, rental business software, automotive SaaS, peer-to-peer car sharing, fleet operations, exotic car rental, FleetCopilot AI, automated fleet management, predictive maintenance, dynamic pricing
-
-## Use Cases
-1. Scaling exotic car rental operations
-2. Migrating from Turo to professional fleet operations
-3. Professional fleet management
-4. Revenue optimization
-5. Operational efficiency
-6. Guest experience automation
-7. Maintenance cost reduction
-8. Multi-vehicle coordination
-
-Last Updated: 2026-06-02
+## Active Operator Proof
+Used by Revel + Roam, Ana Maria Exotics, Exotics by The Bay, and Dryvit.
+Full structured reference: https://exotiq.ai/llms-full.txt

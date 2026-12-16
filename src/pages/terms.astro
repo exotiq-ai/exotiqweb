@@ -1,0 +1,119 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import {
+  LEGAL_CONTACTS,
+  OPERATOR_TERMS,
+  RENTER_TERMS,
+  SITE_DOCUMENTS,
+  type LegalDocument,
+} from '../data/site';
+
+/**
+ * exotiq.ai/terms: a guide to which agreement applies. It is NOT itself a
+ * contract and never copies another document's text. The two agreement cards
+ * keep stable anchors (#renter-terms, #operator-terms) that other systems link to.
+ */
+
+function metaLine(doc: LegalDocument): string {
+  return [doc.version && `Version ${doc.version}`, doc.effective && `Effective ${doc.effective}`]
+    .filter(Boolean)
+    .join(' · ');
+}
+---
+
+<LegalLayout
+  title="Terms and Agreements | Exotiq and Drive Exotiq"
+  description="Which Exotiq agreement applies to you: the Drive Exotiq Terms of Service for renters, or the Exotiq Command Center Platform Agreement for fleet operators. Plus our website terms, privacy, cookie, and SMS policies."
+  canonicalPath="/terms"
+  heading="Terms and Agreements"
+  subtitle="Find the agreement that applies to how you use Exotiq"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Terms', path: '/terms' },
+  ]}
+>
+  <p class="text-[17px] leading-relaxed text-[#3f3f46]">
+    Exotiq Inc., a Delaware corporation doing business as Drive Exotiq, runs two services: the
+    Exotiq Command Center, software for vehicle operators, and the Drive Exotiq marketplace, where
+    renters book vehicles. Which agreement governs depends on which one you use. This page is a
+    guide. It is not itself a contract, and it does not copy the text of any agreement.
+  </p>
+
+  <div class="mt-10 grid gap-6 lg:grid-cols-2 not-prose">
+    <section
+      id="renter-terms"
+      aria-labelledby="renter-terms-title"
+      class="scroll-mt-28 flex flex-col border border-black/15 bg-white p-7 sm:p-8"
+    >
+      <p class="font-tech text-[11px] uppercase text-[#1b4596]">Renting a car?</p>
+      <h2
+        id="renter-terms-title"
+        class="!mt-3 !pt-0 !border-0 font-dfaalt text-2xl font-bold tracking-tight text-[#09090b]"
+      >
+        {RENTER_TERMS.title}
+      </h2>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#52525b]">
+        Governs your booking on Drive Exotiq: payments, deposits, cancellations, your
+        responsibilities as a renter, and how disputes are resolved.
+      </p>
+      <p class="mt-4 font-mono text-xs text-[#71717a]">{metaLine(RENTER_TERMS)}</p>
+      <a
+        href={RENTER_TERMS.url}
+        class="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 self-start rounded-full bg-[#09090b] px-6 py-3 text-sm font-semibold !text-white !no-underline hover:bg-[#27272a] transition-colors"
+      >
+        Read the Terms of Service →
+      </a>
+    </section>
+
+    <section
+      id="operator-terms"
+      aria-labelledby="operator-terms-title"
+      class="scroll-mt-28 flex flex-col border border-black/15 bg-white p-7 sm:p-8"
+    >
+      <p class="font-tech text-[11px] uppercase text-[#1b4596]">Operating a fleet?</p>
+      <h2
+        id="operator-terms-title"
+        class="!mt-3 !pt-0 !border-0 font-dfaalt text-2xl font-bold tracking-tight text-[#09090b]"
+      >
+        {OPERATOR_TERMS.title}
+      </h2>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#52525b]">
+        Governs your use of the Exotiq Command Center: subscriptions and trial billing, fleet
+        tools, software licensing, your data, and disputes between you and Exotiq.
+      </p>
+      <p class="mt-4 font-mono text-xs text-[#71717a]">{metaLine(OPERATOR_TERMS)}</p>
+      <a
+        href={OPERATOR_TERMS.url}
+        class="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 self-start rounded-full bg-[#09090b] px-6 py-3 text-sm font-semibold !text-white !no-underline hover:bg-[#27272a] transition-colors"
+      >
+        Read the Platform Agreement →
+      </a>
+    </section>
+  </div>
+
+  <p class="mt-8 text-[15px] leading-relaxed text-[#52525b]">
+    Vehicle listings and rentals made through Drive Exotiq are governed by the Drive Exotiq Terms
+    of Service and by the operator&apos;s own rental agreement with the renter. The Command Center
+    agreement does not replace either of them.
+  </p>
+
+  <h2>Other policies</h2>
+  <ul class="!list-none !pl-0 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+    {SITE_DOCUMENTS.map((doc) => (
+      <li class="!mb-0">
+        <a href={doc.url} class="inline-flex min-h-[40px] items-center text-base">
+          {doc.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Questions</h2>
+  <p>
+    Help with an account or a booking:{' '}
+    <a href={`mailto:${LEGAL_CONTACTS.support}`}>{LEGAL_CONTACTS.support}</a>. Legal notices:{' '}
+    <a href={`mailto:${LEGAL_CONTACTS.legal}`}>{LEGAL_CONTACTS.legal}</a>. Privacy requests:{' '}
+    <a href={`mailto:${LEGAL_CONTACTS.privacy}`}>{LEGAL_CONTACTS.privacy}</a>. Exotiq Inc., 1001 S
+    Main St #6709, Kalispell, MT 59901.
+  </p>
+</LegalLayout>

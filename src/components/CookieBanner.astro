@@ -1,0 +1,183 @@
+---
+// Zero-framework, GPC-aware cookie banner + preferences dialog.
+---
+
+<!-- Compact Bottom Banner (hidden by default; shown client-side only if no consent recorded) -->
+<div
+  id="cookie-banner"
+  role="dialog"
+  aria-label="Cookie consent"
+  class="hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-5 sm:max-w-lg z-50 rounded-2xl bg-[#0b0c0f]/95 backdrop-blur-xl border border-white/15 text-white p-4 sm:p-5 shadow-2xl"
+>
+  <p class="text-[13px] text-white/75 leading-relaxed mb-3.5">
+    We use essential cookies to run the site and optional cookies for analytics and ads.{' '}
+    <a href="/cookies" class="text-white underline underline-offset-4 hover:text-[#64B5E5]">
+      Cookie policy
+    </a>
+  </p>
+  <div class="flex flex-wrap items-center gap-2">
+    <button
+      id="cb-accept"
+      type="button"
+      class="px-4 py-2 rounded-full bg-white text-[#09090b] text-xs font-semibold hover:bg-neutral-200 transition cursor-pointer"
+    >
+      Accept all
+    </button>
+    <button
+      id="cb-essential"
+      type="button"
+      class="px-4 py-2 rounded-full border border-white/25 text-white text-xs font-medium hover:border-white/50 transition cursor-pointer"
+    >
+      Essential only
+    </button>
+    <button
+      id="cb-customize"
+      type="button"
+      class="px-3 py-2 text-xs text-white/60 hover:text-white transition cursor-pointer"
+    >
+      Customize
+    </button>
+  </div>
+</div>
+
+<!-- Preferences Modal -->
+<div
+  id="cookie-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cookie-modal-title"
+  class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+>
+  <div class="bg-white text-[#09090b] rounded-2xl border border-black/10 max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+    <div class="flex items-start justify-between gap-4 pb-5 border-b border-black/10">
+      <div>
+        <h2 id="cookie-modal-title" class="font-dfaalt font-bold text-2xl">Cookie Preferences</h2>
+        <p class="text-xs text-[#52525b] mt-1">Manage optional analytics and advertising cookies.</p>
+      </div>
+      <button
+        id="cm-close"
+        type="button"
+        aria-label="Close cookie preferences"
+        class="p-2 rounded-full hover:bg-black/5 text-[#52525b] cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="divide-y divide-black/10 my-4 text-sm">
+      <div class="py-4 flex items-center justify-between gap-4">
+        <div>
+          <p class="font-semibold">Essential</p>
+          <p class="text-xs text-[#71717a]">Always on to remember your consent preferences.</p>
+        </div>
+        <span class="font-tech text-[10px] uppercase text-[#71717a]">REQUIRED</span>
+      </div>
+      <label class="py-4 flex items-center justify-between gap-4 cursor-pointer">
+        <div>
+          <p class="font-semibold">Analytics (GA4 &amp; PostHog)</p>
+          <p class="text-xs text-[#71717a]">Helps us understand which pages and demos convert.</p>
+        </div>
+        <input id="cm-analytics" type="checkbox" class="w-4 h-4 accent-[#09090b]" />
+      </label>
+      <label class="py-4 flex items-center justify-between gap-4 cursor-pointer">
+        <div>
+          <p class="font-semibold">Marketing (Meta Pixel &amp; Attribution)</p>
+          <p class="text-xs text-[#71717a]">Measures campaign attribution. Automatically off when GPC is active.</p>
+          <p id="cm-gpc-note" class="hidden text-xs text-[#1B4596] mt-1">
+            Global Privacy Control detected — marketing remains off automatically.
+          </p>
+        </div>
+        <input id="cm-marketing" type="checkbox" class="w-4 h-4 accent-[#09090b]" />
+      </label>
+    </div>
+
+    <div class="pt-4 border-t border-black/10 flex flex-wrap justify-end gap-2">
+      <button
+        id="cm-essential"
+        type="button"
+        class="px-4 py-2.5 rounded-full border border-black/15 text-xs font-medium hover:border-black/40 cursor-pointer"
+      >
+        Essential only
+      </button>
+      <button
+        id="cm-save"
+        type="button"
+        class="px-5 py-2.5 rounded-full bg-[#09090b] text-white text-xs font-semibold hover:bg-neutral-800 cursor-pointer"
+      >
+        Save preferences
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    effectiveConsent,
+    hasGlobalPrivacyControl,
+    OPEN_COOKIE_SETTINGS_EVENT,
+    openCookieSettings,
+    readConsent,
+    writeConsent,
+    type CookiePreferences,
+  } from '../scripts/consentStore';
+  import { applyTrackingConsent } from '../scripts/trackers';
+
+  const banner = document.getElementById('cookie-banner');
+  const modal = document.getElementById('cookie-modal');
+  const chkAnalytics = document.getElementById('cm-analytics') as HTMLInputElement | null;
+  const chkMarketing = document.getElementById('cm-marketing') as HTMLInputElement | null;
+  const gpcNote = document.getElementById('cm-gpc-note');
+
+  const gpc = hasGlobalPrivacyControl();
+
+  const applyAndStore = (prefs: CookiePreferences) => {
+    const clean = writeConsent(effectiveConsent(prefs));
+    applyTrackingConsent(clean);
+    banner?.classList.add('hidden');
+    modal?.classList.add('hidden');
+  };
+
+  const openModal = () => {
+    const current = effectiveConsent(
+      readConsent() ?? { essential: true, functional: false, analytics: false, marketing: false, timestamp: null }
+    );
+    if (chkAnalytics) chkAnalytics.checked = current.analytics;
+    if (chkMarketing) {
+      chkMarketing.checked = gpc ? false : current.marketing;
+      chkMarketing.disabled = gpc;
+    }
+    gpcNote?.classList.toggle('hidden', !gpc);
+    banner?.classList.add('hidden');
+    modal?.classList.remove('hidden');
+  };
+
+  if (!readConsent()) {
+    banner?.classList.remove('hidden');
+  }
+
+  document.getElementById('cb-accept')?.addEventListener('click', () =>
+    applyAndStore({ essential: true, functional: true, analytics: true, marketing: true, timestamp: Date.now() })
+  );
+  document.getElementById('cb-essential')?.addEventListener('click', () =>
+    applyAndStore({ essential: true, functional: false, analytics: false, marketing: false, timestamp: Date.now() })
+  );
+  document.getElementById('cb-customize')?.addEventListener('click', openModal);
+  document.getElementById('cm-close')?.addEventListener('click', () => modal?.classList.add('hidden'));
+  document.getElementById('cm-essential')?.addEventListener('click', () =>
+    applyAndStore({ essential: true, functional: false, analytics: false, marketing: false, timestamp: Date.now() })
+  );
+  document.getElementById('cm-save')?.addEventListener('click', () =>
+    applyAndStore({
+      essential: true,
+      functional: false,
+      analytics: !!chkAnalytics?.checked,
+      marketing: gpc ? false : !!chkMarketing?.checked,
+      timestamp: Date.now(),
+    })
+  );
+
+  window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openModal);
+  document.querySelectorAll('[data-open-cookie-settings]').forEach((btn) =>
+    btn.addEventListener('click', () => openCookieSettings())
+  );
+</script>

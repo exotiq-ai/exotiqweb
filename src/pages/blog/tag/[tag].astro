@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingBookend from '../../../components/ClosingBookend.astro';
+import { SITE } from '../../../data/site';
+import { breadcrumbSchema } from '../../../data/structuredData';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = Array.from(new Set(posts.flatMap((p) => p.data.tags)));
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+
+<BaseLayout
+  title={`#${tag} — Exotiq Journal | exotiq`}
+  description={`Operator playbooks and guides tagged #${tag} on Exotiq Journal.`}
+  canonicalPath={`/blog/tag/${tag}`}
+  structuredData={breadcrumbSchema([
+    { name: 'Home', url: `${SITE.url}/` },
+    { name: 'Journal', url: `${SITE.url}/blog` },
+    { name: `#${tag}`, url: `${SITE.url}/blog/tag/${tag}` },
+  ])}
+>
+  <section class="surface-dots pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto">
+      <a href="/blog" class="inline-flex items-center text-xs text-[#71717a] hover:text-[#09090b] mb-6">
+        ← All playbooks
+      </a>
+      <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">TAG</p>
+      <h1 class="font-dfaalt font-bold text-[40px] sm:text-[56px] leading-[1.04] text-[#09090b] mb-12">
+        #{tag}
+      </h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map((post) => (
+          <article class="group bg-white border border-black/15 p-7 flex flex-col justify-between hover:border-black/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5 text-xs">
+                <a
+                  href={`/blog/category/${post.data.category}`}
+                  class="font-tech text-[10px] uppercase text-[#1b4596] hover:underline"
+                >
+                  {post.data.category.replace(/-/g, ' ')}
+                </a>
+                <time datetime={post.data.publishDate} class="font-mono text-[11px] text-[#71717a]">
+                  {formatDate(post.data.publishDate)}
+                </time>
+              </div>
+              <h2 class="font-dfaalt font-bold text-2xl leading-[1.15] text-[#09090b] mb-3 group-hover:text-[#1b4596] transition-colors">
+                <a href={`/blog/${post.data.slug}`}>{post.data.title}</a>
+              </h2>
+              <p class="text-sm text-[#52525b] leading-relaxed mb-6">{post.data.excerpt}</p>
+            </div>
+            <div class="pt-4 border-t border-black/10 flex items-center justify-between text-xs">
+              <span class="text-[#71717a]">{post.data.author.name}</span>
+              <a
+                href={`/blog/${post.data.slug}`}
+                class="font-semibold text-[#09090b] group-hover:text-[#1b4596] transition-colors"
+              >
+                Read article →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <ClosingBookend />
+</BaseLayout>

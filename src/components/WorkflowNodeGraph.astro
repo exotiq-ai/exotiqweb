@@ -1,0 +1,126 @@
+---
+// Proaction-inspired interactive operational node canvas (zero heavy icons, crisp Bezier lines).
+---
+
+<div data-workflow-graph class="bg-white rounded-xl frame-elevation p-6 sm:p-9">
+  <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-7 border-b border-black/10">
+    <div class="flex flex-wrap items-center gap-5 text-xs font-medium">
+      <button type="button" data-wf="booking" class="text-[#09090b] underline underline-offset-8 decoration-2 cursor-pointer">
+        Direct Booking
+      </button>
+      <button type="button" data-wf="checkin" class="text-[#71717a] hover:text-[#09090b] cursor-pointer">
+        4-Step Check-In
+      </button>
+      <button type="button" data-wf="vault" class="text-[#71717a] hover:text-[#09090b] cursor-pointer">
+        Vault Expiry
+      </button>
+      <button type="button" data-wf="rari" class="text-[#71717a] hover:text-[#09090b] cursor-pointer">
+        Ask Rari AI
+      </button>
+    </div>
+    <span class="font-tech text-[10px] uppercase text-[#71717a]">AUTOMATED FLOW</span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center py-2">
+    <!-- Trigger Node -->
+    <div class="sm:col-span-5">
+      <div class="rounded-lg border border-[#1b4596] bg-[#1b4596]/[0.03] p-4">
+        <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-1.5">TRIGGER</p>
+        <p data-wf-t class="font-dfaalt font-semibold text-[16px] text-[#09090b]">
+          VIP books Revuelto on exotiq.rent
+        </p>
+        <p data-wf-s class="text-xs text-[#52525b] mt-1 font-mono">
+          3 days · $16,500 · Scottsdale
+        </p>
+      </div>
+    </div>
+
+    <!-- Curved SVG Bezier Connectors -->
+    <div class="hidden sm:flex sm:col-span-2 items-center justify-center" aria-hidden="true">
+      <svg viewBox="0 0 80 132" class="w-full h-32 overflow-visible">
+        <path d="M 0 66 C 36 66, 44 18, 80 18" fill="none" stroke="#1b4596" stroke-width="1.5" />
+        <path d="M 0 66 L 80 66" fill="none" stroke="#15803d" stroke-width="1.5" />
+        <path d="M 0 66 C 36 66, 44 114, 80 114" fill="none" stroke="#1b4596" stroke-width="1.5" />
+        <circle cx="0" cy="66" r="3.5" fill="#1b4596" />
+        <circle cx="80" cy="18" r="2.5" fill="#1b4596" />
+        <circle cx="80" cy="66" r="2.5" fill="#15803d" />
+        <circle cx="80" cy="114" r="2.5" fill="#1b4596" />
+      </svg>
+    </div>
+
+    <!-- Action Nodes -->
+    <div class="sm:col-span-5 space-y-2.5">
+      <div class="rounded-lg border border-black/10 bg-[#fafafa] px-4 py-3 flex items-center justify-between gap-2">
+        <span data-wf-a1 class="text-xs font-semibold text-[#09090b]">Stripe Identity KYC verified</span>
+        <span class="font-tech text-[9px] uppercase text-[#71717a]">ACTION</span>
+      </div>
+      <div class="rounded-lg border border-emerald-700/35 bg-emerald-700/[0.04] px-4 py-3 flex items-center justify-between gap-2">
+        <span data-wf-a2 class="text-xs font-semibold text-[#09090b]">Stripe Connect deposit authorized</span>
+        <span class="font-tech text-[9px] uppercase text-emerald-800">SETTLED</span>
+      </div>
+      <div class="rounded-lg border border-black/10 bg-[#fafafa] px-4 py-3 flex items-center justify-between gap-2">
+        <span data-wf-a3 class="text-xs font-semibold text-[#09090b]">Partner split &amp; Vault log created</span>
+        <span class="font-tech text-[9px] uppercase text-[#1b4596]">SYNCED</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const FLOWS = {
+    booking: {
+      t: 'VIP books Revuelto on exotiq.rent',
+      s: '3 days · $16,500 · Scottsdale',
+      a1: 'Stripe Identity KYC verified',
+      a2: 'Stripe Connect deposit authorized',
+      a3: 'Partner split & Vault log created',
+    },
+    checkin: {
+      t: 'Driver completes 4-step Check-In',
+      s: 'Ferrari Purosangue · 16 photos · Fuel 100%',
+      a1: 'Odometer & condition locked to trip',
+      a2: 'Fleet status flips to Active in Pulse',
+      a3: 'Damage baseline archived in Vault',
+    },
+    vault: {
+      t: 'Commercial policy expiring in 14d',
+      s: 'McLaren Full Coverage · Vault Radar',
+      a1: 'Surfaced in Morning Briefing feed',
+      a2: 'Renewal task assigned to Ops lead',
+      a3: 'Compliance score updated live',
+    },
+    rari: {
+      t: 'Operator asks Rari for weekly digest',
+      s: 'Voice command · FleetCopilot AI',
+      a1: 'Flags $4,710 open balance & overdue return',
+      a2: 'Surfaces +11% Ferrari 296 GTB rate move',
+      a3: 'Summarizes booked revenue across locations',
+    },
+  } as const;
+
+  document.querySelectorAll('[data-workflow-graph]').forEach((root) => {
+    const btns = root.querySelectorAll<HTMLButtonElement>('[data-wf]');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.wf as keyof typeof FLOWS;
+        const f = FLOWS[key];
+        if (!f) return;
+        const set = (sel: string, txt: string) => {
+          const el = root.querySelector(sel);
+          if (el) el.textContent = txt;
+        };
+        set('[data-wf-t]', f.t);
+        set('[data-wf-s]', f.s);
+        set('[data-wf-a1]', f.a1);
+        set('[data-wf-a2]', f.a2);
+        set('[data-wf-a3]', f.a3);
+        btns.forEach((b) => {
+          b.className =
+            b === btn
+              ? 'text-[#09090b] underline underline-offset-8 decoration-2 cursor-pointer'
+              : 'text-[#71717a] hover:text-[#09090b] cursor-pointer';
+        });
+      });
+    });
+  });
+</script>

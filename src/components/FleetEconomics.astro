@@ -1,0 +1,145 @@
+---
+import { ROI_DEFAULTS } from '../data/site';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<div data-fleet-econ class:list={['bg-white border border-black/15', compact ? 'p-7 sm:p-9' : 'p-8 sm:p-11']}>
+  <div class="flex flex-wrap items-baseline justify-between gap-2 mb-7">
+    <p class="font-tech text-[10px] uppercase text-[#71717a]">ILLUSTRATIVE FLEET ECONOMICS</p>
+    <span data-fe-plan class="font-mono text-xs text-[#1b4596]">Pro · $390/car/yr (annual)</span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pb-8 border-b border-black/10">
+    <div>
+      <div class="flex justify-between text-sm mb-3">
+        <label for="fe-cars-input" class="text-[#52525b]">Fleet size</label>
+        <span data-fe-cars-out class="font-mono font-semibold text-[#09090b]">
+          {ROI_DEFAULTS.defaultFleetSize} cars
+        </span>
+      </div>
+      <input
+        id="fe-cars-input"
+        data-fe-cars
+        type="range"
+        min={ROI_DEFAULTS.minFleetSize}
+        max={ROI_DEFAULTS.maxFleetSize}
+        value={ROI_DEFAULTS.defaultFleetSize}
+        class="swiss-slider"
+      />
+      <div class="flex justify-between text-[11px] font-mono text-[#a1a1aa] mt-2">
+        <span>3</span>
+        <span>30</span>
+        <span>60</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex justify-between text-sm mb-3">
+        <label for="fe-rate-input" class="text-[#52525b]">Average daily rate</label>
+        <span data-fe-rate-out class="font-mono font-semibold text-[#09090b]">
+          ${ROI_DEFAULTS.defaultDailyRate.toLocaleString('en-US')}
+        </span>
+      </div>
+      <input
+        id="fe-rate-input"
+        data-fe-rate
+        type="range"
+        min={ROI_DEFAULTS.minDailyRate}
+        max={ROI_DEFAULTS.maxDailyRate}
+        step="50"
+        value={ROI_DEFAULTS.defaultDailyRate}
+        class="swiss-slider"
+      />
+      <div class="flex justify-between text-[11px] font-mono text-[#a1a1aa] mt-2">
+        <span>$500</span>
+        <span>$1,500</span>
+        <span>$2,500</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-5 py-8 border-b border-black/10" aria-live="polite">
+    <div class="flex flex-col justify-between gap-2">
+      <p class="text-xs text-[#71717a] leading-snug">Illustrative {ROI_DEFAULTS.pricingLiftPct}% Pricing Lift</p>
+      <p data-fe-lift class="font-dfaalt font-bold text-[24px] xl:text-[26px] tracking-tight text-[#09090b] tabular-nums whitespace-nowrap">
+        +$266,085
+      </p>
+    </div>
+    <div class="flex flex-col justify-between gap-2">
+      <p class="text-xs text-[#71717a] leading-snug">Annual Exotiq Cost</p>
+      <p data-fe-cost class="font-dfaalt font-bold text-[24px] xl:text-[26px] tracking-tight text-[#71717a] tabular-nums whitespace-nowrap">
+        $5,850
+      </p>
+    </div>
+    <div class="flex flex-col justify-between gap-2">
+      <p class="text-xs text-[#71717a] leading-snug">Estimated Net Annual Gain</p>
+      <p data-fe-net class="font-dfaalt font-bold text-[24px] xl:text-[26px] tracking-tight text-[#1b4596] tabular-nums whitespace-nowrap">
+        +$260,235
+      </p>
+    </div>
+  </div>
+
+  <div class="pt-6 flex flex-wrap items-center justify-between gap-4">
+    <p class="text-xs text-[#71717a] max-w-md">
+      Illustrative estimate at {ROI_DEFAULTS.utilizationPct}% utilization and {ROI_DEFAULTS.pricingLiftPct}% pricing lift (annual billing saves 2 months). We validate against your real fleet data on the call.
+    </p>
+    <a
+      data-fe-cta
+      data-track-cta="roi_demo_click"
+      data-cta-location="fleet_economics"
+      href={`/demo?fleet=${ROI_DEFAULTS.defaultFleetSize}&rate=${ROI_DEFAULTS.defaultDailyRate}`}
+      class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#09090b] text-white text-sm font-medium hover:bg-neutral-800 transition-colors whitespace-nowrap"
+    >
+      Validate on a 30-min demo <span>→</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-fleet-econ]').forEach((root) => {
+    const carsInput = root.querySelector<HTMLInputElement>('[data-fe-cars]');
+    const rateInput = root.querySelector<HTMLInputElement>('[data-fe-rate]');
+    const carsOut = root.querySelector<HTMLElement>('[data-fe-cars-out]');
+    const rateOut = root.querySelector<HTMLElement>('[data-fe-rate-out]');
+    const liftOut = root.querySelector<HTMLElement>('[data-fe-lift]');
+    const costOut = root.querySelector<HTMLElement>('[data-fe-cost]');
+    const netOut = root.querySelector<HTMLElement>('[data-fe-net]');
+    const planOut = root.querySelector<HTMLElement>('[data-fe-plan]');
+    const cta = root.querySelector<HTMLAnchorElement>('[data-fe-cta]');
+
+    const fmt = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+
+    const update = () => {
+      const cars = parseInt(carsInput?.value || '15', 10);
+      const rate = parseInt(rateInput?.value || '1200', 10);
+      const annualRev = cars * rate * 365 * 0.45;
+      const lift = annualRev * 0.09;
+      const annualPerCar = cars <= 15 ? 390 : 290;
+      const cost = cars * annualPerCar;
+      const net = lift - cost;
+
+      if (carsOut) carsOut.textContent = `${cars} cars`;
+      if (rateOut) rateOut.textContent = fmt(rate);
+      if (liftOut) liftOut.textContent = `+${fmt(lift)}`;
+      if (costOut) costOut.textContent = fmt(cost);
+      if (netOut) netOut.textContent = `+${fmt(net)}`;
+      if (planOut) {
+        planOut.textContent =
+          cars > 50
+            ? 'Enterprise · Custom volume pricing'
+            : cars > 15
+              ? 'Business · $290/car/yr (annual)'
+              : 'Pro · $390/car/yr (annual)';
+      }
+      if (cta) cta.href = `/demo?fleet=${cars}&rate=${rate}`;
+    };
+
+    carsInput?.addEventListener('input', update);
+    rateInput?.addEventListener('input', update);
+    update();
+  });
+</script>

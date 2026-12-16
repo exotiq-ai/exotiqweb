@@ -1,0 +1,392 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/400-italic.css";
+
+/* ---------------------------------------------------------------------------
+   Self-hosted brand display face: Dfaalt (Bold 700 & SemiBold 600).
+   Paired with metric-matched local fallback faces so font swap causes 0 CLS.
+   --------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Dfaalt';
+  src: url('/fonts/FHDfaalt-Bold.woff2') format('woff2'), url('/fonts/FHDfaalt-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dfaalt';
+  src: url('/fonts/FHDfaalt-SemiBold.woff2') format('woff2'), url('/fonts/FHDfaalt-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dfaalt Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold');
+  font-weight: 600 700;
+  size-adjust: 96.6%;
+  ascent-override: 103.5%;
+  descent-override: 20.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Dfaalt Fallback Android';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 700;
+  size-adjust: 103.5%;
+  ascent-override: 96.6%;
+  descent-override: 19.3%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-display: 'Dfaalt', 'Dfaalt Fallback', 'Dfaalt Fallback Android', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+
+  --color-obsidian: #08090c;
+  --color-ink: #09090b;
+  --color-muted: #52525b;
+  --color-subtle: #71717a;
+  --color-stone-warm: #f7f6f3;
+  --color-cobalt: #1b4596;
+  --color-gulf: #64b5e5;
+  --color-champagne: #d4b46a;
+  --color-signal: #f15a29;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #09090b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #09090b;
+    overflow-x: clip;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1b4596;
+    outline-offset: 2px;
+  }
+}
+
+/* Typography helpers */
+.font-dfaalt {
+  font-family: var(--font-display);
+  letter-spacing: -0.038em;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+}
+
+/* Architectural Surfaces */
+.surface-dots {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(9, 9, 11, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.surface-graph {
+  background-color: #fafafa;
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Precision elevation without neon glow */
+.frame-elevation {
+  box-shadow:
+    0 0 0 1px rgba(9, 9, 11, 0.08),
+    0 24px 60px -24px rgba(9, 9, 11, 0.18),
+    0 4px 14px -4px rgba(9, 9, 11, 0.06);
+}
+
+.dark-frame-elevation {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 40px 100px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* Morphing dark-glass navbar */
+.nav-shell {
+  background: rgba(11, 12, 15, 0.76);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-shell.is-scrolled {
+  background: rgba(9, 10, 13, 0.9);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.glass-cta {
+  background: rgba(9, 10, 13, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.glass-cta:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+/* Subtle continuous hero drift (does not delay first-frame LCP paint) */
+.hero-drift {
+  animation: heroDrift 26s ease-in-out infinite alternate;
+  transform-origin: 62% 54%;
+}
+
+@keyframes heroDrift {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* Scroll-scrubbed manifesto words */
+.m-word {
+  color: #d4d4d8;
+  transition: color 0.32s ease;
+}
+.m-word.is-lit {
+  color: #09090b;
+}
+
+/* Scroll reveal for below-the-fold architectural chapters */
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js-ready .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Swiss hairline stage tabs */
+.stage-tab {
+  position: relative;
+  color: #71717a;
+  transition: color 0.2s ease;
+}
+.stage-tab:hover {
+  color: #09090b;
+}
+.stage-tab[aria-selected="true"] {
+  color: #09090b;
+}
+.stage-tab[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #09090b;
+}
+
+/* Hide scrollbars cleanly on horizontal tab strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hairline range sliders */
+input[type="range"].swiss-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: #d4d4d8;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].swiss-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #09090b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #09090b;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].swiss-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].swiss-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #09090b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #09090b;
+}
+
+/* Bar transition */
+.demand-bar {
+  transition: height 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  background: #09090b;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Editorial prose for blog articles & legal documents */
+.prose-editorial h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  color: #09090b;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(9, 9, 11, 0.1);
+}
+
+.prose-editorial h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: #09090b;
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+.prose-editorial p {
+  font-size: 1rem;
+  line-height: 1.78;
+  color: #3f3f46;
+  margin: 1rem 0;
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  margin: 1.25rem 0;
+  padding-left: 1.5rem;
+  color: #3f3f46;
+}
+
+.prose-editorial ul {
+  list-style-type: disc;
+}
+
+.prose-editorial ol {
+  list-style-type: decimal;
+}
+
+.prose-editorial li {
+  margin: 0.45rem 0;
+  line-height: 1.7;
+}
+
+.prose-editorial a {
+  color: #1b4596;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose-editorial a:hover {
+  color: #09090b;
+}
+
+.prose-editorial strong {
+  color: #09090b;
+  font-weight: 600;
+}
+
+.prose-editorial blockquote {
+  margin: 1.75rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 2px solid #09090b;
+  background: #f7f6f3;
+  color: #09090b;
+}
+
+.prose-editorial table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.875rem;
+}
+
+.prose-editorial thead {
+  background: #09090b;
+  color: #ffffff;
+}
+
+.prose-editorial th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.prose-editorial td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(9, 9, 11, 0.1);
+  color: #3f3f46;
+}
+
+.prose-editorial td:first-child {
+  font-weight: 600;
+  color: #09090b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-drift { animation: none; }
+  .reveal, .demand-bar, .m-word { transition: none !important; opacity: 1 !important; transform: none !important; }
+}

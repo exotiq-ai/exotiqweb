@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | exotiq"
+  description="The page you requested could not be found on exotiq.ai."
+  noindex={true}
+>
+  <section class="surface-dots min-h-[78vh] flex items-center justify-center px-6 pt-32 pb-24">
+    <div class="max-w-lg text-center">
+      <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">404 · PAGE NOT FOUND</p>
+      <h1 class="font-dfaalt font-bold text-4xl sm:text-5xl text-[#09090b] mb-5">
+        We couldn’t find that page.
+      </h1>
+      <p class="text-[16px] text-[#52525b] leading-relaxed mb-9">
+        The link may have moved or expired. Jump back to the Command Center overview or schedule a walkthrough.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center h-11 px-6 rounded-full bg-[#09090b] text-white text-sm font-medium hover:bg-neutral-800 transition-colors"
+        >
+          Back to Home
+        </a>
+        <a
+          href="/demo"
+          class="inline-flex items-center h-11 px-6 rounded-full border border-black/15 bg-white text-[#09090b] text-sm font-medium hover:border-black/40 transition-colors"
+        >
+          Book a Demo
+        </a>
+        <a
+          href="/pricing"
+          class="inline-flex items-center h-11 px-6 rounded-full border border-black/15 bg-white text-[#09090b] text-sm font-medium hover:border-black/40 transition-colors"
+        >
+          Pricing
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

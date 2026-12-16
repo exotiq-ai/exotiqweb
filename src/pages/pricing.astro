@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FleetEconomics from '../components/FleetEconomics.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ClosingBookend from '../components/ClosingBookend.astro';
+import { CORE_FAQS, PLAN_DIFFERENCES, PRICING_TIERS, SITE } from '../data/site';
+import { breadcrumbSchema, faqPageSchema, pricingProductSchema } from '../data/structuredData';
+---
+
+<BaseLayout
+  title="Pricing — Exotiq Command Center"
+  description="Simple per-vehicle pricing with every capability included. Pro $39/car/mo (1–15), Business $29/car/mo (16–50), Enterprise custom (51+). 0% direct booking commission and 30-day free trial after onboarding."
+  canonicalPath="/pricing"
+  structuredData={[
+    pricingProductSchema,
+    faqPageSchema(CORE_FAQS),
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE.url}/` },
+      { name: 'Pricing', url: `${SITE.url}/pricing` },
+    ]),
+  ]}
+>
+  <!-- Single Clean Pricing Header + Toggle + Cards -->
+  <section class="surface-dots pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto">
+      <div class="max-w-3xl mb-12 sm:mb-16">
+        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">
+          PER-VEHICLE PRICING · ALL CAPABILITIES INCLUDED
+        </p>
+        <h1 class="font-dfaalt font-bold text-[42px] sm:text-[62px] leading-[1.01] text-[#09090b] mb-6">
+          Pay for the cars you run. Keep 100% of direct bookings.
+        </h1>
+        <p class="text-[17px] text-[#52525b] leading-relaxed max-w-2xl">
+          Every plan includes the full Command Center — MotorIQ Event Demand pricing, direct checkout on exotiq.rent, 4-step photo check-ins, AI Studio rendering, Margin partner payouts, Vault, and Ask Rari.
+        </p>
+      </div>
+
+      <!-- High-Contrast Monthly / Annual Billing Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-black/10">
+        <div
+          role="tablist"
+          aria-label="Billing cadence"
+          class="inline-flex items-center rounded-full bg-white border border-black/15 p-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-billing-btn="annual"
+            class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#09090b] text-white transition-colors cursor-pointer"
+          >
+            Annual · Save 2 months
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-billing-btn="monthly"
+            class="px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#52525b] hover:text-[#09090b] transition-colors cursor-pointer"
+          >
+            Monthly
+          </button>
+        </div>
+        <p class="text-xs font-mono text-[#52525b]">
+          30-day free trial starts after founder-led onboarding · Card on file · $0 charged for 30 days
+        </p>
+      </div>
+
+      <!-- 3 Tier Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {PRICING_TIERS.map((tier) => (
+          <div
+            class:list={[
+              'flex flex-col justify-between p-8 border transition-colors',
+              tier.popular
+                ? 'bg-[#09090b] text-white border-[#09090b]'
+                : 'bg-white text-[#09090b] border-black/15',
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span
+                  class:list={[
+                    'font-tech text-[10px] uppercase',
+                    tier.popular ? 'text-[#64b5e5]' : 'text-[#1b4596]',
+                  ]}
+                >
+                  {tier.label}
+                </span>
+                <span
+                  class:list={[
+                    'font-mono text-xs',
+                    tier.popular ? 'text-white/60' : 'text-[#71717a]',
+                  ]}
+                >
+                  {tier.vehicleRange}
+                </span>
+              </div>
+
+              <h2 class="font-dfaalt font-bold text-3xl mb-2">{tier.name}</h2>
+              <p
+                class:list={[
+                  'text-sm leading-relaxed mb-8 min-h-[42px]',
+                  tier.popular ? 'text-white/65' : 'text-[#52525b]',
+                ]}
+              >
+                {tier.tagline}
+              </p>
+
+              <!-- Dynamic Price Display -->
+              <div class="pb-8 mb-8 border-b border-current/10 min-h-[96px]">
+                {tier.monthlyPrice !== null && tier.annualPrice !== null ? (
+                  <>
+                    <div class="flex items-baseline gap-1.5">
+                      <span
+                        class="font-dfaalt font-bold text-5xl tabular-nums"
+                        data-price-value
+                        data-annual={`$${tier.annualPrice}`}
+                        data-monthly={`$${tier.monthlyPrice}`}
+                      >
+                        ${tier.annualPrice}
+                      </span>
+                      <span
+                        class:list={[
+                          'text-sm font-mono whitespace-nowrap',
+                          tier.popular ? 'text-white/60' : 'text-[#71717a]',
+                        ]}
+                        data-price-unit
+                      >
+                        / car / year
+                      </span>
+                    </div>
+                    <p
+                      class:list={[
+                        'text-xs font-mono mt-2',
+                        tier.popular ? 'text-[#64b5e5]' : 'text-[#1b4596]',
+                      ]}
+                      data-price-note
+                      data-annual-note={`Equivalent to $${(tier.annualPrice / 12).toFixed(2)}/car/mo · 2 months free`}
+                      data-monthly-note={`Or $${tier.annualPrice}/vehicle/year billed annually (save 2 months)`}
+                    >
+                      Equivalent to ${(tier.annualPrice / 12).toFixed(2)}/car/mo · 2 months free
+                    </p>
+                  </>
+                ) : (
+                  <div>
+                    <span class="font-dfaalt font-bold text-5xl">Custom</span>
+                    <p class="text-xs font-mono text-[#71717a] mt-2">
+                      Volume per-vehicle rates · Dedicated onboarding &amp; SLA
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {tier.inheritLabel && (
+                <p
+                  class:list={[
+                    'font-tech text-[10px] uppercase mb-4',
+                    tier.popular ? 'text-white/55' : 'text-[#71717a]',
+                  ]}
+                >
+                  {tier.inheritLabel}
+                </p>
+              )}
+
+              <ul class="space-y-3 text-sm mb-10">
+                {tier.features.map((feat) => (
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class:list={[
+                        'font-mono text-xs pt-0.5',
+                        tier.popular ? 'text-[#64b5e5]' : 'text-[#1b4596]',
+                      ]}
+                    >
+                      +
+                    </span>
+                    <span class={tier.popular ? 'text-white/85' : 'text-[#3f3f46]'}>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              href={`/demo?plan=${tier.id}`}
+              data-track-cta="pricing_card_demo_click"
+              data-cta-location={`pricing_${tier.id}`}
+              class:list={[
+                'inline-flex items-center justify-center gap-2 h-12 rounded-full text-sm font-semibold transition-colors',
+                tier.popular
+                  ? 'bg-white text-[#09090b] hover:bg-neutral-200'
+                  : 'bg-[#09090b] text-white hover:bg-neutral-800',
+              ]}
+            >
+              <span>{tier.id === 'enterprise' ? 'Book Enterprise Call' : `Book Demo for ${tier.name}`}</span>
+              <span>→</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Fleet Economics Calculator -->
+  <section class="surface-graph py-20 sm:py-28 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10">
+        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">FLEET ROI MODEL</p>
+        <h2 class="font-dfaalt font-bold text-[34px] sm:text-[46px] leading-[1.04] text-[#09090b]">
+          See how fast Exotiq pays for itself.
+        </h2>
+      </div>
+      <FleetEconomics />
+    </div>
+  </section>
+
+  <!-- Plan Comparison Matrix -->
+  <section class="bg-white py-20 sm:py-28 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-[1260px] mx-auto">
+      <div class="mb-10">
+        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">SIDE-BY-SIDE</p>
+        <h2 class="font-dfaalt font-bold text-[32px] sm:text-[44px] text-[#09090b]">
+          What scales across plans.
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto border border-black/15">
+        <table class="w-full text-left text-sm min-w-[600px]">
+          <thead class="bg-[#09090b] text-white font-tech text-[11px] uppercase">
+            <tr>
+              <th class="px-6 py-4">CAPABILITY</th>
+              <th class="px-6 py-4">PRO</th>
+              <th class="px-6 py-4">BUSINESS</th>
+              <th class="px-6 py-4">ENTERPRISE</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-black/10">
+            {PLAN_DIFFERENCES.map((row) => (
+              <tr>
+                <td class="px-6 py-4 font-semibold text-[#09090b]">{row.feature}</td>
+                <td class="px-6 py-4 text-[#52525b]">{row.pro}</td>
+                <td class="px-6 py-4 text-[#09090b] font-medium">{row.business}</td>
+                <td class="px-6 py-4 text-[#09090b] font-medium">{row.enterprise}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Synced FAQ -->
+  <section class="bg-[#f7f6f3] py-20 sm:py-28 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-4xl mx-auto">
+      <FaqAccordion items={CORE_FAQS} />
+    </div>
+  </section>
+
+  <ClosingBookend />
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-billing-btn]');
+  const vals = document.querySelectorAll<HTMLElement>('[data-price-value]');
+  const units = document.querySelectorAll<HTMLElement>('[data-price-unit]');
+  const notes = document.querySelectorAll<HTMLElement>('[data-price-note]');
+
+  const setBilling = (mode: 'annual' | 'monthly') => {
+    btns.forEach((b) => {
+      const active = b.dataset.billingBtn === mode;
+      b.setAttribute('aria-selected', String(active));
+      b.className = active
+        ? 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#09090b] text-white transition-colors cursor-pointer'
+        : 'px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#52525b] hover:text-[#09090b] transition-colors cursor-pointer';
+    });
+    vals.forEach((el) => {
+      el.textContent = mode === 'annual' ? el.dataset.annual || '' : el.dataset.monthly || '';
+    });
+    units.forEach((el) => {
+      el.textContent = mode === 'annual' ? '/ car / year' : '/ car / mo';
+    });
+    notes.forEach((el) => {
+      el.textContent =
+        mode === 'annual' ? el.dataset.annualNote || '' : el.dataset.monthlyNote || '';
+    });
+  };
+
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const mode = b.dataset.billingBtn === 'monthly' ? 'monthly' : 'annual';
+      setBilling(mode);
+    })
+  );
+</script>

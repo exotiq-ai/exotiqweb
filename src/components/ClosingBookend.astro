@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import heroRegera from '../assets/hero/koenigsegg-regera.jpg';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  subcopy?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  eyebrow = 'OPERATOR-LED ONBOARDING · 30-DAY TRIAL',
+  heading = 'Start running your fleet from one command center.',
+  subcopy = '30 minutes with our founder. See your pricing, bookings, photo check-ins, partner payouts, and direct storefront live.',
+  ctaLabel = 'Book a 30-minute walkthrough',
+  ctaHref = '/demo',
+} = Astro.props;
+---
+
+<section class="relative bg-black text-white overflow-hidden">
+  <div class="relative py-28 sm:py-40 px-6 sm:px-10">
+    <div class="absolute inset-0 pointer-events-none">
+      <Picture
+        src={heroRegera}
+        formats={['avif', 'webp']}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-center grayscale opacity-30"
+      />
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(to top, #000000 0%, rgba(0,0,0,0.58) 50%, rgba(0,0,0,0.86) 100%);"
+      ></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1260px] mx-auto">
+      <div class="max-w-2xl">
+        <p class="font-tech text-[11px] uppercase text-[#64b5e5] mb-5">{eyebrow}</p>
+        <h2 class="font-dfaalt font-bold text-[38px] sm:text-[62px] leading-[1.0] text-white mb-6">
+          {heading}
+        </h2>
+        <p class="text-[16px] sm:text-[18px] text-white/65 leading-relaxed mb-10 max-w-xl">
+          {subcopy}
+        </p>
+        <div class="flex flex-wrap items-center gap-5">
+          <a
+            href={ctaHref}
+            data-track-cta="closing_demo_click"
+            data-cta-location="closing_bookend"
+            class="inline-flex items-center gap-3 h-13 px-7 rounded-full bg-white text-[#09090b] text-[15px] font-semibold hover:bg-neutral-200 transition-colors"
+          >
+            <span>{ctaLabel}</span>
+            <span>→</span>
+          </a>
+          <a
+            href="/pricing"
+            class="text-[14px] text-white/65 hover:text-white transition-colors underline underline-offset-8 decoration-white/25"
+          >
+            See transparent pricing
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

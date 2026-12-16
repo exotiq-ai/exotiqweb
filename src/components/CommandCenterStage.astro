@@ -1,0 +1,210 @@
+---
+import { Picture } from 'astro:assets';
+import imgDashboard from '../assets/command-center/dashboard.png';
+import imgDemand from '../assets/command-center/motoriq-demand.png';
+import imgPricing from '../assets/command-center/motoriq-pricing.png';
+import imgFleet from '../assets/command-center/fleet-grid.png';
+import imgMargin from '../assets/command-center/margin-pnl.png';
+import imgVault from '../assets/command-center/vault.png';
+import imgMobileOps from '../assets/command-center/mobile-ops.png';
+
+const stages = [
+  {
+    id: 'briefing',
+    num: '01',
+    label: 'Briefing',
+    kicker: '01 / DAILY MORNING BRIEFING',
+    desc: 'Every open balance, direct booking request, overdue return, and MotorIQ rate move surfaced automatically each morning — plus instant AI summaries via Ask Rari.',
+    img: imgDashboard,
+    alt: 'Exotiq Command Center morning briefing dashboard showing live fleet KPIs and prioritized action items',
+    hasMobileOverlay: false,
+  },
+  {
+    id: 'demand',
+    num: '02',
+    label: 'Event Demand',
+    kicker: '02 / MOTORIQ EVENT DEMAND ENGINE',
+    desc: 'City-level event forecasting across conferences, races, and collector weekends — modeling expected attendance, optimal class rate ranges, and historical backtesting.',
+    img: imgDemand,
+    alt: 'MotorIQ Event Demand Forecast for Miami modeling up to +35% lift across 125K expected attendees',
+    hasMobileOverlay: false,
+  },
+  {
+    id: 'pricing',
+    num: '03',
+    label: 'Dynamic Pricing',
+    kicker: '03 / DYNAMIC PRICING & EVENT QUOTES',
+    desc: 'Confidence-scored base-rate moves and date-specific event quotes applied in one click — never overwriting your underlying floor and ceiling guardrails.',
+    img: imgPricing,
+    alt: 'MotorIQ Dynamic Pricing recommendations and date-specific event quotes for Porsche 911 Turbo S and Ferrari 296 GTB',
+    hasMobileOverlay: false,
+  },
+  {
+    id: 'fleet',
+    num: '04',
+    label: 'Fleet & Ops Mode',
+    kicker: '04 / FLEET GRID, AI STUDIO & MOBILE OPS MODE',
+    desc: 'Unified dark-studio vehicle cards synced directly to your exotiq.rent storefront, paired with Mobile Ops Mode so lot staff mark cars fueled, washed, and ready in one tap.',
+    img: imgFleet,
+    alt: 'Exotiq Fleet grid displaying studio-rendered Porsche 911 Turbo S and Mercedes-AMG GT cards with operational status',
+    hasMobileOverlay: true,
+  },
+  {
+    id: 'margin',
+    num: '05',
+    label: 'Margin & P&L',
+    kicker: '05 / PER-VEHICLE P&L & PARTNER PAYOUTS',
+    desc: 'True per-vehicle profitability after fees, expenses, and refunds — plus automated consignment owner tracking with itemized ACH and Wire payout ledgers.',
+    img: imgMargin,
+    alt: 'Exotiq Margin per-vehicle P&L dashboard tracking $3M gross booked, 96.5% margin, and partner payouts',
+    hasMobileOverlay: false,
+  },
+  {
+    id: 'vault',
+    num: '06',
+    label: 'Vault',
+    kicker: '06 / COMPLIANCE, AGREEMENTS & VERIFICATION',
+    desc: 'Every insurance policy, registration, signed order form, and driver verification guarded in one vault with 30/14/7-day expiration radar.',
+    img: imgVault,
+    alt: 'Exotiq Vault compliance dashboard tracking insurance expiration alerts and vehicle documentation',
+    hasMobileOverlay: false,
+  },
+] as const;
+---
+
+<div data-cc-stage>
+  <!-- Architectural Hairline Tab Rail (zero vertical/horizontal scrollbar chrome) -->
+  <div class="flex items-center justify-between gap-4 border-b border-black/10 mb-8">
+    <div
+      role="tablist"
+      aria-label="Command Center screens"
+      class="flex items-center gap-5 sm:gap-6 lg:gap-7 whitespace-nowrap text-[13px] font-medium overflow-x-auto overflow-y-hidden no-scrollbar min-w-0 flex-1"
+    >
+      {stages.map((s, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`cc-tab-${s.id}`}
+          aria-controls={`cc-panel-${s.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-stage-btn={s.id}
+          data-stage-kicker={s.kicker}
+          data-stage-desc={s.desc}
+          data-has-mobile={s.hasMobileOverlay ? 'true' : 'false'}
+          class="stage-tab py-4 cursor-pointer shrink-0"
+        >
+          <span class="font-mono text-[11px] opacity-55 mr-1.5">{s.num}</span>
+          {s.label}
+        </button>
+      ))}
+    </div>
+    <span class="hidden xl:inline-block font-tech text-[10px] uppercase text-[#71717a] shrink-0 pl-4 whitespace-nowrap">
+      LIVE COMMAND CENTER UI
+    </span>
+  </div>
+
+  <!-- Real Full-Width Product Stage (100% unobstructed Command Center UI) -->
+  <div class="relative">
+    <div class="relative rounded-xl bg-white frame-elevation overflow-hidden">
+      {stages.map((s, idx) => (
+        <div
+          id={`cc-panel-${s.id}`}
+          role="tabpanel"
+          aria-labelledby={`cc-tab-${s.id}`}
+          data-stage-panel={s.id}
+          class:list={[idx === 0 ? 'block' : 'hidden']}
+        >
+          <Picture
+            src={s.img}
+            formats={['avif', 'webp']}
+            widths={[768, 1280, 1440]}
+            sizes="(max-width: 768px) 100vw, 1200px"
+            alt={s.alt}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            class="w-full h-auto block bg-white"
+          />
+        </div>
+      ))}
+
+      <!-- Opaque Floating Mobile Ops Mode Phone (strictly mounted only on Fleet & Ops tab) -->
+      <div
+        data-mobile-ops-overlay
+        aria-hidden="true"
+        class="hidden pointer-events-none absolute bottom-5 right-5 w-[206px] rounded-[28px] p-1.5 bg-[#09090b] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/15 z-20"
+      >
+        <div class="rounded-[22px] overflow-hidden bg-white">
+          <Picture
+            src={imgMobileOps}
+            formats={['avif', 'webp']}
+            widths={[390, 480]}
+            sizes="206px"
+            alt="Exotiq Mobile Ops Mode for lot staff"
+            loading="eager"
+            decoding="async"
+            class="w-full h-auto block bg-white"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Caption Ledger + Clean Walkthrough CTA -->
+  <div class="mt-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start">
+    <div class="md:col-span-3">
+      <p data-stage-kicker-out class="font-tech text-[11px] uppercase text-[#1b4596]">
+        {stages[0].kicker}
+      </p>
+    </div>
+    <div class="md:col-span-6">
+      <p data-stage-desc-out class="text-[15px] text-[#52525b] leading-relaxed">
+        {stages[0].desc}
+      </p>
+    </div>
+    <div class="md:col-span-3 flex md:justify-end">
+      <a
+        href="/demo"
+        data-track-cta="stage_walkthrough_click"
+        data-cta-location="command_center_stage"
+        class="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#09090b] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors whitespace-nowrap"
+      >
+        <span>Book live walkthrough</span>
+        <span class="text-white/60">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-cc-stage]').forEach((root) => {
+    const btns = root.querySelectorAll<HTMLButtonElement>('[data-stage-btn]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-stage-panel]');
+    const kickerOut = root.querySelector<HTMLElement>('[data-stage-kicker-out]');
+    const descOut = root.querySelector<HTMLElement>('[data-stage-desc-out]');
+    const overlay = root.querySelector<HTMLElement>('[data-mobile-ops-overlay]');
+
+    const activate = (id: string) => {
+      btns.forEach((b) => {
+        const isTarget = b.dataset.stageBtn === id;
+        b.setAttribute('aria-selected', String(isTarget));
+        if (isTarget) {
+          if (kickerOut) kickerOut.textContent = b.dataset.stageKicker || '';
+          if (descOut) descOut.textContent = b.dataset.stageDesc || '';
+          const showMob = b.dataset.hasMobile === 'true';
+          if (overlay) {
+            overlay.classList.toggle('lg:block', showMob);
+          }
+        }
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.dataset.stagePanel !== id);
+      });
+    };
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        if (b.dataset.stageBtn) activate(b.dataset.stageBtn);
+      });
+    });
+  });
+</script>

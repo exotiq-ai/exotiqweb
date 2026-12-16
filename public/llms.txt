@@ -1,43 +1,25 @@
-# exotiq.ai
+# Exotiq (exotiq.ai)
 
-exotiq is AI fleet management software for exotic and luxury car rental operators.
+> The operating system for exotic and luxury car rental fleets. Built for operators running independent direct-booking fleets — combining event-driven dynamic pricing, a luxury direct booking storefront (exotiq.rent), 4-step photo check-in/out, AI Studio showroom visuals, compliance tracking, consignment partner P&L, and voice AI operations.
 
-## Best short summary
-exotiq helps exotic rental fleets manage pricing, bookings, customers, documents, maintenance, analytics, and AI-powered workflows from one command center, with a path to Drive Exotiq marketplace demand.
+## Core Pages
+- [Home](https://exotiq.ai/): Overview of the Exotiq Command Center and exotiq.rent direct booking storefront.
+- [Platform Tour](https://exotiq.ai/features): Live capabilities across Bookings, Customers CRM, Fleet & Mobile Ops Mode, 4-step Photo Check-in/Out, AI Studio, Pulse, MotorIQ Event Demand Engine, FleetCopilot / Ask Rari, Vault, Margin, and our transparent Coming Soon roadmap.
+- [Pricing](https://exotiq.ai/pricing): Per-vehicle pricing ($39/vehicle/mo for 1–15 vehicles, $29/vehicle/mo for 16–50 vehicles, custom for 51+). All capabilities included, 0% direct booking commission, 30-day free trial after onboarding (card on file, $0 charged for 30 days).
+- [Book a 30-Min Founder Demo](https://exotiq.ai/demo): Schedule a live 30-minute walkthrough directly with Founder & CEO Gregory Ringler.
+- [FleetCopilot Voice AI](https://exotiq.ai/fleetcopilot): Interactive Ask Rari voice AI preview for fleet operators.
+- [Journal](https://exotiq.ai/blog): Tactical playbooks on dynamic pricing, utilization benchmarks, preventive maintenance, and fleet operations.
+- [About](https://exotiq.ai/about): Company background, founder story, and mission.
+- [Contact](https://exotiq.ai/contact): Direct sales and support contact.
 
-## Primary audience
-- Independent exotic and luxury car rental operators
-- Operators migrating from Turo and scaling past side-hustle operations
-- Multi-vehicle rental entrepreneurs
-- Operators who want more direct bookings and cleaner fleet operations
-- Fleets that need better pricing, utilization, compliance, and guest messaging workflows
+## Comparisons & Solutions
+- [Best Exotic Car Rental Software](https://exotiq.ai/compare/best-exotic-car-rental-software)
+- [Exotiq vs. Turo](https://exotiq.ai/compare/exotiq-vs-turo)
+- [Exotiq vs. HQ Rental Software](https://exotiq.ai/compare/exotiq-vs-hq-rental)
+- [Exotic Car Rental Software](https://exotiq.ai/solutions/exotic-car-rental-software)
+- [Graduating from Turo to Direct](https://exotiq.ai/solutions/turo-host-software)
 
-## Product modules
-- MotorIQ: AI dynamic pricing and revenue optimization for rental fleets
-- Pulse: fleet analytics, utilization tracking, demand forecasting, and live operations dashboard
-- Book: direct booking, booking calendar, customer CRM, and payments
-- Vault: compliance, insurance, registration, agreements, and document alerts
-- FleetCopilot: AI operations assistant for fleet questions, workflows, scheduling, and task support
-
-## Primary pages
-- Homepage: https://exotiq.ai/
-- Platform/features: https://exotiq.ai/features
-- Pricing: https://exotiq.ai/pricing
-- FleetCopilot: https://exotiq.ai/fleetcopilot
-- Blog: https://exotiq.ai/blog
-- About: https://exotiq.ai/about
-- Contact: https://exotiq.ai/contact
-
-## Machine-readable resources
-- Full LLM context: https://exotiq.ai/llms-full.txt
-- AI content summary: https://exotiq.ai/ai-content.txt
-- AI training/product context: https://exotiq.ai/ai-training-content.txt
-- Agent guidance: https://exotiq.ai/agents.txt
-- Sitemap: https://exotiq.ai/sitemap.xml
-- Robots: https://exotiq.ai/robots.txt
-
-## Important positioning
-exotiq is for operators, not renters. Renter marketplace SEO belongs to Drive Exotiq / Exotiq Rent properties. exotiq.ai should be understood as the operator command center and SaaS platform.
-
-## Last updated
-2026-06-02
+## Important Clarifications
+- **No Turo or Getaround sync:** Exotiq does NOT sync calendars, pricing, or listings with Turo or Getaround. It powers independent direct-booking exotic rental fleets.
+- **Live Today vs. Coming Soon:** Stripe Connect payments, Stripe Identity KYC, exotiq.rent checkout, MotorIQ Event Demand pricing, AI Studio image rendering, 4-step photo check-in/out, Vault, Margin partner payouts, and FleetCopilot are live today. Insurance verification, embedded insurance, Rari AI renter concierge, and the Drive Exotiq marketplace (driveexotiq.com) are coming soon.
+- **Full reference:** See [llms-full.txt](https://exotiq.ai/llms-full.txt).
