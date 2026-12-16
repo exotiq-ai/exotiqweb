@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClosingBookend from '../../components/ClosingBookend.astro';
 import JournalEntry from '../../components/JournalEntry.astro';
 import { SITE } from '../../data/site';
-import { breadcrumbSchema } from '../../data/structuredData';
+import { breadcrumbSchema, IDS, itemListSchema, webPageSchema } from '../../data/structuredData';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()
@@ -24,13 +24,27 @@ const formatLabel = (slug: string) =>
   description="Tactical playbooks on exotic fleet operations, event-driven dynamic pricing, direct bookings, preventive maintenance, and utilization benchmarks."
   canonicalPath="/blog"
   structuredData={[
+    webPageSchema({
+      url: `${SITE.url}/blog/`,
+      name: 'Journal — Fleet Playbooks & Pricing Strategy | exotiq',
+      description: 'Tactical playbooks on exotic fleet operations, event-driven dynamic pricing, direct bookings, preventive maintenance, and utilization benchmarks.',
+      type: 'CollectionPage',
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'Blog',
       name: 'Exotiq Journal',
       url: `${SITE.url}/blog/`,
-      publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
+      publisher: { '@id': IDS.org },
     },
+    itemListSchema({
+      name: 'Exotiq Journal Playbooks',
+      items: posts.map((p) => ({
+        name: p.data.title,
+        url: `/blog/${p.data.slug}/`,
+        description: p.data.excerpt,
+      })),
+    }),
     breadcrumbSchema([
       { name: 'Home', url: `${SITE.url}/` },
       { name: 'Journal', url: `${SITE.url}/blog/` },

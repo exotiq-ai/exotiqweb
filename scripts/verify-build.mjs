@@ -43,13 +43,18 @@ const requiredFiles = [
   'about/index.html',
   'contact/index.html',
   'investors/index.html',
+  'faq/index.html',
   'blog/index.html',
   'blog/ai-pricing-vs-manual-pricing-for-rental-fleets/index.html',
   'blog/turo-dynamic-pricing-playbook-2026/index.html',
+  'blog/how-to-move-exotic-car-rental-fleet-from-turo-to-direct-bookings/index.html',
+  'blog/exotic-car-consignment-split-and-partner-payout-guide/index.html',
+  'blog/event-based-pricing-for-exotic-car-rentals-f1-art-basel/index.html',
   'compare/best-exotic-car-rental-software/index.html',
   'compare/exotiq-vs-turo/index.html',
   'compare/exotiq-vs-hq-rental/index.html',
   'solutions/exotic-car-rental-software/index.html',
+  'solutions/consignment-fleet-software/index.html',
   'solutions/turo-host-software/index.html',
   'terms/index.html',
   'website-terms/index.html',
@@ -59,6 +64,7 @@ const requiredFiles = [
   '404.html',
   'sitemap-index.xml',
   'sitemap-0.xml',
+  'rss.xml',
   'robots.txt',
   'llms.txt',
   'llms-full.txt',
@@ -147,7 +153,13 @@ for (const file of htmlFiles) {
   for (const el of tags) {
     if (el.tagName === 'img' && attr(el, 'alt') === undefined) fail(rel + ': missing image alt attribute');
     if (el.tagName === 'a') links.add(attr(el, 'href'));
-    if (el.tagName === 'link' && attr(el, 'rel') !== 'canonical') links.add(attr(el, 'href'));
+    if (el.tagName === 'link' && attr(el, 'rel') !== 'canonical') {
+      if (attr(el, 'href')) links.add(attr(el, 'href'));
+      const imgSrcset = attr(el, 'imagesrcset');
+      if (imgSrcset) {
+        for (const source of imgSrcset.split(',')) links.add(source.trim().split(/\s+/)[0]);
+      }
+    }
     if (attr(el, 'src')) links.add(attr(el, 'src'));
     const srcset = attr(el, 'srcset');
     if (srcset && !srcset.includes('data:')) {
@@ -163,11 +175,18 @@ for (const file of htmlFiles) {
   if (!title || titles.has(title)) fail(rel + ': title missing or reused');
   titles.add(title);
   if (meta('description').length !== 1 || !meta('description')[0]?.trim()) fail(rel + ': invalid description');
-  const noindex = route === '/404.html' || route === '/thanks/demo/';
+  const noindex = route === '/404.html' || route === '/thanks/demo/' || route.startsWith('/blog/tag/');
   if (meta('robots').length !== 1 || /\bnoindex\b/i.test(meta('robots')[0]) !== noindex) {
     fail(rel + ': unexpected robots directive');
   }
-  if (!noindex) routes.add(origin + route);
+  if (!noindex) {
+    routes.add(origin + route);
+    const alternates = getTags('link').filter((el) => attr(el, 'rel') === 'alternate');
+    const hasEnUs = alternates.some((el) => attr(el, 'hreflang') === 'en-US' && attr(el, 'href') === origin + route);
+    const hasXDef = alternates.some((el) => attr(el, 'hreflang') === 'x-default' && attr(el, 'href') === origin + route);
+    if (!hasEnUs || !hasXDef) fail(rel + ': missing en-US or x-default hreflang alternate');
+  }
+  if (!meta('og:image:alt')[0]?.trim()) fail(rel + ': missing og:image:alt');
   const canonicals = getTags('link').filter((el) => attr(el, 'rel') === 'canonical');
   if (canonicals.length !== 1 || attr(canonicals[0], 'href') !== origin + route ||
       meta('og:url')[0] !== origin + route) {
@@ -222,7 +241,7 @@ for (const [route, { links }] of pages) {
     if (!pages.has(pathname) && target) redirectLinks.add(pathname);
   }
 }
-if (redirectLinks.size) warn('Use trailing slashes to avoid Netlify redirects: ' + [...redirectLinks].join(', '));
+if (redirectLinks.size) fail('Use trailing slashes to avoid Netlify 301 redirects: ' + [...redirectLinks].join(', '));
 
 // Each indexable page must appear exactly once, using its actual final URL.
 const locations = (name) => [...fs.readFileSync(path.join(DIST, name), 'utf8')
@@ -234,6 +253,13 @@ if (assets.has('/sitemap-index.xml')) {
     if (url.origin !== origin || !assets.has(url.pathname)) {
       fail('Invalid sitemap reference: ' + map);
       continue;
+    }
+    const mapXml = fs.readFileSync(path.join(DIST, url.pathname), 'utf8');
+    const urlBlocks = [...mapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+    for (const block of urlBlocks) {
+      if (!/<lastmod>[^<]+<\/lastmod>/.test(block[1])) {
+        fail('Sitemap entry missing <lastmod>: ' + block[1].slice(0, 100));
+      }
     }
     for (const entry of locations(url.pathname)) {
       if (!routes.has(entry) || included.has(entry)) fail('Unexpected or duplicate sitemap URL: ' + entry);
@@ -251,7 +277,15 @@ if (!termsHtml.includes('id="renter-terms"') || !termsHtml.includes('id="operato
   fail('terms/index.html: missing required #renter-terms or #operator-terms anchor IDs');
 }
 
-// Check public txt files for forbidden strings
+// Verify rss.xml and dynamic llms*.txt contain live blog posts
+const rssXml = fs.existsSync(path.join(DIST, 'rss.xml')) ? fs.readFileSync(path.join(DIST, 'rss.xml'), 'utf8') : '';
+if (!rssXml.includes('<rss version="2.0"') || !rssXml.includes('how-to-move-exotic-car-rental-fleet-from-turo-to-direct-bookings')) {
+  fail('rss.xml: missing valid RSS 2.0 header or newly published playbook');
+}
+const llmsTxt = fs.existsSync(path.join(DIST, 'llms.txt')) ? fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8') : '';
+if (!llmsTxt.includes('consignment-fleet-software') || !llmsTxt.includes('/faq/')) {
+  fail('llms.txt: missing newly published /faq/ or consignment-fleet-software references');
+}
 for (const txtName of ['llms.txt', 'llms-full.txt', 'ai-content.txt', 'ai-training-content.txt', 'agents.txt']) {
   const full = path.join(DIST, txtName);
   if (!fs.existsSync(full)) continue;

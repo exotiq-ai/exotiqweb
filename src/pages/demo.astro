@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { OPERATORS, SITE, TESTIMONIALS } from '../data/site';
-import { breadcrumbSchema } from '../data/structuredData';
+import { breadcrumbSchema, howToSchema } from '../data/structuredData';
 import imgGregory from '../assets/about/gregory-s8.webp';
 
 const leadQuote = TESTIMONIALS[0];
@@ -12,11 +12,36 @@ const leadQuote = TESTIMONIALS[0];
   title="Book a 30-Minute Walkthrough | exotiq"
   description="Schedule a 30-minute operator-to-operator walkthrough of the Exotiq Command Center directly with founder Gregory Ringler. Live platform tour, fleet ROI modeling, and white-glove migration."
   canonicalPath="/demo"
-  structuredData={breadcrumbSchema([
-    { name: 'Home', url: `${SITE.url}/` },
-    { name: 'Book a Demo', url: `${SITE.url}/demo` },
-  ])}
+  structuredData={[
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE.url}/` },
+      { name: 'Book a Demo', url: `${SITE.url}/demo` },
+    ]),
+    howToSchema({
+      name: 'How to launch your exotic rental fleet on Exotiq',
+      description: 'What we cover in a 30-minute founder walkthrough and onboarding call with Gregory Ringler.',
+      totalTime: 'PT30M',
+      steps: [
+        {
+          name: 'Walk through a booking from start to finish',
+          text: 'Set an event rate, take a direct reservation, document handoff and review the partner payout.',
+        },
+        {
+          name: 'Review your fleet numbers',
+          text: 'Compare subscription costs and marketplace fees for the cars you run.',
+        },
+        {
+          name: 'Build your migration plan and start the 30-day trial',
+          text: 'See what you need to move your vehicles and start a 30-day trial. A card is required for the trial; the call is free.',
+        },
+      ],
+    }),
+  ]}
 >
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://assets.calendly.com" crossorigin />
+    <link rel="preconnect" href="https://calendly.com" crossorigin />
+  </Fragment>
   <section class="surface-dots pt-28 sm:pt-36 pb-24 sm:pb-32 px-4 sm:px-10">
     <div class="max-w-[1260px] mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-16 items-start">
@@ -172,16 +197,16 @@ const leadQuote = TESTIMONIALS[0];
 <script>
   import { trackConversion, trackEngagement } from '../scripts/trackers';
 
-  import { ROI_DEFAULTS } from '../data/site';
+  const ROI_BOUNDS = { minFleetSize: 1, maxFleetSize: 60, minDailyRate: 500, maxDailyRate: 2500 };
 
   const params = new URLSearchParams(window.location.search);
   const fleetSize = Number(params.get('fleet'));
   const dailyRate = Number(params.get('rate'));
   const planId = params.get('plan');
   const plan = planId && /^(pro|business|enterprise)$/.test(planId) ? planId : null;
-  const fleet = Number.isInteger(fleetSize) && fleetSize >= ROI_DEFAULTS.minFleetSize &&
-    fleetSize <= ROI_DEFAULTS.maxFleetSize ? fleetSize : null;
-  const rate = dailyRate >= ROI_DEFAULTS.minDailyRate && dailyRate <= ROI_DEFAULTS.maxDailyRate &&
+  const fleet = Number.isInteger(fleetSize) && fleetSize >= ROI_BOUNDS.minFleetSize &&
+    fleetSize <= ROI_BOUNDS.maxFleetSize ? fleetSize : null;
+  const rate = dailyRate >= ROI_BOUNDS.minDailyRate && dailyRate <= ROI_BOUNDS.maxDailyRate &&
     dailyRate % 50 === 0 ? dailyRate : null;
   const pill = document.getElementById('demo-context-pill');
   if (pill && (fleet || plan)) {

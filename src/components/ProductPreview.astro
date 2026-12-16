@@ -8,8 +8,14 @@ interface Props {
   sizes?: string;
   loading?: 'lazy' | 'eager';
 }
-const { src, alt, widths = [640, 1024, 1440], sizes = '(max-width: 1024px) 100vw, 760px', loading = 'lazy' } = Astro.props;
-const full = await getImage({ src, format: 'webp', width: Math.min(1920, src.width), quality: 90 });
+const {
+  src,
+  alt,
+  widths = [480, 680, 900, 1200, 1440],
+  sizes = '(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 80px), 720px',
+  loading = 'lazy',
+} = Astro.props;
+const full = await getImage({ src, format: 'webp', width: Math.min(1920, src.width), quality: 88 });
 ---
 
 <a
@@ -22,7 +28,7 @@ const full = await getImage({ src, format: 'webp', width: Math.min(1920, src.wid
   <Picture
     src={src}
     formats={['avif', 'webp']}
-    quality={90}
+    quality={76}
     widths={widths}
     sizes={sizes}
     alt={alt}
@@ -38,38 +44,52 @@ const full = await getImage({ src, format: 'webp', width: Math.min(1920, src.wid
 </a>
 
 <script>
-  // One native dialog per page. Without JS each link opens the full-size image.
-  const viewer = document.createElement('dialog');
-  viewer.className = 'product-viewer';
-  viewer.setAttribute('aria-label', 'Product screenshot');
-  viewer.innerHTML = `
-    <div class="flex gap-4 items-center justify-between pl-4 pr-1 py-1">
-      <p class="text-sm text-white"></p>
-      <button type="button" class="cursor-pointer shrink-0 min-h-11 px-3 text-white text-sm font-semibold">Close ×</button>
-    </div>
-    <div role="region" aria-label="Enlarged screenshot" tabindex="0" class="overflow-auto bg-white">
-      <img alt="" />
-    </div>`;
-  const image = viewer.querySelector('img')!;
-  const frame = image.parentElement!;
-  const caption = viewer.querySelector('p')!;
-  viewer.querySelector('button')!.addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', (event) => {
-    if (event.target === viewer) viewer.close();
-  });
-  document.body.appendChild(viewer);
-  document.querySelectorAll<HTMLAnchorElement>('[data-product-preview]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !viewer.showModal) return;
-      event.preventDefault();
-      image.src = link.href;
-      const source = link.querySelector('img')!;
-      image.alt = source.alt;
-      caption.textContent = source.alt;
-      image.style.width = source.width / source.height < 1 ? 'min(90vw, 420px)' : 'clamp(960px, 94vw, 1500px)';
-      viewer.showModal();
-      frame.scrollTo(0, 0);
+  // Lazily mount a single native dialog only when a visitor opens a screenshot.
+  // Without JS each link navigates directly to the full-size image.
+  let viewer: HTMLDialogElement | null = null;
+  let image: HTMLImageElement;
+  let frame: HTMLElement;
+  let caption: HTMLParagraphElement;
+
+  const getViewer = () => {
+    if (viewer) return viewer;
+    viewer = document.createElement('dialog');
+    viewer.className = 'product-viewer';
+    viewer.setAttribute('aria-label', 'Product screenshot');
+    viewer.innerHTML = `
+      <div class="flex gap-4 items-center justify-between pl-4 pr-1 py-1">
+        <p class="text-sm text-white"></p>
+        <button type="button" class="cursor-pointer shrink-0 min-h-11 px-3 text-white text-sm font-semibold">Close ×</button>
+      </div>
+      <div role="region" aria-label="Enlarged screenshot" tabindex="0" class="overflow-auto bg-white">
+        <img alt="" />
+      </div>`;
+    image = viewer.querySelector('img')!;
+    frame = image.parentElement!;
+    caption = viewer.querySelector('p')!;
+    viewer.querySelector('button')!.addEventListener('click', () => viewer?.close());
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) viewer?.close();
     });
+    document.body.appendChild(viewer);
+    return viewer;
+  };
+
+  document.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    const link = target?.closest?.<HTMLAnchorElement>('[data-product-preview]');
+    if (!link) return;
+    const dialog = getViewer();
+    if (!dialog.showModal) return;
+    event.preventDefault();
+    image.src = link.href;
+    const source = link.querySelector('img')!;
+    image.alt = source.alt;
+    caption.textContent = source.alt;
+    image.style.width = source.width / source.height < 1 ? 'min(90vw, 420px)' : 'clamp(960px, 94vw, 1500px)';
+    dialog.showModal();
+    frame.scrollTo(0, 0);
   });
 </script>
 

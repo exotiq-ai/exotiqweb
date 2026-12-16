@@ -1,6 +1,6 @@
 ---
 import ProductPreview from '../components/ProductPreview.astro';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommandCenterStage from '../components/CommandCenterStage.astro';
 import EventDemandInteractive from '../components/EventDemandInteractive.astro';
@@ -11,6 +11,7 @@ import ClosingBookend from '../components/ClosingBookend.astro';
 import { COMING_SOON, CORE_FAQS, OPERATORS, PRICING_TIERS, SITE, TESTIMONIALS } from '../data/site';
 import {
   faqPageSchema,
+  founderSchema,
   organizationSchema,
   softwareApplicationSchema,
   websiteSchema,
@@ -26,6 +27,19 @@ import imgBacktest from '../assets/command-center/motoriq-backtest.png';
 import imgRentCheckout from '../assets/storefront/exotiq-rent-checkout.png';
 
 const leadQuote = TESTIMONIALS[0];
+
+// Generate exact responsive WebP srcset for <link rel="preload" imagesrcset> — on this dark-studio
+// textured photo, WebP compresses ~2.2x smaller than AVIF (~18–45 KB vs ~56–117 KB) with crisp detail.
+const HERO_WIDTHS = [480, 720, 960, 1280, 1600, 1920] as const;
+const HERO_SIZES = '(max-width: 680px) 168vw, (max-width: 960px) 120vw, 95vw';
+const HERO_QUALITY = 74;
+const heroPreloadEntries = await Promise.all(
+  HERO_WIDTHS.map(async (w) => {
+    const img = await getImage({ src: heroRegera, width: w, format: 'webp', quality: HERO_QUALITY });
+    return `${img.src} ${w}w`;
+  })
+);
+const heroPreloadSrcset = heroPreloadEntries.join(', ');
 ---
 
 <BaseLayout
@@ -36,15 +50,25 @@ const leadQuote = TESTIMONIALS[0];
   structuredData={[
     websiteSchema,
     organizationSchema,
+    founderSchema,
     softwareApplicationSchema,
     faqPageSchema(CORE_FAQS),
   ]}
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/webp"
+    imagesrcset={heroPreloadSrcset}
+    imagesizes={HERO_SIZES}
+    fetchpriority="high"
+  />
   <section class="fleet-hero" aria-labelledby="hero-title">
     <div class="hero-body">
       <p class="hero-category">Exotic car rental software</p>
       <h1 class="font-dfaalt font-bold" id="hero-title">Run your fleet.<br />Book direct.</h1>
-      <p class="hero-summary">
+      <p class="hero-summary" data-aeo-answer>
         Set rates, take reservations and track owner payouts in one place.
         Exotiq takes <strong>0% commission</strong> on direct bookings.
       </p>
@@ -66,12 +90,14 @@ const leadQuote = TESTIMONIALS[0];
     <div class="hero-photo">
       <Picture
         src={heroRegera}
-        formats={['avif', 'webp']}
-        widths={[640, 960, 1280, 1600, 1920, 2400]}
-        sizes="(max-width: 680px) 168vw, (max-width: 960px) 120vw, 95vw"
-        quality={80}
+        formats={['webp']}
+        fallbackFormat="jpeg"
+        widths={[...HERO_WIDTHS]}
+        sizes={HERO_SIZES}
+        quality={HERO_QUALITY}
         alt="White Koenigsegg Regera in a dark garage"
         loading="eager"
+        decoding="sync"
         fetchpriority="high"
         class="w-full h-full object-cover"
       />
@@ -155,8 +181,8 @@ const leadQuote = TESTIMONIALS[0];
           <div class="rounded-xl overflow-hidden dark-frame-elevation bg-[#11141c]">
             <ProductPreview
               src={imgRentCheckout}
-              widths={[640, 1024, 1440]}
-              sizes="(max-width: 1024px) 100vw, 760px"
+              widths={[480, 680, 900, 1200, 1440]}
+              sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(100vw - 80px), 760px"
               alt="Renter selects pickup and return dates for a $5,500 per day Lamborghini in the demo fleet"
               loading="lazy"
             />
@@ -210,8 +236,8 @@ const leadQuote = TESTIMONIALS[0];
             <div class="sm:col-span-7 rounded-xl overflow-hidden frame-elevation bg-white">
               <ProductPreview
                 src={imgAiStudio}
-                widths={[640, 1024]}
-                sizes="(max-width: 640px) 100vw, 500px"
+                widths={[480, 680, 960]}
+                sizes="(max-width: 640px) calc(100vw - 48px), 500px"
                 alt="Exotiq AI Studio dark-floor showroom render of a 2023 Porsche 911 Turbo S"
                 loading="lazy"
               />
@@ -231,8 +257,8 @@ const leadQuote = TESTIMONIALS[0];
           <div class="rounded-xl overflow-hidden frame-elevation bg-white">
             <ProductPreview
               src={imgCheckin}
-              widths={[640, 1024]}
-              sizes="(max-width: 1024px) 100vw, 720px"
+              widths={[480, 680, 960, 1280]}
+              sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(100vw - 80px), 720px"
               alt="Exotiq 4-step Check-in vehicle wizard with odometer, fuel slider, and photo walkaround"
               loading="lazy"
             />
@@ -272,7 +298,7 @@ const leadQuote = TESTIMONIALS[0];
           </p>
           <a
             href="/fleetcopilot/"
-            class="inline-flex items-center gap-2 text-sm font-semibold text-[#09090b] hover:text-[#1b4596] transition-colors"
+            class="inline-flex items-center gap-2 min-h-11 py-2 text-sm font-semibold text-[#09090b] hover:text-[#1b4596] transition-colors"
           >
             Try the FleetCopilot voice demo <span>→</span>
           </a>
@@ -309,8 +335,8 @@ const leadQuote = TESTIMONIALS[0];
           <div class="rounded-xl overflow-hidden frame-elevation bg-white">
             <ProductPreview
               src={imgPartners}
-              widths={[640, 1024, 1440]}
-              sizes="(max-width: 1024px) 100vw, 720px"
+              widths={[480, 680, 960, 1280, 1440]}
+              sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(100vw - 80px), 720px"
               alt="Exotiq Margin Vehicle Partners ledger showing lifetime paid, outstanding balance, and ACH or Wire status"
               loading="lazy"
             />

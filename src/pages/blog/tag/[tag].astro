@@ -27,6 +27,7 @@ const { tag, posts } = Astro.props;
   title={`#${tag} — Exotiq Journal`}
   description={`Operator playbooks and guides tagged #${tag} on Exotiq Journal.`}
   canonicalPath={`/blog/tag/${tag}`}
+  robots="noindex, follow"
   structuredData={breadcrumbSchema([
     { name: 'Home', url: `${SITE.url}/` },
     { name: 'Journal', url: `${SITE.url}/blog/` },

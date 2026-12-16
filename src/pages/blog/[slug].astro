@@ -10,11 +10,11 @@ export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return posts.map((post) => ({
     params: { slug: post.data.slug },
-    props: { post },
+    props: { post, allPosts: posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, allPosts } = Astro.props;
 const { Content } = await render(post);
 
 const formatLabel = (slug: string) =>
@@ -26,6 +26,22 @@ const formatLabel = (slug: string) =>
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
+const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(2, Math.round(wordCount / 220));
+
+const relatedPosts = allPosts
+  .filter((p) => p.data.slug !== post.data.slug)
+  .sort((a, b) => {
+    const aSame = a.data.category === post.data.category ? 1 : 0;
+    const bSame = b.data.category === post.data.category ? 1 : 0;
+    if (aSame !== bSame) return bSame - aSame;
+    const aOverlap = a.data.tags.filter((t) => post.data.tags.includes(t)).length;
+    const bOverlap = b.data.tags.filter((t) => post.data.tags.includes(t)).length;
+    if (aOverlap !== bOverlap) return bOverlap - aOverlap;
+    return new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime();
+  })
+  .slice(0, 3);
+
 const schemas: object[] = [
   articleSchema({
     title: post.data.title,
@@ -34,11 +50,14 @@ const schemas: object[] = [
     publishDate: post.data.publishDate,
     updatedDate: post.data.updatedDate,
     authorName: post.data.author.name,
+    category: formatLabel(post.data.category),
+    tags: post.data.tags,
+    wordCount,
   }),
   breadcrumbSchema([
     { name: 'Home', url: `${SITE.url}/` },
     { name: 'Journal', url: `${SITE.url}/blog/` },
-    { name: post.data.title, url: `${SITE.url}/blog/${post.data.slug}` },
+    { name: post.data.title, url: `${SITE.url}/blog/${post.data.slug}/` },
   ]),
 ];
 
@@ -50,8 +69,15 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
 <BaseLayout
   title={post.data.metaTitle || `${post.data.title} | exotiq`}
   description={post.data.metaDescription || post.data.excerpt}
-  canonicalPath={`/blog/${post.data.slug}`}
+  canonicalPath={`/blog/${post.data.slug}/`}
   ogType="article"
+  articleMeta={{
+    publishedTime: `${post.data.publishDate}T00:00:00Z`,
+    modifiedTime: `${post.data.updatedDate || post.data.publishDate}T00:00:00Z`,
+    author: post.data.author.name,
+    section: formatLabel(post.data.category),
+    tags: post.data.tags,
+  }}
   structuredData={schemas}
 >
   <article class="bg-white pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
@@ -77,6 +103,8 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
           <strong class="text-[#09090b]">{post.data.author.name}</strong> · {post.data.author.role}
         </span>
         <span class="flex flex-wrap gap-x-3 gap-y-1 font-mono">
+          <span>{readingMinutes} min read</span>
+          <span aria-hidden="true">·</span>
           <time datetime={post.data.publishDate}>{formatDate(post.data.publishDate)}</time>
           {post.data.updatedDate && post.data.updatedDate !== post.data.publishDate && (
             <time datetime={post.data.updatedDate}>Updated {formatDate(post.data.updatedDate)}</time>
@@ -84,11 +112,13 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
         </span>
       </div>
 
-      <!-- Executive TL;DR Summary -->
+      <!-- Executive TL;DR Summary (AEO / AI-citation anchor) -->
       {post.data.tldrShort && (
         <div class="bg-[#f7f6f3] border border-black/10 p-6 sm:p-7 mb-10">
-          <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-2">EXECUTIVE SUMMARY</p>
-          <p class="text-sm font-medium text-[#09090b] leading-relaxed mb-3">{post.data.tldrShort}</p>
+          <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-2">KEY TAKEAWAY</p>
+          <p data-aeo-answer class="text-sm font-medium text-[#09090b] leading-relaxed mb-3">
+            {post.data.tldrShort}
+          </p>
           {post.data.tldrBullets.length > 0 && (
             <ul class="space-y-1.5 text-sm text-[#52525b]">
               {post.data.tldrBullets.map((b: string) => (
@@ -107,9 +137,19 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
         <Content />
       </div>
 
+      <!-- Author Bio Card (E-E-A-T) -->
+      <aside class="mt-14 p-6 bg-[#f7f6f3] border border-black/10">
+        <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-1.5">ABOUT THE AUTHOR</p>
+        <p class="font-dfaalt font-bold text-lg text-[#09090b]">{post.data.author.name}</p>
+        <p class="text-xs text-[#52525b] mb-2">{post.data.author.role}</p>
+        {post.data.author.bio && (
+          <p class="text-sm text-[#3f3f46] leading-relaxed">{post.data.author.bio}</p>
+        )}
+      </aside>
+
       <!-- Tags -->
       {post.data.tags.length > 0 && (
-        <div class="mt-12 pt-6 border-t border-black/10 flex flex-wrap gap-2">
+        <div class="mt-8 pt-6 border-t border-black/10 flex flex-wrap gap-2">
           {post.data.tags.map((tag: string) => (
             <a
               href={`/blog/tag/${tag}/`}
@@ -127,6 +167,43 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
           <FaqAccordion items={post.data.faqItems} eyebrow="ARTICLE FAQ" heading="Common questions." />
         </div>
       )}
+
+      <!-- Related Playbooks & Topic Cluster Links -->
+      {relatedPosts.length > 0 && (
+        <nav aria-label="Related playbooks" class="mt-16 pt-12 border-t border-black/15">
+          <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-3">CONTINUE READING</p>
+          <h2 class="font-dfaalt font-bold text-2xl text-[#09090b] mb-6">Related playbooks</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {relatedPosts.map((rel) => (
+              <a
+                href={`/blog/${rel.data.slug}/`}
+                class="group block border border-black/15 p-4 hover:border-black/40 transition-colors"
+              >
+                <p class="font-tech text-[10px] uppercase text-[#52525b] mb-2">
+                  {formatLabel(rel.data.category)}
+                </p>
+                <p class="font-dfaalt font-semibold text-base text-[#09090b] group-hover:text-[#1b4596] leading-snug">
+                  {rel.data.title}
+                </p>
+              </a>
+            ))}
+          </div>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#52525b]">
+            <a href="/compare/best-exotic-car-rental-software/" class="underline underline-offset-4 hover:text-[#09090b]">
+              Exotic rental software guide →
+            </a>
+            <a href="/compare/exotiq-vs-turo/" class="underline underline-offset-4 hover:text-[#09090b]">
+              Exotiq vs. Turo →
+            </a>
+            <a href="/solutions/consignment-fleet-software/" class="underline underline-offset-4 hover:text-[#09090b]">
+              Consignment fleet software →
+            </a>
+            <a href="/faq/" class="underline underline-offset-4 hover:text-[#09090b]">
+              Full FAQ →
+            </a>
+          </div>
+        </nav>
+      )}
     </div>
   </article>
 
@@ -138,18 +215,23 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
 </BaseLayout>
 
 <style>
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
+    .prose-editorial :global(table) {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      table-layout: auto;
+    }
     .prose-editorial :global(th), .prose-editorial :global(td) {
-      padding: 0.65rem 0.375rem;
-      font-size: 0.8125rem;
+      padding: 0.6rem 0.45rem;
+      font-size: 0.78rem;
       vertical-align: top;
+      overflow-wrap: anywhere;
     }
     .prose-editorial :global(th) {
       letter-spacing: 0;
       font-size: 0.6875rem;
-    }
-    .prose-editorial :global(td:first-child) {
-      white-space: nowrap;
     }
   }
 </style>

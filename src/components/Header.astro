@@ -149,13 +149,28 @@ const navLinks = [
   const drawer = document.querySelector<HTMLDialogElement>('#mobile-nav-drawer');
 
   let ticking = false;
+  let scrolled = false;
+  let maxScroll = 0;
+
+  const measureMax = () => {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  };
+
   const updateScroll = () => {
     ticking = false;
+    // Read layout first, write second — zero forced synchronous reflow.
     const y = window.scrollY;
-    navPill?.classList.toggle('is-scrolled', y > 24);
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if (rail) rail.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
+    const isScrolled = y > 24;
+    if (y > 0 && maxScroll === 0) measureMax();
+    if (isScrolled !== scrolled) {
+      scrolled = isScrolled;
+      navPill?.classList.toggle('is-scrolled', isScrolled);
+    }
+    if (rail && maxScroll > 0) {
+      rail.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll))})`;
+    }
   };
+
   window.addEventListener(
     'scroll',
     () => {
@@ -166,7 +181,9 @@ const navLinks = [
     },
     { passive: true }
   );
-  updateScroll();
+  window.addEventListener('resize', () => { maxScroll = 0; }, { passive: true });
+  // Only measure on initial load if the page opened already scrolled (e.g. anchor/bfcache).
+  if (window.scrollY > 0) requestAnimationFrame(updateScroll);
 
   if (drawer && toggleBtn) {
     const close = () => drawer.close();

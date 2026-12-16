@@ -4,7 +4,15 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { SITE } from '../data/site';
-import { pageUrl } from '../data/structuredData';
+import { pageUrl, webPageSchema } from '../data/structuredData';
+
+interface ArticleMeta {
+  publishedTime: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
+  tags?: string[];
+}
 
 interface Props {
   title: string;
@@ -12,7 +20,10 @@ interface Props {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
+  robots?: string;
+  articleMeta?: ArticleMeta;
   structuredData?: object | object[];
   darkStart?: boolean;
 }
@@ -23,34 +34,88 @@ const {
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
   ogImage = SITE.ogImage,
+  ogImageAlt = 'Exotiq Command Center — exotic and luxury car rental fleet operating system',
   noindex = false,
+  robots,
+  articleMeta,
   structuredData,
   darkStart = false,
 } = Astro.props;
 
 const formattedTitle = title.toLowerCase().includes('exotiq') ? title : `${title} | exotiq`;
 const canonicalUrl = pageUrl(canonicalPath);
-const jsonLdItems = structuredData
+const robotsContent =
+  robots ??
+  (noindex
+    ? 'noindex, nofollow'
+    : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+const isIndexable = !/\bnoindex\b/i.test(robotsContent);
+
+const rawSchemas = structuredData
   ? Array.isArray(structuredData)
     ? structuredData
     : [structuredData]
   : [];
+const hasWebPage = rawSchemas.some((s) => {
+  const t = (s as Record<string, unknown>)?.['@type'];
+  return t === 'WebPage' || t === 'AboutPage' || t === 'ContactPage' || t === 'CollectionPage';
+});
+const jsonLdItems =
+  isIndexable && !hasWebPage
+    ? [webPageSchema({ url: canonicalUrl, name: formattedTitle, description }), ...rawSchemas]
+    : rawSchemas;
+
+const speculationRules = {
+  prefetch: [
+    {
+      source: 'document',
+      where: {
+        and: [
+          { href_matches: '/demo/*' },
+          { not: { selector_matches: '[data-no-prefetch]' } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+  prerender: [
+    {
+      source: 'document',
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: '/thanks/*' } },
+          { not: { href_matches: '/demo/*' } },
+          { not: { href_matches: '/fleetcopilot/*' } },
+          { not: { href_matches: '/admin/*' } },
+          { not: { selector_matches: '[target="_blank"], [download], [data-product-preview]' } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en" class={darkStart ? 'bg-black' : 'bg-white'}>
+<html lang="en-US" class={darkStart ? 'bg-black' : 'bg-white'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{formattedTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.legalName} />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href={canonicalUrl} />
-    <meta
-      name="robots"
-      content={noindex
-        ? 'noindex, nofollow'
-        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
-    />
+    {isIndexable && (
+      <>
+        <link rel="alternate" hreflang="en-US" href={canonicalUrl} />
+        <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+      </>
+    )}
+    <link rel="alternate" type="application/rss+xml" title="Exotiq Journal" href={`${SITE.url}/rss.xml`} />
+    <link rel="alternate" type="text/plain" title="Exotiq LLM Summary" href={`${SITE.url}/llms.txt`} />
+    <meta name="robots" content={robotsContent} />
     <meta name="theme-color" content="#000000" />
 
     <!-- Favicon & Manifest -->
@@ -59,9 +124,8 @@ const jsonLdItems = structuredData
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Preload ONLY the 2 above-the-fold self-hosted display cuts -->
+    <!-- Preload ONLY the above-the-fold display headline cut so hero LCP image gets priority bandwidth -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/FHDfaalt-Bold.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/FHDfaalt-SemiBold.woff2" crossorigin />
 
     <!-- Open Graph & Twitter -->
     <meta property="og:type" content={ogType} />
@@ -71,13 +135,28 @@ const jsonLdItems = structuredData
     <meta property="og:title" content={formattedTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    {ogType === 'article' && articleMeta && (
+      <>
+        <meta property="article:published_time" content={articleMeta.publishedTime} />
+        {articleMeta.modifiedTime && (
+          <meta property="article:modified_time" content={articleMeta.modifiedTime} />
+        )}
+        {articleMeta.author && <meta property="article:author" content={articleMeta.author} />}
+        {articleMeta.section && <meta property="article:section" content={articleMeta.section} />}
+        {articleMeta.tags?.map((tag) => (
+          <meta property="article:tag" content={tag} />
+        ))}
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={SITE.twitterHandle} />
     <meta name="twitter:title" content={formattedTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Google Consent Mode v2 synchronous defaults & returning-visitor replay -->
     <script is:inline>
@@ -111,7 +190,7 @@ const jsonLdItems = structuredData
       } catch (e) {}
     </script>
 
-    <!-- Structured Data (single source per page, never duplicated) -->
+    <!-- Structured Data (linked via @id URIs, single source per page) -->
     {jsonLdItems.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
@@ -127,6 +206,9 @@ const jsonLdItems = structuredData
     </main>
     <Footer />
     <CookieBanner />
+
+    <!-- Instant hover/pointerdown navigation for Chromium browsers -->
+    <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
 
     <!-- Consent and CTA attribution -->
     <script>

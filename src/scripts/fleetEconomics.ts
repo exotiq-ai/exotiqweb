@@ -1,4 +1,20 @@
-import { PRICING_TIERS, ROI_DEFAULTS } from '../data/site';
+// Keep pricing calculator constants standalone so the client module does not pull the full site.ts registry (FAQs, legal, copy).
+const ROI_DEFAULTS = {
+  defaultFleetSize: 15,
+  minFleetSize: 1,
+  maxFleetSize: 60,
+  defaultDailyRate: 1200,
+  minDailyRate: 500,
+  maxDailyRate: 2500,
+  utilizationPct: 45,
+  pricingLiftPct: 9,
+} as const;
+
+const TIER_RATES = {
+  pro: { name: 'Pro', monthlyPrice: 39, annualPrice: 390 },
+  business: { name: 'Business', monthlyPrice: 29, annualPrice: 290 },
+  enterprise: { name: 'Enterprise', monthlyPrice: null, annualPrice: null },
+} as const;
 
 export const formatUSD = (amount: number) =>
   Math.round(amount).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -22,7 +38,7 @@ export function estimateFleet(
   increase: number,
   monthly = false,
 ) {
-  const tier = PRICING_TIERS.find(t => t.id === (cars > 50 ? 'enterprise' : cars > 15 ? 'business' : 'pro'))!;
+  const tier = TIER_RATES[cars > 50 ? 'enterprise' : cars > 15 ? 'business' : 'pro'];
   const price = monthly ? tier.monthlyPrice : tier.annualPrice;
   const lift = Math.round(cars * 365 * rate * utilization * increase / 10000);
   const cost = price === null ? null : price * cars * (monthly ? 12 : 1);

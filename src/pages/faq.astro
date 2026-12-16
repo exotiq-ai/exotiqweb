@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingBookend from '../components/ClosingBookend.astro';
+import { SITE, type FAQItem } from '../data/site';
+import { breadcrumbSchema, faqPageSchema } from '../data/structuredData';
+
+interface FaqGroup {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  items: FAQItem[];
+}
+
+const groups: FaqGroup[] = [
+  {
+    id: 'platform',
+    eyebrow: '01 · PLATFORM & CAPABILITIES',
+    heading: 'What is Exotiq and what is live today?',
+    items: [
+      {
+        question: 'What is Exotiq?',
+        answer:
+          'Exotiq is an operating system built specifically for independent exotic, supercar, and luxury car rental fleets. It combines the Exotiq Command Center (bookings, CRM, pricing, photo inspections, compliance, partner payouts, and voice AI) with your own direct booking storefront at exotiq.rent.',
+      },
+      {
+        question: 'What capabilities are live in the Exotiq Command Center today?',
+        answer:
+          'Live today: Executive Morning Briefing, Pulse live operations, Bookings calendar, Customers CRM, Fleet grid, Mobile Ops Mode, 4-step photo check-in/out inspections, AI Studio image rendering, MotorIQ Event Demand Engine and dynamic pricing, FleetCopilot / Ask Rari voice AI, Vault compliance alerts, Margin per-vehicle P&L and partner payouts, Stripe Connect, Stripe Identity verification, and the exotiq.rent storefront.',
+      },
+      {
+        question: 'What features are currently on the coming soon roadmap?',
+        answer:
+          'Planned additions not yet live include automated renter personal insurance verification, embedded per-trip rental coverage inside checkout, the Rari AI renter-facing concierge, and the Drive Exotiq curated marketplace.',
+      },
+      {
+        question: 'How does the MotorIQ Event Demand Engine work?',
+        answer:
+          'MotorIQ tracks major local events such as races, conferences, and collector weekends in your market. It lets you create date-specific event quotes without overwriting your normal base rates, and compares past forecasts against actual bookings (such as Art Basel Miami) so future pricing gets sharper.',
+      },
+      {
+        question: 'What does AI Studio image rendering do?',
+        answer:
+          'AI Studio turns ordinary smartphone lot photos into cohesive, dark-floor showroom imagery so your entire exotic fleet looks consistent across your exotiq.rent booking storefront and internal Command Center grid.',
+      },
+      {
+        question: 'How do 4-step check-in and check-out inspections work?',
+        answer:
+          'At pickup and return, staff walk through a 4-step digital wizard on desktop or Mobile Ops Mode covering odometer reading, fuel level, timestamped multi-angle condition photos, and a renter checklist. Everything stays tied to the booking and vehicle record.',
+      },
+    ],
+  },
+  {
+    id: 'pricing',
+    eyebrow: '02 · PRICING & TRIAL',
+    heading: 'How much does Exotiq cost?',
+    items: [
+      {
+        question: 'How much does Exotiq cost per vehicle?',
+        answer:
+          'Pro is $39 per vehicle per month for 1–15 vehicles ($390/vehicle/year billed annually). Business is $29 per vehicle per month for 16–50 vehicles ($290/vehicle/year billed annually). Enterprise is custom volume pricing for 51+ vehicles. Annual plans cost the equivalent of ten monthly payments.',
+      },
+      {
+        question: 'Does Exotiq charge a commission on bookings?',
+        answer:
+          'No. Exotiq charges 0% commission on direct bookings made through your exotiq.rent storefront. Standard Stripe card processing fees still apply to credit card transactions.',
+      },
+      {
+        question: 'Are MotorIQ, AI Studio, or Margin extra paid add-ons?',
+        answer:
+          'No. Every plan includes the core Command Center tools — MotorIQ event pricing, exotiq.rent direct booking flow, AI Studio rendering, 4-step photo inspections, Vault compliance, Margin partner payouts, and FleetCopilot — at one flat per-vehicle rate.',
+      },
+      {
+        question: 'How does the 30-day free trial work?',
+        answer:
+          'Start with a free 30-minute walkthrough with founder Gregory Ringler. After we onboard your fleet, your 30-day free trial begins. A credit card is required on file, $0 is charged for 30 days, and you can cancel anytime before the trial ends.',
+      },
+    ],
+  },
+  {
+    id: 'direct-and-turo',
+    eyebrow: '03 · DIRECT BOOKINGS & MARKETPLACES',
+    heading: 'Direct storefronts, Turo, and Getaround.',
+    items: [
+      {
+        question: 'Does Exotiq sync with Turo or Getaround?',
+        answer:
+          'No. Exotiq does not sync calendars, pricing, or listings with Turo or Getaround. It is built for operators running their own independent direct-booking business through exotiq.rent. If you also list on a marketplace, you must keep availability synchronized manually.',
+      },
+      {
+        question: 'How does the exotiq.rent direct booking flow work for renters?',
+        answer:
+          'Renters browse your live fleet on your exotiq.rent storefront, select pickup and return dates, enter driver details, and submit a booking request. You approve the booking before collecting payment via Stripe Connect and verifying the driver with Stripe Identity.',
+      },
+      {
+        question: 'Does Exotiq handle payments, security deposits, and ID verification?',
+        answer:
+          'Yes. Stripe Connect handles direct payments and security deposit authorizations straight to your business account, and Stripe Identity verifies renter driver credentials inside the workflow.',
+      },
+      {
+        question: 'Does Exotiq include rental insurance?',
+        answer:
+          'Today, operators bring their own commercial rental insurance and track policy expiration dates inside Vault. Automated renter insurance verification and embedded per-trip coverage are planned on our coming soon roadmap.',
+      },
+    ],
+  },
+  {
+    id: 'consignment',
+    eyebrow: '04 · CONSIGNMENT & PARTNER PAYOUTS',
+    heading: 'Managing investor-owned and consigned vehicles.',
+    items: [
+      {
+        question: 'Can Exotiq track consignment vehicles and vehicle partner payouts?',
+        answer:
+          'Yes. Margin subtracts fees, expenses, and refunds from each vehicle’s gross revenue, calculates operator net margin and the vehicle owner’s share per reservation, and tracks lifetime paid and pending ACH or Wire payouts for every partner.',
+      },
+      {
+        question: 'Who is Exotiq best suited for?',
+        answer:
+          'Exotiq is built for independent exotic, supercar, and luxury rental operators running 1 to 100+ vehicles — especially fleets scaling direct bookings, managing multi-location lots, pricing around major local events, or hosting consigned investor vehicles.',
+      },
+    ],
+  },
+  {
+    id: 'onboarding',
+    eyebrow: '05 · ONBOARDING & SUPPORT',
+    heading: 'Migrating your fleet and getting started.',
+    items: [
+      {
+        question: 'How do I migrate my fleet from spreadsheets or HQ Rental to Exotiq?',
+        answer:
+          'Book a 30-minute walkthrough with our founder at exotiq.ai/demo/. We review your current vehicles, rates, and workflows, map out your migration checklist, and assist with setting up your inventory, pricing, Stripe Connect, and storefront before your 30-day trial starts.',
+      },
+      {
+        question: 'How long is the contract, and can I cancel anytime?',
+        answer:
+          'Monthly plans have no long-term contract and can be canceled at any time. Pro and Business annual plans include two months free (billed at ten monthly payments per year).',
+      },
+    ],
+  },
+];
+
+const allFaqs: FAQItem[] = groups.flatMap((g) => g.items);
+---
+
+<BaseLayout
+  title="Exotic Car Rental Software FAQ | Exotiq"
+  description="Straight answers about Exotiq Command Center: per-vehicle pricing, 0% direct booking commission, live features vs roadmap, Turo/Getaround, consignment payouts, and onboarding."
+  canonicalPath="/faq/"
+  structuredData={[
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE.url}/` },
+      { name: 'FAQ', url: `${SITE.url}/faq/` },
+    ]),
+    faqPageSchema(allFaqs),
+  ]}
+>
+  <section class="surface-dots pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-12">
+        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">FREQUENTLY ASKED QUESTIONS</p>
+        <h1 class="font-dfaalt font-bold text-[38px] sm:text-[58px] leading-[1.03] text-[#09090b] mb-5">
+          Every question exotic fleet operators ask.
+        </h1>
+        <p data-aeo-answer class="text-[17px] text-[#52525b] leading-relaxed max-w-2xl">
+          Direct, factual answers on Exotiq’s live Command Center capabilities, per-vehicle pricing, 0% direct booking commission, Turo compatibility, consignment partner payouts, and 30-day trial onboarding.
+        </p>
+
+        <nav aria-label="FAQ sections" class="flex flex-wrap gap-2 mt-8 pt-6 border-t border-black/15">
+          {groups.map((g) => (
+            <a
+              href={`#${g.id}`}
+              class="px-3.5 py-2 rounded-full border border-black/15 bg-white text-xs font-medium text-[#3f3f46] hover:border-black hover:text-[#09090b] transition-colors"
+            >
+              {g.eyebrow.split('·')[1]?.trim()}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="space-y-16">
+        {groups.map((group) => (
+          <section id={group.id} class="scroll-mt-28">
+            <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-2">{group.eyebrow}</p>
+            <h2 class="font-dfaalt font-bold text-2xl sm:text-3xl text-[#09090b] mb-6">
+              {group.heading}
+            </h2>
+            <div class="border-t border-black/15 divide-y divide-black/10 bg-white px-5 sm:px-7 border border-black/10">
+              {group.items.map((item) => (
+                <details data-faq class="group py-3" open>
+                  <summary class="flex items-center justify-between gap-4 py-3 pr-1 cursor-pointer list-none font-dfaalt font-semibold text-lg [&::-webkit-details-marker]:hidden text-[#09090b] select-none">
+                    <span>{item.question}</span>
+                    <span
+                      aria-hidden="true"
+                      class="shrink-0 w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-sm font-mono text-[#52525b] transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p data-aeo-answer class="faq-answer mt-1 mb-3 sm:pr-10 text-[15px] text-[#52525b] leading-[1.7]">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div class="mt-16 pt-10 border-t border-black/15 flex flex-wrap items-center justify-between gap-4 text-sm">
+        <p class="text-[#52525b]">
+          Still have a specific question about your fleet?{' '}
+          <a href="/contact/" class="font-semibold text-[#1b4596] underline underline-offset-4">
+            Send us a note
+          </a>{' '}
+          or read the{' '}
+          <a href="/compare/best-exotic-car-rental-software/" class="font-semibold text-[#1b4596] underline underline-offset-4">
+            2026 buyer’s guide
+          </a>.
+        </p>
+        <a
+          href="/demo/"
+          class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#09090b] text-white font-semibold hover:bg-neutral-800 transition-colors"
+        >
+          Book a 30-min demo →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ClosingBookend />
+</BaseLayout>
