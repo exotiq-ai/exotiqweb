@@ -1,0 +1,672 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommandCenterStage from '../components/CommandCenterStage.astro';
+import EventDemandInteractive from '../components/EventDemandInteractive.astro';
+import WorkflowNodeGraph from '../components/WorkflowNodeGraph.astro';
+import FleetEconomics from '../components/FleetEconomics.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ClosingBookend from '../components/ClosingBookend.astro';
+import { COMING_SOON, CORE_FAQS, OPERATORS, SITE, TESTIMONIALS } from '../data/site';
+import {
+  faqPageSchema,
+  organizationSchema,
+  softwareApplicationSchema,
+  websiteSchema,
+} from '../data/structuredData';
+
+import heroRegera from '../assets/hero/koenigsegg-regera.jpg';
+import imgMcLaren from '../assets/hero/mclaren-studio.jpg';
+import imgFerrari from '../assets/hero/ferrari-pista.webp';
+import imgR8 from '../assets/hero/audi-r8.webp';
+import imgGregory from '../assets/about/gregory-s8.webp';
+import imgCheckin from '../assets/command-center/checkin-wizard.png';
+import imgAiStudio from '../assets/command-center/ai-studio.png';
+import imgMobileOps from '../assets/command-center/mobile-ops.png';
+import imgPartners from '../assets/command-center/margin-partners.png';
+import imgBacktest from '../assets/command-center/motoriq-backtest.png';
+import imgRentCheckout from '../assets/storefront/exotiq-rent-checkout.png';
+
+// Pre-compute exact compiled AVIF URL so <link rel="preload"> matches the LCP hero byte-for-byte
+const heroPreload = await getImage({
+  src: heroRegera,
+  width: 1440,
+  format: 'avif',
+  quality: 78,
+});
+
+const leadQuote = TESTIMONIALS[0];
+---
+
+<BaseLayout
+  title="exotiq — The operating system for exotic rental fleets"
+  description="The operating system for exotic and luxury car rental fleets. Event-driven pricing, direct booking storefront (exotiq.rent), 4-step photo check-in/out, AI Studio rendering, partner payouts, and Vault compliance in one command center."
+  canonicalPath="/"
+  darkStart={true}
+  preloadHeroAvif={heroPreload.src}
+  structuredData={[
+    websiteSchema,
+    organizationSchema,
+    softwareApplicationSchema,
+    faqPageSchema(CORE_FAQS),
+  ]}
+>
+  <!-- ======================================================================= -->
+  <!-- ACT I: PURE #000000 CINEMATIC OPENING BOOKEND (0ms instant LCP paint)   -->
+  <!-- ======================================================================= -->
+  <section class="relative bg-black text-white min-h-[100svh] flex flex-col justify-end overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <Picture
+        src={heroRegera}
+        formats={['avif', 'webp']}
+        widths={[640, 1024, 1440, 1920]}
+        sizes="100vw"
+        quality={78}
+        alt="Koenigsegg Regera photographed in a dark studio"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="hero-drift w-full h-full object-cover object-[64%_center]"
+      />
+      <!-- Architectural luminance vignette — deep lower-left contrast across desktop & mobile -->
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(96deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.68) 44%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.45) 100%);"
+      ></div>
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.06) 28%, rgba(0,0,0,0.52) 68%, rgba(0,0,0,1) 100%);"
+      ></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1260px] w-full mx-auto px-6 sm:px-10 pb-12 sm:pb-20 pt-36">
+      <div class="max-w-[760px]">
+        <h1 class="font-dfaalt font-bold text-white text-[44px] sm:text-[68px] lg:text-[84px] leading-[0.98] mb-8 drop-shadow-[0_2px_20px_rgba(0,0,0,0.65)]">
+          The operating system<br />for exotic fleets.
+        </h1>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <a
+            href="/demo"
+            data-track-cta="hero_demo_click"
+            data-cta-location="home_hero"
+            class="glass-cta inline-flex items-center gap-3 h-12 sm:h-13 px-6 sm:px-7 rounded-full text-[14px] sm:text-[15px] text-white font-medium bg-black/55"
+          >
+            <span>Book a 30-minute walkthrough</span>
+            <span class="text-white/75">→</span>
+          </a>
+          <a
+            href="#command-center"
+            class="text-[14px] font-medium text-white/90 hover:text-white transition-colors underline underline-offset-8 decoration-white/45 hover:decoration-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
+          >
+            Explore the command center
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-14 sm:mt-20 flex flex-wrap items-center gap-x-8 gap-y-2 text-[10px] sm:text-[11px] font-tech uppercase text-white/50">
+        <span class="whitespace-nowrap">MIAMI · SCOTTSDALE · TAMPA · WESTLAKE</span>
+        <span class="hidden md:inline text-white/35">SCROLL TO INSPECT ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT II: KINETIC EDITORIAL COLLAGE ON PURE #000000                       -->
+  <!-- ======================================================================= -->
+  <section class="bg-black text-white pt-4 pb-24 sm:pb-36 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
+        <!-- Left Offset Frame -->
+        <div class="md:col-span-3 md:pb-10">
+          <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10 bg-neutral-950">
+            <Picture
+              src={imgR8}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpeg"
+              widths={[480, 768]}
+              sizes="(max-width: 768px) 100vw, 25vw"
+              alt="Audi R8 on open desert highway"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <p class="mt-3 font-tech text-[10px] uppercase text-white/45">01 / EVENT DEMAND ENGINE</p>
+        </div>
+
+        <!-- Center Anchor Frame -->
+        <div class="md:col-span-6">
+          <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-white/15 bg-neutral-950">
+            <Picture
+              src={imgMcLaren}
+              formats={['avif', 'webp']}
+              widths={[640, 1024]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              alt="McLaren exotic rental fleet showcase"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+              <p class="font-dfaalt font-semibold text-xl sm:text-2xl text-white leading-tight max-w-sm">
+                Event pricing, photo inspections, partner payouts, and direct checkout — built as one.
+              </p>
+              <span class="shrink-0 font-tech text-[10px] uppercase text-[#d4b46a] border border-[#d4b46a]/35 bg-black/60 px-2.5 py-1 rounded-full">
+                0% FEE
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Offset Frame -->
+        <div class="md:col-span-3 md:pb-16">
+          <div class="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10 bg-neutral-950">
+            <Picture
+              src={imgFerrari}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpeg"
+              widths={[480, 768]}
+              sizes="(max-width: 768px) 100vw, 25vw"
+              alt="Ferrari 488 Pista on track"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <p class="mt-3 font-tech text-[10px] uppercase text-white/45">02 / DIRECT STOREFRONT</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT III: HARD ARCHITECTURAL SNAP TO WHITE DOT-GRID + LIVE COMMAND UI    -->
+  <!-- ======================================================================= -->
+  <section id="command-center" class="surface-dots text-[#09090b] pt-24 sm:pt-36 pb-24 sm:pb-36 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto">
+      <!-- Asymmetric Editorial Intro -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-16 sm:pb-20 border-b border-black/10 reveal">
+        <div class="lg:col-span-7">
+          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-5">THE COMMAND CENTER</p>
+          <h2 class="font-dfaalt font-bold text-[38px] sm:text-[54px] lg:text-[62px] leading-[1.01] text-[#09090b]">
+            Software engineered for seven-figure fleets.
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:pb-1">
+          <p class="text-[16px] sm:text-[17px] text-[#52525b] leading-[1.65] mb-7">
+            Run daily pickups, event-driven pricing, 4-step photo check-ins, consignment partner payouts, and your own direct storefront from one calm operating system.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="/demo"
+              data-track-cta="intro_demo_click"
+              data-cta-location="home_intro"
+              class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#09090b] text-white text-[14px] font-medium hover:bg-neutral-800 transition-colors"
+            >
+              Book a 30-min demo <span>→</span>
+            </a>
+            <a
+              href="#economics"
+              class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white text-[#09090b] border border-black/15 text-[14px] font-medium hover:border-black/40 transition-colors"
+            >
+              Model your ROI
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edge-to-Edge Operator Ledger (Strict 1px Swiss Grid — ready for SVG logos) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 border-b border-black/10 mb-20 sm:mb-28">
+        {OPERATORS.map((op, i) => (
+          <div
+            class:list={[
+              'py-7',
+              i === 0 && 'pr-6 border-r border-black/10',
+              i === 1 && 'pl-6 md:px-6 md:border-r border-black/10',
+              i === 2 && 'pr-6 md:px-6 border-t md:border-t-0 border-r border-black/10',
+              i === 3 && 'pl-6 border-t md:border-t-0',
+            ]}
+          >
+            {op.logo ? (
+              <img src={op.logo} alt={op.name} class="h-7 w-auto object-contain" loading="lazy" />
+            ) : (
+              <p class="font-dfaalt font-semibold text-[15px] sm:text-lg text-[#09090b] whitespace-nowrap">{op.name}</p>
+            )}
+            <p class="text-xs text-[#71717a] mt-1">{op.market}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Full-Width Interactive Live Command Center Stage -->
+      <div class="reveal">
+        <CommandCenterStage />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT IV: SCROLL-SCRUBBED LITERARY SERIF MANIFESTO                        -->
+  <!-- ======================================================================= -->
+  <section class="bg-white py-28 sm:py-40 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-[1040px] mx-auto">
+      <p class="font-tech text-[11px] uppercase text-[#71717a] mb-10">THE THESIS</p>
+      <p
+        id="manifesto-copy"
+        class="font-editorial text-[28px] sm:text-[44px] lg:text-[56px] leading-[1.18] font-normal text-[#09090b]"
+      >
+        Exotic fleet operators have been forced to choose between two broken paths: run ten million dollars of metal on spreadsheets and midnight texts, or hand thirty percent of every booking to a marketplace that owns your client. We built the operating system that lets you own the fleet, the rate, and the relationship.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT V: FOUR ARCHITECTURAL DEEP-DIVE CHAPTERS (WARM STONE #F7F6F3)       -->
+  <!-- ======================================================================= -->
+  <section class="bg-[#f7f6f3] text-[#09090b] border-t border-black/10">
+    <div class="max-w-[1260px] mx-auto px-6 sm:px-10">
+
+      <!-- CHAPTER 01: EVENT DEMAND ENGINE & BACKTESTED PRICING -->
+      <div class="py-24 sm:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center border-b border-black/10 reveal">
+        <div class="lg:col-span-5">
+          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-5">01 / EVENT DEMAND ENGINE</p>
+          <h2 class="font-dfaalt font-bold text-[34px] sm:text-[46px] leading-[1.03] mb-6">
+            Know what Miami will pay two weeks before it lands.
+          </h2>
+          <p class="text-[16px] text-[#52525b] leading-[1.65] mb-6">
+            MotorIQ tracks conferences, collector weeks, and races across your markets, models attendance by buyer class, and generates date-specific event quotes without touching your base rates.
+          </p>
+          <p class="text-[15px] text-[#52525b] leading-[1.65] mb-8">
+            Then it closes the loop — backtesting past major events like <strong class="text-[#09090b]">Art Basel Miami</strong> against your real booking lift so pricing gets sharper every season.
+          </p>
+          <div class="rounded-lg overflow-hidden border border-black/10 bg-white">
+            <Picture
+              src={imgBacktest}
+              formats={['avif', 'webp']}
+              widths={[480, 768]}
+              sizes="(max-width: 1024px) 100vw, 480px"
+              alt="MotorIQ closed-loop historical event backtesting on Art Basel Miami"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block"
+            />
+          </div>
+          <p class="font-tech text-[10px] uppercase text-[#71717a] mt-3">CLOSED-LOOP BACKTESTING · LIVE IN MOTORIQ</p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <EventDemandInteractive />
+        </div>
+      </div>
+
+      <!-- CHAPTER 02: LOT OPS, 4-STEP CHECK-IN & AI STUDIO RENDERING -->
+      <div class="py-24 sm:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center border-b border-black/10 reveal">
+        <div class="lg:col-span-7 order-2 lg:order-1 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+            <div class="sm:col-span-7 rounded-xl overflow-hidden frame-elevation bg-white">
+              <Picture
+                src={imgAiStudio}
+                formats={['avif', 'webp']}
+                widths={[640, 1024]}
+                sizes="(max-width: 640px) 100vw, 500px"
+                alt="Exotiq AI Studio dark-floor showroom render of a 2023 Porsche 911 Turbo S"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block"
+              />
+            </div>
+            <div class="sm:col-span-5 flex justify-center">
+              <div class="w-[215px] rounded-[28px] border-[5px] border-[#09090b] overflow-hidden shadow-2xl bg-white">
+                <Picture
+                  src={imgMobileOps}
+                  formats={['avif', 'webp']}
+                  widths={[390, 480]}
+                  sizes="215px"
+                  alt="Exotiq Mobile Ops Mode showing one-tap clean and ready status"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl overflow-hidden frame-elevation bg-white">
+            <Picture
+              src={imgCheckin}
+              formats={['avif', 'webp']}
+              widths={[640, 1024]}
+              sizes="(max-width: 1024px) 100vw, 720px"
+              alt="Exotiq 4-step Check-in vehicle wizard with odometer, fuel slider, and photo walkaround"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 order-1 lg:order-2">
+          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-5">02 / LOT OPS &amp; AI STUDIO</p>
+          <h2 class="font-dfaalt font-bold text-[34px] sm:text-[46px] leading-[1.03] mb-6">
+            From detailing bay to signed handoff on one phone.
+          </h2>
+          <p class="text-[16px] text-[#52525b] leading-[1.65] mb-8">
+            Flip Fleet into Mobile Ops Mode so lot staff mark vehicles washed, fueled, and ready in one tap. Lock every delivery with a 4-step photo inspection wizard (odometer, fuel, photos, checklist), and render cohesive dark-studio hero imagery with AI Studio in a single click.
+          </p>
+          <div class="grid grid-cols-2 gap-6 border-t border-black/10 pt-6 text-sm">
+            <div>
+              <p class="font-semibold text-[#09090b]">AI Studio Rendering</p>
+              <p class="text-xs text-[#71717a] mt-1 leading-relaxed">Signature dark-floor showroom look with angle coverage tracking.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-[#09090b]">4-Step Inspections</p>
+              <p class="text-xs text-[#71717a] mt-1 leading-relaxed">Odometer, fuel level, timestamped photos, and renter checklist.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 03: AUTOMATED WORKFLOWS & FLEETCOPILOT AI -->
+      <div class="py-24 sm:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center border-b border-black/10 reveal">
+        <div class="lg:col-span-5">
+          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-5">03 / CONNECTED OPERATIONS</p>
+          <h2 class="font-dfaalt font-bold text-[34px] sm:text-[46px] leading-[1.03] mb-6">
+            Every booking, policy, and check-in stays in lockstep.
+          </h2>
+          <p class="text-[16px] text-[#52525b] leading-[1.65] mb-6">
+            Bookings, Customers CRM, Pulse, Vault, and Margin share one live fleet record — and <strong class="text-[#09090b]">FleetCopilot (Ask Rari)</strong> gives you voice and text access to every number, balance, and schedule across locations.
+          </p>
+          <a
+            href="/fleetcopilot"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-[#09090b] hover:text-[#1b4596] transition-colors"
+          >
+            Try the FleetCopilot voice demo <span>→</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <WorkflowNodeGraph />
+        </div>
+      </div>
+
+      <!-- CHAPTER 04: MARGIN, VEHICLE PARTNER PAYOUTS & ROADMAP -->
+      <div class="py-24 sm:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+        <div class="lg:col-span-5">
+          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-5">04 / MARGIN &amp; VEHICLE PARTNERS</p>
+          <h2 class="font-dfaalt font-bold text-[34px] sm:text-[46px] leading-[1.03] mb-6">
+            Know what every car earned — and who gets paid.
+          </h2>
+          <p class="text-[16px] text-[#52525b] leading-[1.65] mb-8">
+            Margin tracks per-vehicle P&amp;L down to platform fees, expenses, and refunds, and reconciles consignment owner splits via ACH or Wire down to the individual reservation.
+          </p>
+          <div class="border-t border-black/10 pt-6">
+            <p class="font-tech text-[10px] uppercase text-[#71717a] mb-3">COMING SOON ON THE ROADMAP</p>
+            <ul class="space-y-2 text-xs text-[#52525b]">
+              {COMING_SOON.map((item) => (
+                <li>
+                  <strong class="text-[#09090b]">{item.name}:</strong> {item.detail}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="rounded-xl overflow-hidden frame-elevation bg-white">
+            <Picture
+              src={imgPartners}
+              formats={['avif', 'webp']}
+              widths={[640, 1024, 1440]}
+              sizes="(max-width: 1024px) 100vw, 720px"
+              alt="Exotiq Margin Vehicle Partners ledger showing lifetime paid, outstanding balance, and ACH or Wire status"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block"
+            />
+          </div>
+          <div class="grid grid-cols-3 border-y border-black/10 py-5">
+            <div class="pr-4 border-r border-black/10">
+              <p class="font-dfaalt font-bold text-xl sm:text-2xl text-[#09090b]">Per-car P&amp;L</p>
+              <p class="text-xs text-[#71717a] mt-1">Gross, fees, expenses, net</p>
+            </div>
+            <div class="px-4 border-r border-black/10">
+              <p class="font-dfaalt font-bold text-xl sm:text-2xl text-[#09090b]">Partner Splits</p>
+              <p class="text-xs text-[#71717a] mt-1">ACH &amp; Wire owner ledger</p>
+            </div>
+            <div class="pl-4">
+              <p class="font-dfaalt font-bold text-xl sm:text-2xl text-[#09090b]">Vault Radar</p>
+              <p class="text-xs text-[#71717a] mt-1">Policy &amp; doc expiry alerts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT VI: OBSIDIAN SHOWROOM CHAPTER — exotiq.rent DIRECT STOREFRONT       -->
+  <!-- ======================================================================= -->
+  <section class="bg-[#08090c] text-white py-28 sm:py-36 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+        <div class="lg:col-span-5">
+          <p class="font-tech text-[11px] uppercase text-[#d4b46a] mb-5">EXOTIQ.RENT · DIRECT BOOKING FLOW</p>
+          <h2 class="font-dfaalt font-bold text-[38px] sm:text-[54px] leading-[1.01] text-white mb-6">
+            A checkout worthy of a $5,500/day car.
+          </h2>
+          <p class="text-[16px] text-white/65 leading-[1.65] mb-10">
+            Publish vehicles directly from Command Center to your dark-mode luxury checkout at <strong class="text-white">exotiq.rent</strong> — with Stripe Connect deposits, Stripe Identity driver verification, and zero marketplace commission. Connected directly to the upcoming <a href={SITE.marketplaceUrl} target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4 hover:text-[#d4b46a]">driveexotiq.com</a> marketplace funnel.
+          </p>
+
+          <div class="space-y-4 border-t border-white/10 pt-7 text-sm mb-9">
+            <div class="flex items-baseline justify-between border-b border-white/10 pb-3.5">
+              <span class="text-white/55">Direct booking commission</span>
+              <span class="font-mono text-[#d4b46a]">0%</span>
+            </div>
+            <div class="flex items-baseline justify-between border-b border-white/10 pb-3.5">
+              <span class="text-white/55">Payments &amp; security deposits</span>
+              <span class="text-white">Stripe Connect</span>
+            </div>
+            <div class="flex items-baseline justify-between pb-1">
+              <span class="text-white/55">Driver KYC verification</span>
+              <span class="text-white">Stripe Identity</span>
+            </div>
+          </div>
+
+          <a
+            href="/demo"
+            data-track-cta="storefront_demo_click"
+            data-cta-location="home_storefront"
+            class="inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-[#d4b46a] text-[#09090b] text-sm font-semibold hover:bg-[#e1c47f] transition-colors"
+          >
+            See your storefront on a demo <span>→</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-xl overflow-hidden dark-frame-elevation bg-[#11141c]">
+            <Picture
+              src={imgRentCheckout}
+              formats={['avif', 'webp']}
+              widths={[640, 1024, 1440]}
+              sizes="(max-width: 1024px) 100vw, 760px"
+              alt="exotiq.rent live direct booking checkout flow for a Lamborghini Revuelto SV at $5,500 per day"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block"
+            />
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 font-tech text-[10px] uppercase text-white/40">
+            <span>LIVE RENTER CHECKOUT · EXOTIQ.RENT</span>
+            <span>POWERED BY STRIPE CONNECT &amp; IDENTITY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT VII: ARCHITECTURAL GRAPH-PAPER LEDGER + FLEET ECONOMICS             -->
+  <!-- ======================================================================= -->
+  <section id="economics" class="surface-graph text-[#09090b] py-24 sm:py-36 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-[1260px] mx-auto">
+      <!-- Proaction-Style Solid Black Header Replacement Table -->
+      <div class="mb-24 sm:mb-32 reveal">
+        <div class="max-w-2xl mb-12">
+          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">OPERATIONAL STANDARD</p>
+          <h2 class="font-dfaalt font-bold text-[34px] sm:text-[50px] leading-[1.03]">
+            Everything the operation runs on. Nothing bolted on.
+          </h2>
+        </div>
+
+        <div class="bg-white border border-black/15 overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-12 bg-[#09090b] text-white px-6 sm:px-8 py-4 font-tech text-[11px] uppercase">
+            <div class="md:col-span-3">OPERATION</div>
+            <div class="md:col-span-4 hidden md:block">LEGACY PATCHWORK</div>
+            <div class="md:col-span-5 hidden md:block">EXOTIQ COMMAND CENTER</div>
+          </div>
+          <div class="divide-y divide-black/10 text-[15px]">
+            {[
+              ['Event Pricing', 'Static Excel tabs and missed F1 or Art Basel surges', 'MotorIQ Event Demand Engine + 1-click event quotes & backtesting'],
+              ['Direct Checkout', 'Instagram DMs, bank wires, or 25–40% marketplace cuts', 'exotiq.rent storefront with Stripe Connect & Stripe Identity'],
+              ['Inspections & Lot Ops', 'Walkaround photos buried in driver iMessage threads', 'Mobile Ops Mode + 4-step photo check-in/out wizard'],
+              ['Showroom Visuals', 'Inconsistent driveway and parking-lot phone photos', 'AI Studio image rendering with dark-floor studio consistency'],
+              ['Consignment & Margin', 'Manual month-end partner payout spreadsheets', 'Live per-vehicle P&L + itemized ACH and Wire partner ledger'],
+            ].map(([op, oldWay, exotiqWay]) => (
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 px-6 sm:px-8 py-5">
+                <div class="md:col-span-3 font-semibold text-[#09090b]">{op}</div>
+                <div class="md:col-span-4 text-[#71717a]">{oldWay}</div>
+                <div class="md:col-span-5 text-[#09090b]">{exotiqWay}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple Per-Vehicle Pricing + Live Fleet Economics -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+        <div class="lg:col-span-5">
+          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">TRANSPARENT PER-VEHICLE PRICING</p>
+          <h2 class="font-dfaalt font-bold text-[34px] sm:text-[44px] leading-[1.04] mb-5">
+            Every capability.<br />Zero feature gates.
+          </h2>
+          <p class="text-[15px] text-[#52525b] leading-relaxed mb-8">
+            Simple per-vehicle pricing that scales down as your fleet grows. Founder-led white-glove onboarding and a 30-day free trial (card on file, $0 charged for 30 days).
+          </p>
+          <div class="border-t border-black/15 divide-y divide-black/10 text-sm mb-8">
+            <div class="py-4 flex items-baseline justify-between">
+              <div><span class="font-semibold text-[#09090b]">Pro</span> <span class="text-[#71717a] ml-2">1–15 vehicles</span></div>
+              <span class="font-mono font-semibold text-[#09090b]">$39 <span class="text-[#71717a] font-normal">/ car / mo</span></span>
+            </div>
+            <div class="py-4 flex items-baseline justify-between">
+              <div><span class="font-semibold text-[#09090b]">Business</span> <span class="text-[#71717a] ml-2">16–50 vehicles</span></div>
+              <span class="font-mono font-semibold text-[#09090b]">$29 <span class="text-[#71717a] font-normal">/ car / mo</span></span>
+            </div>
+            <div class="py-4 flex items-baseline justify-between">
+              <div><span class="font-semibold text-[#09090b]">Enterprise</span> <span class="text-[#71717a] ml-2">51+ vehicles</span></div>
+              <span class="font-mono font-semibold text-[#09090b]">Custom</span>
+            </div>
+          </div>
+          <a href="/pricing" class="inline-flex items-center gap-2 text-sm font-semibold text-[#09090b] hover:text-[#1b4596] transition-colors">
+            View full pricing &amp; plan matrix <span>→</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <FleetEconomics />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT VIII: OPERATOR PROOF + FOUNDER NOTE + SYNCED FAQ                    -->
+  <!-- ======================================================================= -->
+  <section class="bg-white text-[#09090b] py-24 sm:py-36 px-6 sm:px-10 border-t border-black/10">
+    <div class="max-w-[1260px] mx-auto">
+      <!-- Editorial Pull-Quote + Founder Strip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pb-24 mb-24 border-b border-black/10 reveal">
+        <div class="lg:col-span-7">
+          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-6">OPERATOR VOICE</p>
+          <blockquote class="font-editorial text-[26px] sm:text-[34px] leading-[1.3] text-[#09090b] mb-7">
+            “{leadQuote.quote}”
+          </blockquote>
+          <div class="flex items-center justify-between border-t border-black/10 pt-5 text-sm">
+            <span class="font-semibold text-[#09090b]">{leadQuote.name} · {leadQuote.company}</span>
+            <span class="text-[#71717a]">{leadQuote.market}</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="border border-black/10 bg-[#f7f6f3] p-7 sm:p-8">
+            <div class="flex items-center gap-4 mb-5">
+              <Picture
+                src={imgGregory}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpeg"
+                widths={[160, 320]}
+                sizes="64px"
+                alt="Gregory Ringler, Founder and CEO of Exotiq"
+                loading="lazy"
+                decoding="async"
+                class="w-16 h-16 rounded-full object-cover grayscale contrast-110 border border-black/10 shrink-0"
+              />
+              <div>
+                <p class="font-dfaalt font-bold text-lg text-[#09090b]">{SITE.founder.name}</p>
+                <p class="text-xs text-[#71717a]">{SITE.founder.role} · Exotiq Inc.</p>
+              </div>
+            </div>
+            <p class="text-[15px] text-[#52525b] leading-relaxed mb-6">
+              We don’t hand operators off to a cold self-serve screen. Book 30 minutes directly with me — we’ll walk your fleet workflow live, model your market math, and migrate your operation together.
+            </p>
+            <a
+              href="/demo"
+              data-track-cta="founder_card_demo_click"
+              data-cta-location="home_founder_card"
+              class="inline-flex items-center justify-center w-full h-11 rounded-full bg-[#09090b] text-white text-sm font-medium hover:bg-neutral-800 transition-colors"
+            >
+              Book 30 minutes with Gregory →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visible FAQ synced 1:1 with FAQPage JSON-LD -->
+      <div class="max-w-4xl mx-auto reveal">
+        <FaqAccordion items={CORE_FAQS} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT IX: PURE #000000 MONOCHROME CLOSING BOOKEND                         -->
+  <!-- ======================================================================= -->
+  <ClosingBookend />
+</BaseLayout>
+
+<script>
+  // Scroll-scrubbed manifesto word illumination (Proaction signature, < 400 bytes)
+  const el = document.getElementById('manifesto-copy');
+  if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = (el.textContent || '').trim().split(/\s+/);
+    el.innerHTML = words.map((w) => `<span class="m-word">${w}</span>`).join(' ');
+    const spans = Array.from(el.querySelectorAll<HTMLElement>('.m-word'));
+
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0.12, (vh * 0.84 - rect.top) / (rect.height + vh * 0.34)));
+      const lit = Math.floor(progress * spans.length);
+      for (let i = 0; i < spans.length; i++) {
+        spans[i].classList.toggle('is-lit', i < lit);
+      }
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    paint();
+  }
+</script>

@@ -1,28 +1,23 @@
-# Logs
-logs
+# Dependencies
+node_modules/
+
+# Build & Astro generated files
+dist/
+.astro/
+.netlify/
+
+# Logs & OS
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+.DS_Store
 
-node_modules
-dist
-dist-ssr
-*.local
+# Environment secrets
+.env
+.env.local
+.env.*.local
+.env.production
 
-# Editor directories and files
+# Editor & test artifacts
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.env
-
-# Netlify CLI local state
-.netlify/
+test-results/
+playwright-report/

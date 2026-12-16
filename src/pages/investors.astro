@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { OPERATORS, SITE, TESTIMONIALS } from '../data/site';
+import { breadcrumbSchema, organizationSchema } from '../data/structuredData';
+
+const leadQuote = TESTIMONIALS[0];
+
+const team = [
+  {
+    name: 'Gregory Ringler',
+    role: 'Founder & CEO',
+    desc: 'Scaled a luxury rental fleet into a direct-booking operation. Operator-first founder.',
+  },
+  {
+    name: 'Nikola Javic',
+    role: 'Fractional CTO (Ars Futura)',
+    desc: 'AI/ML engineering leader across multiple high-growth SaaS platforms.',
+  },
+  {
+    name: 'Yogev Shifman',
+    role: 'Advisor (1080 Ventures)',
+    desc: 'Co-founded Exodigo ($175M raised). Forbes Technology Council.',
+  },
+  {
+    name: 'Arthur Woods',
+    role: 'Advisor (1080 Ventures)',
+    desc: 'Serial entrepreneur with multiple exits and 20 years scaling ventures.',
+  },
+  {
+    name: 'Mike Looney',
+    role: 'Advisor (1080 Ventures)',
+    desc: 'SaaS growth strategist focused on fundraising and GTM positioning.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Investors — Exotiq Inc."
+  description="Exotiq is building the operating system and direct booking infrastructure for the $50B+ exotic and luxury car rental market."
+  canonicalPath="/investors"
+  darkStart={true}
+  structuredData={[
+    organizationSchema,
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE.url}/` },
+      { name: 'Investors', url: `${SITE.url}/investors` },
+    ]),
+  ]}
+>
+  <!-- Obsidian Investor Hero -->
+  <section class="bg-black text-white pt-36 sm:pt-44 pb-24 px-6 sm:px-10">
+    <div class="max-w-[1040px] mx-auto">
+      <p class="font-tech text-[11px] uppercase text-[#64b5e5] mb-5">INVESTOR RELATIONS · EXOTIQ INC.</p>
+      <h1 class="font-dfaalt font-bold text-[42px] sm:text-[64px] leading-[1.0] mb-6">
+        The operating system for the $50B+ exotic rental market.
+      </h1>
+      <p class="text-[17px] sm:text-[19px] text-white/65 max-w-2xl leading-relaxed mb-10">
+        Operators run multi-million-dollar exotic fleets on spreadsheets and personal phones. Exotiq replaces the patchwork with AI event-demand pricing, direct checkout (exotiq.rent), partner P&amp;L, and an upcoming curated marketplace (Drive Exotiq).
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href={SITE.investorDeckUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-white text-[#09090b] text-sm font-semibold hover:bg-neutral-200 transition-colors"
+        >
+          View investor summary ↗
+        </a>
+        <a
+          href="/demo"
+          class="inline-flex items-center gap-2 h-12 px-7 rounded-full border border-white/25 text-white text-sm font-medium hover:border-white/50 transition-colors"
+        >
+          Schedule founder call →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Traction & Thesis -->
+  <section class="surface-dots py-20 sm:py-28 px-6 sm:px-10">
+    <div class="max-w-[1040px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 border-y border-black/15 mb-16">
+        <div class="py-7 md:pr-8 md:border-r border-black/10">
+          <p class="font-dfaalt font-bold text-4xl text-[#09090b]">$50B+</p>
+          <p class="text-xs text-[#71717a] mt-1">Global luxury &amp; exotic rental TAM</p>
+        </div>
+        <div class="py-7 md:px-8 md:border-r border-black/10">
+          <p class="font-dfaalt font-bold text-4xl text-[#09090b]">Live SaaS</p>
+          <p class="text-xs text-[#71717a] mt-1">Paying operators across multiple U.S. markets</p>
+        </div>
+        <div class="py-7 md:pl-8">
+          <p class="font-dfaalt font-bold text-4xl text-[#09090b]">SaaS → Supply</p>
+          <p class="text-xs text-[#71717a] mt-1">Command Center wedges into Drive Exotiq marketplace</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
+        <div>
+          <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-3">ACTIVE OPERATORS</p>
+          <ul class="divide-y divide-black/10 border-y border-black/10 text-sm">
+            {OPERATORS.map((op) => (
+              <li class="py-3 flex justify-between">
+                <span class="font-semibold text-[#09090b]">{op.name}</span>
+                <span class="text-[#71717a]">{op.market}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="bg-white border border-black/15 p-7">
+          <p class="font-tech text-[10px] uppercase text-[#71717a] mb-3">OPERATOR PROOF</p>
+          <p class="font-editorial text-xl text-[#09090b] leading-snug mb-4">“{leadQuote.quote}”</p>
+          <p class="text-xs text-[#71717a]">
+            <strong class="text-[#09090b]">{leadQuote.name}</strong> · {leadQuote.company} · {leadQuote.market}
+          </p>
+        </div>
+      </div>
+
+      <!-- Team & Advisors -->
+      <div class="mb-20">
+        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">LEADERSHIP &amp; ADVISORS</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {team.map((m) => (
+            <div class="bg-white border border-black/15 p-6">
+              <p class="font-dfaalt font-bold text-lg text-[#09090b]">{m.name}</p>
+              <p class="text-xs font-mono text-[#1b4596] mt-0.5 mb-3">{m.role}</p>
+              <p class="text-sm text-[#52525b] leading-relaxed">{m.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Deck Access Form -->
+      <div id="deck-form" class="max-w-xl mx-auto bg-white border border-black/15 p-8 frame-elevation">
+        <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-2">FULL INVESTOR MATERIALS</p>
+        <h2 class="font-dfaalt font-bold text-2xl text-[#09090b] mb-2">Request deck &amp; data room access</h2>
+        <p class="text-sm text-[#52525b] mb-6">
+          Accredited investors only. Enter your details below to open the executive summary deck.
+        </p>
+
+        <form id="investor-form" class="space-y-4">
+          <div id="inv-error" role="alert" class="hidden p-3 border border-red-300 bg-red-50 text-red-800 text-xs"></div>
+          <div>
+            <label for="inv-name" class="block text-xs font-semibold uppercase tracking-wider text-[#52525b] mb-1.5">Full name</label>
+            <input id="inv-name" name="fullName" type="text" required class="w-full h-11 px-3.5 border border-black/20 text-sm" />
+          </div>
+          <div>
+            <label for="inv-email" class="block text-xs font-semibold uppercase tracking-wider text-[#52525b] mb-1.5">Email</label>
+            <input id="inv-email" name="email" type="email" required class="w-full h-11 px-3.5 border border-black/20 text-sm" />
+          </div>
+          <button
+            id="inv-submit"
+            type="submit"
+            class="w-full h-11 rounded-full bg-[#09090b] text-white text-sm font-semibold hover:bg-neutral-800 transition-colors cursor-pointer"
+          >
+            Continue to investor deck ↗
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { SITE } from '../data/site';
+  import { trackConversion } from '../scripts/trackers';
+
+  const form = document.getElementById('investor-form') as HTMLFormElement | null;
+  const errBox = document.getElementById('inv-error');
+  const btn = document.getElementById('inv-submit') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errBox?.classList.add('hidden');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Opening deck…';
+    }
+
+    const fd = new FormData(form);
+    const fullName = String(fd.get('fullName') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const parts = fullName.split(/\s+/);
+
+    try {
+      const supabaseUrl =
+        import.meta.env.PUBLIC_SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL;
+      const supabaseAnonKey =
+        import.meta.env.PUBLIC_SUPABASE_ANON_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+      if (supabaseUrl && supabaseAnonKey) {
+        const res = await fetch(`${supabaseUrl}/functions/v1/handle-investor-submission`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${supabaseAnonKey}`,
+          },
+          body: JSON.stringify({
+            firstName: parts[0] || '',
+            lastName: parts.slice(1).join(' '),
+            email,
+            source: 'website_investor_teaser',
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok && !/23505|duplicate|already exists/i.test(String(data.error || ''))) {
+          throw new Error(data.error || 'Submission failed');
+        }
+      }
+
+      trackConversion('investor_form', { source: 'investors_page' });
+      window.location.href = SITE.investorDeckUrl;
+    } catch (err) {
+      if (errBox) {
+        errBox.textContent =
+          err instanceof Error ? err.message : 'Unable to submit right now. Email hello@exotiq.ai.';
+        errBox.classList.remove('hidden');
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Continue to investor deck ↗';
+      }
+    }
+  });
+</script>

@@ -1,0 +1,29 @@
+name: CI — Typecheck, Build & Audit
+
+on:
+  push:
+    branches: [main, feat/astro-overhaul]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & build static site
+        run: npm run build
+
+      - name: Run automated SEO, content-guard & asset audits
+        run: npm run verify

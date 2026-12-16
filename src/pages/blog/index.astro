@@ -1,0 +1,169 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingBookend from '../../components/ClosingBookend.astro';
+import { SITE } from '../../data/site';
+import { breadcrumbSchema } from '../../data/structuredData';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()
+);
+
+const categories = Array.from(new Set(posts.map((p) => p.data.category))).sort();
+const formatLabel = (slug: string) =>
+  slug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Journal — Fleet Playbooks & Pricing Strategy | exotiq"
+  description="Tactical playbooks on exotic fleet operations, event-driven dynamic pricing, direct bookings, preventive maintenance, and utilization benchmarks."
+  canonicalPath="/blog"
+  structuredData={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: 'Exotiq Journal',
+      url: `${SITE.url}/blog`,
+      publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
+    },
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE.url}/` },
+      { name: 'Journal', url: `${SITE.url}/blog` },
+    ]),
+  ]}
+>
+  <section class="surface-dots pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
+    <div class="max-w-[1260px] mx-auto">
+      <div class="max-w-3xl mb-12">
+        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">EXOTIQ JOURNAL</p>
+        <h1 class="font-dfaalt font-bold text-[42px] sm:text-[60px] leading-[1.02] text-[#09090b] mb-5">
+          Tactical playbooks for exotic fleet operators.
+        </h1>
+        <p class="text-[17px] text-[#52525b] leading-relaxed">
+          Dynamic pricing frameworks, utilization benchmarks, preventive maintenance SOPs, and direct-booking economics — written for operators scaling real fleets.
+        </p>
+      </div>
+
+      <!-- Search & Category Filter Bar (reads ?q= for SearchAction compatibility) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-10 border-b border-black/15">
+        <div class="relative w-full sm:max-w-sm">
+          <input
+            id="blog-search"
+            type="search"
+            placeholder="Search playbooks, KPIs, or topics…"
+            aria-label="Search articles"
+            class="w-full h-11 px-4 border border-black/20 bg-white text-sm text-[#09090b] focus:border-[#09090b] focus:outline-none"
+          />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-cat-btn="all"
+            class="px-3.5 py-1.5 rounded-full bg-[#09090b] text-white text-xs font-semibold cursor-pointer"
+          >
+            All ({posts.length})
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              data-cat-btn={cat}
+              class="px-3.5 py-1.5 rounded-full bg-white border border-black/15 text-[#52525b] hover:text-[#09090b] text-xs font-medium cursor-pointer"
+            >
+              {formatLabel(cat)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Article Grid (Zero TOFU/BOFU leaks, zero loading spinner!) -->
+      <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.map((post) => (
+          <article
+            data-blog-card
+            data-cat={post.data.category}
+            data-haystack={`${post.data.title} ${post.data.excerpt} ${post.data.category} ${post.data.tags.join(' ')}`.toLowerCase()}
+            class="group bg-white border border-black/15 p-7 flex flex-col justify-between hover:border-black/40 transition-colors"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5 text-xs">
+                <a
+                  href={`/blog/category/${post.data.category}`}
+                  class="font-tech text-[10px] uppercase text-[#1b4596] hover:underline"
+                >
+                  {formatLabel(post.data.category)}
+                </a>
+                <time datetime={post.data.publishDate} class="font-mono text-[11px] text-[#71717a]">
+                  {formatDate(post.data.publishDate)}
+                </time>
+              </div>
+              <h2 class="font-dfaalt font-bold text-2xl leading-[1.15] text-[#09090b] mb-3 group-hover:text-[#1b4596] transition-colors">
+                <a href={`/blog/${post.data.slug}`}>{post.data.title}</a>
+              </h2>
+              <p class="text-sm text-[#52525b] leading-relaxed mb-6">{post.data.excerpt}</p>
+            </div>
+            <div class="pt-4 border-t border-black/10 flex items-center justify-between text-xs">
+              <span class="text-[#71717a]">{post.data.author.name}</span>
+              <a
+                href={`/blog/${post.data.slug}`}
+                class="font-semibold text-[#09090b] group-hover:text-[#1b4596] transition-colors"
+              >
+                Read article →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="blog-empty" class="hidden py-16 text-center text-sm text-[#71717a]">
+        No playbooks match that search. Try clearing your filter.
+      </p>
+    </div>
+  </section>
+
+  <ClosingBookend />
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('blog-search') as HTMLInputElement | null;
+  const catBtns = document.querySelectorAll<HTMLButtonElement>('[data-cat-btn]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-blog-card]');
+  const emptyMsg = document.getElementById('blog-empty');
+
+  let activeCat = 'all';
+  const urlQ = new URLSearchParams(window.location.search).get('q');
+  if (urlQ && searchInput) searchInput.value = urlQ;
+
+  const filter = () => {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+    cards.forEach((card) => {
+      const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+      const qOk = !q || (card.dataset.haystack || '').includes(q);
+      const show = catOk && qOk;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    emptyMsg?.classList.toggle('hidden', visible > 0);
+  };
+
+  searchInput?.addEventListener('input', filter);
+  catBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.catBtn || 'all';
+      catBtns.forEach((b) => {
+        b.className =
+          b === btn
+            ? 'px-3.5 py-1.5 rounded-full bg-[#09090b] text-white text-xs font-semibold cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-full bg-white border border-black/15 text-[#52525b] hover:text-[#09090b] text-xs font-medium cursor-pointer';
+      });
+      filter();
+    })
+  );
+  filter();
+</script>

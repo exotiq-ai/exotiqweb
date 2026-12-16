@@ -1,0 +1,135 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import ClosingBookend from '../../components/ClosingBookend.astro';
+import { SITE } from '../../data/site';
+import { articleSchema, breadcrumbSchema, faqPageSchema } from '../../data/structuredData';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatLabel = (slug: string) =>
+  slug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+const schemas: object[] = [
+  articleSchema({
+    title: post.data.title,
+    description: post.data.metaDescription || post.data.excerpt,
+    slug: post.data.slug,
+    publishDate: post.data.publishDate,
+    updatedDate: post.data.updatedDate,
+    authorName: post.data.author.name,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: `${SITE.url}/` },
+    { name: 'Journal', url: `${SITE.url}/blog` },
+    { name: post.data.title, url: `${SITE.url}/blog/${post.data.slug}` },
+  ]),
+];
+
+if (post.data.faqItems && post.data.faqItems.length > 0) {
+  schemas.push(faqPageSchema(post.data.faqItems));
+}
+---
+
+<BaseLayout
+  title={post.data.metaTitle || `${post.data.title} | exotiq`}
+  description={post.data.metaDescription || post.data.excerpt}
+  canonicalPath={`/blog/${post.data.slug}`}
+  ogType="article"
+  structuredData={schemas}
+>
+  <article class="bg-white pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex flex-wrap items-center gap-3 text-xs mb-6">
+        <a href="/blog" class="text-[#71717a] hover:text-[#09090b]">← All playbooks</a>
+        <span class="text-black/20">/</span>
+        <a
+          href={`/blog/category/${post.data.category}`}
+          class="font-tech text-[10px] uppercase text-[#1b4596] hover:underline"
+        >
+          {formatLabel(post.data.category)}
+        </a>
+      </div>
+
+      <h1 class="font-dfaalt font-bold text-[36px] sm:text-[52px] leading-[1.06] text-[#09090b] mb-6">
+        {post.data.title}
+      </h1>
+      <p class="text-[18px] text-[#52525b] leading-relaxed mb-8">{post.data.excerpt}</p>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 py-4 mb-10 border-y border-black/10 text-xs text-[#71717a]">
+        <span>
+          <strong class="text-[#09090b]">{post.data.author.name}</strong> · {post.data.author.role}
+        </span>
+        <time datetime={post.data.publishDate} class="font-mono">
+          {formatDate(post.data.publishDate)}
+        </time>
+      </div>
+
+      <!-- Executive TL;DR Summary -->
+      {post.data.tldrShort && (
+        <div class="bg-[#f7f6f3] border border-black/10 p-6 sm:p-7 mb-10">
+          <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-2">EXECUTIVE SUMMARY</p>
+          <p class="text-sm font-medium text-[#09090b] leading-relaxed mb-3">{post.data.tldrShort}</p>
+          {post.data.tldrBullets.length > 0 && (
+            <ul class="space-y-1.5 text-sm text-[#52525b]">
+              {post.data.tldrBullets.map((b: string) => (
+                <li class="flex gap-2">
+                  <span class="font-mono text-[#1b4596]">+</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <!-- MDX Body -->
+      <div class="prose-editorial">
+        <Content />
+      </div>
+
+      <!-- Tags -->
+      {post.data.tags.length > 0 && (
+        <div class="mt-12 pt-6 border-t border-black/10 flex flex-wrap gap-2">
+          {post.data.tags.map((tag: string) => (
+            <a
+              href={`/blog/tag/${tag}`}
+              class="px-3 py-1 rounded-full border border-black/15 text-xs text-[#52525b] hover:border-black/40 hover:text-[#09090b]"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+
+      <!-- Visible Article FAQs (synced 1:1 with FAQPage JSON-LD) -->
+      {post.data.faqItems.length > 0 && (
+        <div class="mt-16 pt-12 border-t border-black/15">
+          <FaqAccordion items={post.data.faqItems} eyebrow="ARTICLE FAQ" heading="Common questions." />
+        </div>
+      )}
+    </div>
+  </article>
+
+  <ClosingBookend
+    eyebrow="PUT THIS PLAYBOOK TO WORK"
+    heading="See how Exotiq automates this in your fleet."
+    subcopy="Book a 30-minute founder walkthrough and we’ll walk through your exact numbers and workflows live."
+  />
+</BaseLayout>

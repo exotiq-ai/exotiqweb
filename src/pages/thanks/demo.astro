@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="You're Booked | exotiq"
+  description="Your 30-minute Exotiq Command Center walkthrough is confirmed."
+  canonicalPath="/thanks/demo"
+  noindex={true}
+>
+  <section class="surface-dots min-h-[78vh] flex items-center justify-center px-6 pt-32 pb-24">
+    <div class="max-w-xl w-full bg-white border border-black/15 p-8 sm:p-12 text-center frame-elevation">
+      <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">WALKTHROUGH CONFIRMED</p>
+      <h1 class="font-dfaalt font-bold text-4xl sm:text-5xl text-[#09090b] mb-5">
+        You’re on the calendar.
+      </h1>
+      <p class="text-[16px] text-[#52525b] leading-relaxed mb-8">
+        Your calendar invite is on its way. Bring your approximate fleet count and the tools you currently use — Gregory will show you exactly what Exotiq replaces and map out your white-glove migration.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/features"
+          class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#09090b] text-white text-sm font-medium hover:bg-neutral-800 transition-colors"
+        >
+          Preview the platform <span>→</span>
+        </a>
+        <a
+          href="/pricing"
+          class="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-black/15 text-[#09090b] text-sm font-medium hover:border-black/40 transition-colors"
+        >
+          Review pricing
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { trackConversion } from '../../scripts/trackers';
+
+  const FIRED_KEY = 'exotiq_demo_booked_v2';
+  const params = new URLSearchParams(window.location.search);
+  const meeting = params.get('meeting') || '30min';
+
+  let alreadyFired = false;
+  try {
+    alreadyFired = sessionStorage.getItem(FIRED_KEY) === '1';
+    if (!alreadyFired) sessionStorage.setItem(FIRED_KEY, '1');
+  } catch {
+    /* noop */
+  }
+
+  // Strip query parameters immediately so no PII ever sits in the URL bar
+  if (window.location.search) {
+    window.history.replaceState(window.history.state, '', window.location.pathname);
+  }
+
+  if (!alreadyFired) {
+    trackConversion('demo_booked', { meeting, page: window.location.pathname });
+  }
+</script>

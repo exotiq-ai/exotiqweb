@@ -1,0 +1,43 @@
+---
+import type { FAQItem } from '../data/site';
+
+interface Props {
+  items: readonly FAQItem[];
+  eyebrow?: string;
+  heading?: string;
+}
+
+const {
+  items,
+  eyebrow = 'QUESTIONS',
+  heading = 'Straight answers before we talk.',
+} = Astro.props;
+---
+
+<div>
+  <div class="mb-10">
+    <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">{eyebrow}</p>
+    <h2 class="font-dfaalt font-bold text-[32px] sm:text-[44px] leading-[1.05] text-[#09090b]">
+      {heading}
+    </h2>
+  </div>
+
+  <div class="border-t border-black/15 divide-y divide-black/10">
+    {items.map((item, idx) => (
+      <details class="group py-6" open={idx === 0}>
+        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none font-dfaalt font-semibold text-lg sm:text-xl text-[#09090b] select-none">
+          <span>{item.question}</span>
+          <span
+            aria-hidden="true"
+            class="shrink-0 w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-sm font-mono text-[#52525b] transition-transform duration-200 group-open:rotate-45"
+          >
+            +
+          </span>
+        </summary>
+        <p class="mt-4 pr-10 text-[15px] text-[#52525b] leading-[1.7] max-w-3xl">
+          {item.answer}
+        </p>
+      </details>
+    ))}
+  </div>
+</div>
