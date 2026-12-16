@@ -31,7 +31,7 @@ const leadQuote = TESTIMONIALS[0];
 // Generate exact responsive WebP srcset for <link rel="preload" imagesrcset> — on this dark-studio
 // textured photo, WebP compresses ~2.2x smaller than AVIF (~18–45 KB vs ~56–117 KB) with crisp detail.
 const HERO_WIDTHS = [480, 720, 960, 1280, 1600, 1920] as const;
-const HERO_SIZES = '(max-width: 680px) 168vw, (max-width: 960px) 120vw, 95vw';
+const HERO_SIZES = '(max-width: 680px) 168vw, (max-width: 960px) 120vw, (max-width: 1150px) 86vw, (min-width: 1600px) calc(50vw + 590px), 93vw';
 const HERO_QUALITY = 74;
 const heroPreloadEntries = await Promise.all(
   HERO_WIDTHS.map(async (w) => {
@@ -236,8 +236,8 @@ const heroPreloadSrcset = heroPreloadEntries.join(', ');
             <div class="sm:col-span-7 rounded-xl overflow-hidden frame-elevation bg-white">
               <ProductPreview
                 src={imgAiStudio}
-                widths={[480, 680, 960]}
-                sizes="(max-width: 640px) calc(100vw - 48px), 500px"
+                widths={[380, 560, 760, 960]}
+                sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 52vw, 390px"
                 alt="Exotiq AI Studio dark-floor showroom render of a 2023 Porsche 911 Turbo S"
                 loading="lazy"
               />

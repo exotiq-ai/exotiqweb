@@ -51,6 +51,7 @@ const formatLabel = (slug: string) =>
     ]),
   ]}
 >
+  <noscript slot="head"><style is:inline>[data-filters]{display:none!important}</style></noscript>
   <section class="surface-dots pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
     <div class="max-w-[1260px] mx-auto">
       <div class="max-w-3xl mb-12">
@@ -63,7 +64,7 @@ const formatLabel = (slug: string) =>
         </p>
       </div>
 
-      <div data-filters hidden class="mb-7">
+      <div data-filters class="mb-7">
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <label class="relative block w-full xl:max-w-sm">
             <span class="sr-only">Search articles</span>
@@ -94,7 +95,9 @@ const formatLabel = (slug: string) =>
           </div>
         </div>
         <div class="mt-4 flex items-center justify-between text-sm text-[#52525b] min-h-7">
-          <p id="blog-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p id="blog-result-count" role="status" aria-live="polite" aria-atomic="true">
+            {posts.length} {posts.length === 1 ? 'playbook' : 'playbooks'}
+          </p>
           <button type="button" hidden id="blog-reset" class="underline underline-offset-4 text-[#1b4596] cursor-pointer py-1">
             Clear filters
           </button>
@@ -164,6 +167,5 @@ const formatLabel = (slug: string) =>
     filter();
     search.focus();
   });
-  filters.hidden = false;
   filter();
 </script>
