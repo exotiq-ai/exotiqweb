@@ -42,7 +42,18 @@ import { breadcrumbSchema } from '../data/structuredData';
             </a>
           </div>
 
-          <form id="contact-form" class="space-y-5">
+          <form
+            id="contact-form"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="space-y-5"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="hidden">
+              <label>Don’t fill this out: <input name="bot-field" /></label>
+            </p>
             <div
               id="contact-error"
               role="alert"
@@ -274,24 +285,35 @@ import { breadcrumbSchema } from '../data/structuredData';
       const supabaseAnonKey =
         import.meta.env.PUBLIC_SUPABASE_ANON_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-      if (!supabaseUrl || !supabaseAnonKey) {
-        throw new Error(
-          'Direct form service is currently offline. Please email hello@exotiq.ai directly or book a 30-min call at /demo.'
-        );
-      }
+      if (supabaseUrl && supabaseAnonKey) {
+        const res = await fetch(`${supabaseUrl}/functions/v1/handle-form-submission`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${supabaseAnonKey}`,
+          },
+          body: JSON.stringify({ type: 'contact', formData: payload }),
+        });
 
-      const res = await fetch(`${supabaseUrl}/functions/v1/handle-form-submission`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${supabaseAnonKey}`,
-        },
-        body: JSON.stringify({ type: 'contact', formData: payload }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Could not submit your message. Please email hello@exotiq.ai.');
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Could not submit your message. Please email hello@exotiq.ai.');
+        }
+      } else {
+        // Native Netlify Forms fallback (zero-config lead capture until Supabase env vars are set)
+        const netlifyBody = new URLSearchParams();
+        netlifyBody.set('form-name', 'contact');
+        for (const [k, v] of fd.entries()) {
+          if (typeof v === 'string') netlifyBody.set(k, v);
+        }
+        const res = await fetch('/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: netlifyBody.toString(),
+        });
+        if (!res.ok) {
+          throw new Error('Could not submit your message. Please email hello@exotiq.ai.');
+        }
       }
 
       trackConversion('contact_form', {

@@ -137,7 +137,18 @@ const team = [
           Accredited investors only. Enter your details below to open the executive summary deck.
         </p>
 
-        <form id="investor-form" class="space-y-4">
+        <form
+          id="investor-form"
+          name="investor-inquiry"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="space-y-4"
+        >
+          <input type="hidden" name="form-name" value="investor-inquiry" />
+          <p class="hidden">
+            <label>Don’t fill this out: <input name="bot-field" /></label>
+          </p>
           <div id="inv-error" role="alert" class="hidden p-3 border border-red-300 bg-red-50 text-red-800 text-xs"></div>
           <div>
             <label for="inv-name" class="block text-xs font-semibold uppercase tracking-wider text-[#52525b] mb-1.5">Full name</label>
@@ -205,6 +216,17 @@ const team = [
         if (!res.ok && !/23505|duplicate|already exists/i.test(String(data.error || ''))) {
           throw new Error(data.error || 'Submission failed');
         }
+      } else {
+        const netlifyBody = new URLSearchParams();
+        netlifyBody.set('form-name', 'investor-inquiry');
+        for (const [k, v] of fd.entries()) {
+          if (typeof v === 'string') netlifyBody.set(k, v);
+        }
+        await fetch('/investors', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: netlifyBody.toString(),
+        }).catch(() => {});
       }
 
       trackConversion('investor_form', { source: 'investors_page' });
