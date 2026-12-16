@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -27,3 +27,15 @@ jobs:
 
       - name: Run automated SEO, content-guard & asset audits
         run: npm run verify
+
+      - name: Test built pages and buyer journeys
+        env:
+          BASE_URL: http://127.0.0.1:4321
+        run: |
+          npx playwright install --with-deps chromium --only-shell
+          python3 -m http.server 4321 --bind 127.0.0.1 --directory dist >/tmp/exotiq-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --retry 5 --retry-connrefused --silent --output /dev/null "$BASE_URL/"
+          npm run test:e2e
+          npm run test:pages

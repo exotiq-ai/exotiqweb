@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="Page Not Found | exotiq"
   description="The page you requested could not be found on exotiq.ai."
+  canonicalPath="/404.html"
   noindex={true}
 >
   <section class="surface-dots min-h-[78vh] flex items-center justify-center px-6 pt-32 pb-24">
@@ -24,13 +25,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           Back to Home
         </a>
         <a
-          href="/demo"
+          href="/demo/"
           class="inline-flex items-center h-11 px-6 rounded-full border border-black/15 bg-white text-[#09090b] text-sm font-medium hover:border-black/40 transition-colors"
         >
           Book a Demo
         </a>
         <a
-          href="/pricing"
+          href="/pricing/"
           class="inline-flex items-center h-11 px-6 rounded-full border border-black/15 bg-white text-[#09090b] text-sm font-medium hover:border-black/40 transition-colors"
         >
           Pricing

@@ -11,14 +11,14 @@ export const SITE = {
   appUrl: 'https://app.exotiq.ai',
   loginUrl: 'https://app.exotiq.ai/auth',
   storefrontUrl: 'https://exotiq.rent',
-  marketplaceUrl: 'https://driveexotiq.com',
+  communityUrl: 'https://driveexotiq.com',
   demoCalendlyUrl: 'https://calendly.com/hello-exotiq/30min',
   investorDeckUrl: 'https://summary.exotiq.ai',
   email: 'hello@exotiq.ai',
   phone: '+1 970.343.9634',
   phoneHref: 'tel:+19703439634',
   address: 'Exotiq Inc., 1001 S Main St #6709, Kalispell, MT 59901',
-  linkedin: 'https://www.linkedin.com/company/exotiq-ai',
+  linkedin: 'https://www.linkedin.com/company/driveexotiq',
   twitter: 'https://twitter.com/Exotiqai',
   twitterHandle: '@Exotiqai',
   ogImage: 'https://exotiq.ai/og-exotiq-ai.jpg',
@@ -75,7 +75,7 @@ export const PRICING_TIERS: PricingTier[] = [
     vehicleRange: '1–15 vehicles',
     label: 'MOST POPULAR',
     popular: true,
-    tagline: 'Every capability included to run and grow an independent exotic rental fleet.',
+    tagline: 'Core tools to run and grow an independent exotic rental fleet.',
     features: [
       'Command Center dashboard & Pulse live operations',
       'MotorIQ Event Demand Engine & dynamic pricing',
@@ -143,24 +143,24 @@ export interface FAQItem {
 // Single source of truth rendered visibly AND mirrored 1:1 into FAQPage JSON-LD.
 export const CORE_FAQS: FAQItem[] = [
   {
-    question: 'How does onboarding and the 30-day free trial work?',
+    question: 'How do onboarding and the 30-day free trial work?',
     answer:
       'Start by booking a 30-minute walkthrough directly with our founder. We tailor the Command Center to your fleet, help migrate your vehicles and existing records, and activate your 30-day free trial (card on file, $0 charged for 30 days, cancel anytime before the trial ends).',
   },
   {
     question: 'How does per-vehicle pricing work?',
     answer:
-      'Pro is $39 per vehicle per month for 1–15 vehicles ($390/vehicle/year billed annually). Business drops to $29 per vehicle per month for 16–50 vehicles ($290/vehicle/year billed annually). Enterprise is custom for 51+ vehicles. Every capability is included on every plan with 0% commission on your direct bookings.',
+      'Pro is $39 per vehicle per month for 1–15 vehicles ($390/vehicle/year billed annually). Business drops to $29 per vehicle per month for 16–50 vehicles ($290/vehicle/year billed annually). Enterprise is custom for 51+ vehicles. Every plan includes the core fleet tools and 0% commission on direct bookings. Standard card processing fees apply.',
   },
   {
     question: 'Does Exotiq sync with Turo or Getaround?',
     answer:
-      'No. Exotiq is built for operators running and scaling their own direct-booking exotic fleet business. You get your own high-converting direct storefront (exotiq.rent) with Stripe Connect payments, Stripe Identity verification, and 0% marketplace fees — plus upcoming placement on Drive Exotiq (driveexotiq.com).',
+      'No. You take direct bookings through your own exotiq.rent storefront. Stripe handles payments and identity verification. If you also list on a marketplace, you’ll need to keep availability in sync yourself.',
   },
   {
     question: 'What is live in the Command Center today versus coming soon?',
     answer:
-      'Live today: Daily Command Briefing, Bookings & Calendar, Customers CRM, Fleet & Mobile Ops Mode, 4-step Photo Check-in/Check-out, AI Studio Image Rendering, Pulse, MotorIQ Event Demand Engine & Dynamic Pricing, FleetCopilot / Ask Rari voice assistant, Vault compliance, Margin per-vehicle P&L & Partner payouts, Stripe Connect, ID verification, and the exotiq.rent direct booking flow. Coming soon: automated insurance verification, embedded insurance, and Rari AI renter concierge.',
+      'You can manage rates, direct bookings, payments, identity checks, inspections, documents and owner payouts today. Planned additions include automated insurance checks, per-trip coverage, a renter concierge and the Drive Exotiq marketplace.',
   },
   {
     question: 'Can I track consignment vehicles and partner payouts?',
@@ -170,13 +170,13 @@ export const CORE_FAQS: FAQItem[] = [
   {
     question: 'Is there a long-term contract?',
     answer:
-      'No. Monthly plans can be canceled anytime. Annual plans include 2 months free and lock in your founding launch rate.',
+      'You can cancel a monthly plan at any time. Pro and Business annual plans cost the equivalent of ten monthly payments.',
   },
 ];
 
 export const ROI_DEFAULTS = {
   defaultFleetSize: 15,
-  minFleetSize: 3,
+  minFleetSize: 1,
   maxFleetSize: 60,
   defaultDailyRate: 1200,
   minDailyRate: 500,
@@ -200,7 +200,7 @@ export const COMING_SOON = [
   },
   {
     name: 'Drive Exotiq Marketplace',
-    detail: 'Curated demand funnel at driveexotiq.com driving qualified luxury renters to your fleet.',
+    detail: 'A place for renters to discover cars from participating fleets.',
   },
 ] as const;
 
@@ -230,10 +230,10 @@ export const OPERATOR_TERMS: LegalDocument = {
 };
 
 export const SITE_DOCUMENTS: LegalDocument[] = [
-  { docId: 'website-terms', title: 'Website Terms of Use', url: '/website-terms' },
-  { docId: 'privacy', title: 'Privacy Policy', url: '/privacy' },
-  { docId: 'cookies', title: 'Cookie Policy', url: '/cookies' },
-  { docId: 'sms', title: 'SMS and Text Messaging Policy', url: '/sms-terms' },
+  { docId: 'website-terms', title: 'Website Terms of Use', url: '/website-terms/' },
+  { docId: 'privacy', title: 'Privacy Policy', url: '/privacy/' },
+  { docId: 'cookies', title: 'Cookie Policy', url: '/cookies/' },
+  { docId: 'sms', title: 'SMS and Text Messaging Policy', url: '/sms-terms/' },
 ];
 
 export const LEGAL_CONTACTS = {

@@ -10,11 +10,11 @@ export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return posts.map((post) => ({
     params: { slug: post.data.slug },
-    props: { post },
+    props: { post, allPosts: posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, allPosts } = Astro.props;
 const { Content } = await render(post);
 
 const formatLabel = (slug: string) =>
@@ -24,7 +24,23 @@ const formatLabel = (slug: string) =>
     .join(' ');
 
 const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(2, Math.round(wordCount / 220));
+
+const relatedPosts = allPosts
+  .filter((p) => p.data.slug !== post.data.slug)
+  .sort((a, b) => {
+    const aSame = a.data.category === post.data.category ? 1 : 0;
+    const bSame = b.data.category === post.data.category ? 1 : 0;
+    if (aSame !== bSame) return bSame - aSame;
+    const aOverlap = a.data.tags.filter((t) => post.data.tags.includes(t)).length;
+    const bOverlap = b.data.tags.filter((t) => post.data.tags.includes(t)).length;
+    if (aOverlap !== bOverlap) return bOverlap - aOverlap;
+    return new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime();
+  })
+  .slice(0, 3);
 
 const schemas: object[] = [
   articleSchema({
@@ -34,11 +50,14 @@ const schemas: object[] = [
     publishDate: post.data.publishDate,
     updatedDate: post.data.updatedDate,
     authorName: post.data.author.name,
+    category: formatLabel(post.data.category),
+    tags: post.data.tags,
+    wordCount,
   }),
   breadcrumbSchema([
     { name: 'Home', url: `${SITE.url}/` },
-    { name: 'Journal', url: `${SITE.url}/blog` },
-    { name: post.data.title, url: `${SITE.url}/blog/${post.data.slug}` },
+    { name: 'Journal', url: `${SITE.url}/blog/` },
+    { name: post.data.title, url: `${SITE.url}/blog/${post.data.slug}/` },
   ]),
 ];
 
@@ -50,42 +69,56 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
 <BaseLayout
   title={post.data.metaTitle || `${post.data.title} | exotiq`}
   description={post.data.metaDescription || post.data.excerpt}
-  canonicalPath={`/blog/${post.data.slug}`}
+  canonicalPath={`/blog/${post.data.slug}/`}
   ogType="article"
+  articleMeta={{
+    publishedTime: `${post.data.publishDate}T00:00:00Z`,
+    modifiedTime: `${post.data.updatedDate || post.data.publishDate}T00:00:00Z`,
+    author: post.data.author.name,
+    section: formatLabel(post.data.category),
+    tags: post.data.tags,
+  }}
   structuredData={schemas}
 >
   <article class="bg-white pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
     <div class="max-w-3xl mx-auto">
       <div class="flex flex-wrap items-center gap-3 text-xs mb-6">
-        <a href="/blog" class="text-[#71717a] hover:text-[#09090b]">← All playbooks</a>
+        <a href="/blog/" class="text-[#52525b] hover:text-[#09090b]">← All playbooks</a>
         <span class="text-black/20">/</span>
         <a
-          href={`/blog/category/${post.data.category}`}
+          href={`/blog/category/${post.data.category}/`}
           class="font-tech text-[10px] uppercase text-[#1b4596] hover:underline"
         >
           {formatLabel(post.data.category)}
         </a>
       </div>
 
-      <h1 class="font-dfaalt font-bold text-[36px] sm:text-[52px] leading-[1.06] text-[#09090b] mb-6">
+      <h1 class="font-dfaalt font-bold text-[32px] sm:text-[52px] text-balance [overflow-wrap:anywhere] leading-[1.06] text-[#09090b] mb-6">
         {post.data.title}
       </h1>
       <p class="text-[18px] text-[#52525b] leading-relaxed mb-8">{post.data.excerpt}</p>
 
-      <div class="flex flex-wrap items-center justify-between gap-4 py-4 mb-10 border-y border-black/10 text-xs text-[#71717a]">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-4 mb-10 border-y border-black/10 text-xs text-[#52525b]">
         <span>
           <strong class="text-[#09090b]">{post.data.author.name}</strong> · {post.data.author.role}
         </span>
-        <time datetime={post.data.publishDate} class="font-mono">
-          {formatDate(post.data.publishDate)}
-        </time>
+        <span class="flex flex-wrap gap-x-3 gap-y-1 font-mono">
+          <span>{readingMinutes} min read</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={post.data.publishDate}>{formatDate(post.data.publishDate)}</time>
+          {post.data.updatedDate && post.data.updatedDate !== post.data.publishDate && (
+            <time datetime={post.data.updatedDate}>Updated {formatDate(post.data.updatedDate)}</time>
+          )}
+        </span>
       </div>
 
-      <!-- Executive TL;DR Summary -->
+      <!-- Executive TL;DR Summary (AEO / AI-citation anchor) -->
       {post.data.tldrShort && (
         <div class="bg-[#f7f6f3] border border-black/10 p-6 sm:p-7 mb-10">
-          <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-2">EXECUTIVE SUMMARY</p>
-          <p class="text-sm font-medium text-[#09090b] leading-relaxed mb-3">{post.data.tldrShort}</p>
+          <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-2">KEY TAKEAWAY</p>
+          <p data-aeo-answer class="text-sm font-medium text-[#09090b] leading-relaxed mb-3">
+            {post.data.tldrShort}
+          </p>
           {post.data.tldrBullets.length > 0 && (
             <ul class="space-y-1.5 text-sm text-[#52525b]">
               {post.data.tldrBullets.map((b: string) => (
@@ -104,12 +137,22 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
         <Content />
       </div>
 
+      <!-- Author Bio Card (E-E-A-T) -->
+      <aside class="mt-14 p-6 bg-[#f7f6f3] border border-black/10">
+        <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-1.5">ABOUT THE AUTHOR</p>
+        <p class="font-dfaalt font-bold text-lg text-[#09090b]">{post.data.author.name}</p>
+        <p class="text-xs text-[#52525b] mb-2">{post.data.author.role}</p>
+        {post.data.author.bio && (
+          <p class="text-sm text-[#3f3f46] leading-relaxed">{post.data.author.bio}</p>
+        )}
+      </aside>
+
       <!-- Tags -->
       {post.data.tags.length > 0 && (
-        <div class="mt-12 pt-6 border-t border-black/10 flex flex-wrap gap-2">
+        <div class="mt-8 pt-6 border-t border-black/10 flex flex-wrap gap-2">
           {post.data.tags.map((tag: string) => (
             <a
-              href={`/blog/tag/${tag}`}
+              href={`/blog/tag/${tag}/`}
               class="px-3 py-1 rounded-full border border-black/15 text-xs text-[#52525b] hover:border-black/40 hover:text-[#09090b]"
             >
               #{tag}
@@ -124,12 +167,71 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
           <FaqAccordion items={post.data.faqItems} eyebrow="ARTICLE FAQ" heading="Common questions." />
         </div>
       )}
+
+      <!-- Related Playbooks & Topic Cluster Links -->
+      {relatedPosts.length > 0 && (
+        <nav aria-label="Related playbooks" class="mt-16 pt-12 border-t border-black/15">
+          <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-3">CONTINUE READING</p>
+          <h2 class="font-dfaalt font-bold text-2xl text-[#09090b] mb-6">Related playbooks</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {relatedPosts.map((rel) => (
+              <a
+                href={`/blog/${rel.data.slug}/`}
+                class="group block border border-black/15 p-4 hover:border-black/40 transition-colors"
+              >
+                <p class="font-tech text-[10px] uppercase text-[#52525b] mb-2">
+                  {formatLabel(rel.data.category)}
+                </p>
+                <p class="font-dfaalt font-semibold text-base text-[#09090b] group-hover:text-[#1b4596] leading-snug">
+                  {rel.data.title}
+                </p>
+              </a>
+            ))}
+          </div>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#52525b]">
+            <a href="/compare/best-exotic-car-rental-software/" class="underline underline-offset-4 hover:text-[#09090b]">
+              Exotic rental software guide →
+            </a>
+            <a href="/compare/exotiq-vs-turo/" class="underline underline-offset-4 hover:text-[#09090b]">
+              Exotiq vs. Turo →
+            </a>
+            <a href="/solutions/consignment-fleet-software/" class="underline underline-offset-4 hover:text-[#09090b]">
+              Consignment fleet software →
+            </a>
+            <a href="/faq/" class="underline underline-offset-4 hover:text-[#09090b]">
+              Full FAQ →
+            </a>
+          </div>
+        </nav>
+      )}
     </div>
   </article>
 
   <ClosingBookend
     eyebrow="PUT THIS PLAYBOOK TO WORK"
-    heading="See how Exotiq automates this in your fleet."
-    subcopy="Book a 30-minute founder walkthrough and we’ll walk through your exact numbers and workflows live."
+    heading="See the tools behind a direct rental fleet."
+    subcopy="Bring your fleet size and a question about pricing or operations to a 30-minute demo with our founder."
   />
 </BaseLayout>
+
+<style>
+  @media (max-width: 640px) {
+    .prose-editorial :global(table) {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      table-layout: auto;
+    }
+    .prose-editorial :global(th), .prose-editorial :global(td) {
+      padding: 0.6rem 0.45rem;
+      font-size: 0.78rem;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    .prose-editorial :global(th) {
+      letter-spacing: 0;
+      font-size: 0.6875rem;
+    }
+  }
+</style>

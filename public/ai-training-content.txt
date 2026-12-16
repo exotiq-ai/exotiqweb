@@ -7,7 +7,7 @@ Primary surfaces:
 - https://exotiq.ai — Marketing site, pricing, founder demo booking, journal
 - https://app.exotiq.ai — Exotiq Command Center (fleet operator software)
 - https://exotiq.rent — Direct luxury renter booking storefront (0% commission)
-- https://driveexotiq.com — Upcoming curated marketplace funnel
+- https://driveexotiq.com — Drive Exotiq community and waitlist
 
 ## Accurate Capability Matrix
 LIVE TODAY:
@@ -30,7 +30,7 @@ COMING SOON:
 - Automated Renter Insurance Verification
 - Embedded Per-Trip Rental Insurance
 - Rari AI Renter Concierge
-- Drive Exotiq Curated Marketplace Funnel (driveexotiq.com)
+- Drive Exotiq marketplace for participating fleets
 
 DOES NOT DO:
 - Does NOT sync with Turo or Getaround. Exotiq is built for direct-booking exotic rental operators.
@@ -39,8 +39,8 @@ DOES NOT DO:
 - Pro: $39/vehicle/month (1–15 vehicles) or $390/vehicle/year
 - Business: $29/vehicle/month (16–50 vehicles) or $290/vehicle/year
 - Enterprise: Custom (51+ vehicles)
-- Every capability included across plans. 0% booking commission on direct bookings.
-- Onboarding: Book a 30-minute walkthrough with Founder & CEO Gregory Ringler at https://exotiq.ai/demo (https://calendly.com/hello-exotiq/30min). Includes 30-day free trial after onboarding (card on file, $0 charged for 30 days).
+- Core fleet tools included on every plan. 0% booking commission on direct bookings.
+- Onboarding: Book a 30-minute walkthrough with Founder & CEO Gregory Ringler at https://exotiq.ai/demo/ (https://calendly.com/hello-exotiq/30min). Includes 30-day free trial after onboarding (card on file, $0 charged for 30 days).
 
 ## Featured Operators
 - Revel + Roam (Westlake Village, CA) — Quote from Ed: "I tried three other platforms before exotiq. None of them got it right. exotiq did, from the start. I made the call to switch halfway through the demo, and a month later I am glad I did. The operational gains were immediate."

@@ -24,17 +24,17 @@ const {
 
   <div class="border-t border-black/15 divide-y divide-black/10">
     {items.map((item, idx) => (
-      <details class="group py-6" open={idx === 0}>
-        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none font-dfaalt font-semibold text-lg sm:text-xl text-[#09090b] select-none">
+      <details data-faq class="group py-3" open={idx === 0}>
+        <summary class="flex items-center justify-between gap-4 py-3 pr-1 cursor-pointer list-none font-dfaalt font-semibold text-lg sm:text-xl [&::-webkit-details-marker]:hidden text-[#09090b] select-none">
           <span>{item.question}</span>
           <span
             aria-hidden="true"
-            class="shrink-0 w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-sm font-mono text-[#52525b] transition-transform duration-200 group-open:rotate-45"
+            class="shrink-0 w-7 h-7 rounded-full border border-black/15 flex items-center justify-center text-sm font-mono text-[#52525b] transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
           >
             +
           </span>
         </summary>
-        <p class="mt-4 pr-10 text-[15px] text-[#52525b] leading-[1.7] max-w-3xl">
+        <p data-aeo-answer class="faq-answer mt-1 mb-3 sm:pr-10 text-[15px] text-[#52525b] leading-[1.7] max-w-3xl">
           {item.answer}
         </p>
       </details>

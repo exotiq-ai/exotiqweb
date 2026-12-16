@@ -2,8 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClosingBookend from '../../components/ClosingBookend.astro';
+import JournalEntry from '../../components/JournalEntry.astro';
 import { SITE } from '../../data/site';
-import { breadcrumbSchema } from '../../data/structuredData';
+import { breadcrumbSchema, IDS, itemListSchema, webPageSchema } from '../../data/structuredData';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()
@@ -16,8 +17,6 @@ const formatLabel = (slug: string) =>
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
 
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 ---
 
 <BaseLayout
@@ -25,16 +24,30 @@ const formatDate = (iso: string) =>
   description="Tactical playbooks on exotic fleet operations, event-driven dynamic pricing, direct bookings, preventive maintenance, and utilization benchmarks."
   canonicalPath="/blog"
   structuredData={[
+    webPageSchema({
+      url: `${SITE.url}/blog/`,
+      name: 'Journal — Fleet Playbooks & Pricing Strategy | exotiq',
+      description: 'Tactical playbooks on exotic fleet operations, event-driven dynamic pricing, direct bookings, preventive maintenance, and utilization benchmarks.',
+      type: 'CollectionPage',
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'Blog',
       name: 'Exotiq Journal',
-      url: `${SITE.url}/blog`,
-      publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
+      url: `${SITE.url}/blog/`,
+      publisher: { '@id': IDS.org },
     },
+    itemListSchema({
+      name: 'Exotiq Journal Playbooks',
+      items: posts.map((p) => ({
+        name: p.data.title,
+        url: `/blog/${p.data.slug}/`,
+        description: p.data.excerpt,
+      })),
+    }),
     breadcrumbSchema([
       { name: 'Home', url: `${SITE.url}/` },
-      { name: 'Journal', url: `${SITE.url}/blog` },
+      { name: 'Journal', url: `${SITE.url}/blog/` },
     ]),
   ]}
 >
@@ -42,86 +55,57 @@ const formatDate = (iso: string) =>
     <div class="max-w-[1260px] mx-auto">
       <div class="max-w-3xl mb-12">
         <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">EXOTIQ JOURNAL</p>
-        <h1 class="font-dfaalt font-bold text-[42px] sm:text-[60px] leading-[1.02] text-[#09090b] mb-5">
-          Tactical playbooks for exotic fleet operators.
+        <h1 class="font-dfaalt font-bold text-[42px] sm:text-[60px] leading-[1.02] text-balance text-[#09090b] mb-5">
+          Playbooks for exotic rental fleets.
         </h1>
         <p class="text-[17px] text-[#52525b] leading-relaxed">
-          Dynamic pricing frameworks, utilization benchmarks, preventive maintenance SOPs, and direct-booking economics — written for operators scaling real fleets.
+          Set smarter rates, plan maintenance and find out where your fleet loses bookable days.
         </p>
       </div>
 
-      <!-- Search & Category Filter Bar (reads ?q= for SearchAction compatibility) -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-10 border-b border-black/15">
-        <div class="relative w-full sm:max-w-sm">
-          <input
-            id="blog-search"
-            type="search"
-            placeholder="Search playbooks, KPIs, or topics…"
-            aria-label="Search articles"
-            class="w-full h-11 px-4 border border-black/20 bg-white text-sm text-[#09090b] focus:border-[#09090b] focus:outline-none"
-          />
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            data-cat-btn="all"
-            class="px-3.5 py-1.5 rounded-full bg-[#09090b] text-white text-xs font-semibold cursor-pointer"
-          >
-            All ({posts.length})
-          </button>
-          {categories.map((cat) => (
-            <button
-              type="button"
-              data-cat-btn={cat}
-              class="px-3.5 py-1.5 rounded-full bg-white border border-black/15 text-[#52525b] hover:text-[#09090b] text-xs font-medium cursor-pointer"
-            >
-              {formatLabel(cat)}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <!-- Article Grid (Zero TOFU/BOFU leaks, zero loading spinner!) -->
-      <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {posts.map((post) => (
-          <article
-            data-blog-card
-            data-cat={post.data.category}
-            data-haystack={`${post.data.title} ${post.data.excerpt} ${post.data.category} ${post.data.tags.join(' ')}`.toLowerCase()}
-            class="group bg-white border border-black/15 p-7 flex flex-col justify-between hover:border-black/40 transition-colors"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5 text-xs">
-                <a
-                  href={`/blog/category/${post.data.category}`}
-                  class="font-tech text-[10px] uppercase text-[#1b4596] hover:underline"
-                >
-                  {formatLabel(post.data.category)}
-                </a>
-                <time datetime={post.data.publishDate} class="font-mono text-[11px] text-[#71717a]">
-                  {formatDate(post.data.publishDate)}
-                </time>
-              </div>
-              <h2 class="font-dfaalt font-bold text-2xl leading-[1.15] text-[#09090b] mb-3 group-hover:text-[#1b4596] transition-colors">
-                <a href={`/blog/${post.data.slug}`}>{post.data.title}</a>
-              </h2>
-              <p class="text-sm text-[#52525b] leading-relaxed mb-6">{post.data.excerpt}</p>
-            </div>
-            <div class="pt-4 border-t border-black/10 flex items-center justify-between text-xs">
-              <span class="text-[#71717a]">{post.data.author.name}</span>
-              <a
-                href={`/blog/${post.data.slug}`}
-                class="font-semibold text-[#09090b] group-hover:text-[#1b4596] transition-colors"
+      <div data-filters hidden class="mb-7">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <label class="relative block w-full xl:max-w-sm">
+            <span class="sr-only">Search articles</span>
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-[#52525b]" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15l6 6" />
+            </svg>
+            <input
+              id="blog-search"
+              type="search"
+              placeholder="Search playbooks"
+              aria-controls="blog-grid"
+              class="w-full h-12 pl-11 pr-4 border border-black/25 bg-white rounded-lg text-base text-[#09090b] focus:border-[#1b4596]"
+            />
+          </label>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+            {['all', ...categories].map((cat) => (
+              <button
+                type="button"
+                data-cat-btn={cat}
+                aria-pressed={cat === 'all' ? 'true' : 'false'}
+                aria-controls="blog-grid"
+                class="px-4 min-h-11 rounded-full bg-white border border-black/20 text-[#3f3f46] text-[13px] font-medium cursor-pointer hover:border-black aria-pressed:bg-[#09090b] aria-pressed:text-white transition-colors"
               >
-                Read article →
-              </a>
-            </div>
-          </article>
-        ))}
+                {cat === 'all' ? `All (${posts.length})` : formatLabel(cat)}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between text-sm text-[#52525b] min-h-7">
+          <p id="blog-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button type="button" hidden id="blog-reset" class="underline underline-offset-4 text-[#1b4596] cursor-pointer py-1">
+            Clear filters
+          </button>
+        </div>
       </div>
 
-      <p id="blog-empty" class="hidden py-16 text-center text-sm text-[#71717a]">
-        No playbooks match that search. Try clearing your filter.
+      <div id="blog-grid" class="border-t border-black/50">
+        {posts.map((post) => <JournalEntry post={post} searchable />)}
+      </div>
+      <p id="blog-empty" hidden class="py-16 text-center text-[#52525b]">
+        No playbooks match that search. Try another topic or clear your filters.
       </p>
     </div>
   </section>
@@ -130,40 +114,56 @@ const formatDate = (iso: string) =>
 </BaseLayout>
 
 <script>
-  const searchInput = document.getElementById('blog-search') as HTMLInputElement | null;
-  const catBtns = document.querySelectorAll<HTMLButtonElement>('[data-cat-btn]');
+  const filters = document.querySelector<HTMLElement>('[data-filters]')!;
+  const search = document.querySelector<HTMLInputElement>('#blog-search')!;
+  const buttons = [...filters.querySelectorAll<HTMLButtonElement>('[data-cat-btn]')];
   const cards = document.querySelectorAll<HTMLElement>('[data-blog-card]');
-  const emptyMsg = document.getElementById('blog-empty');
+  const empty = document.getElementById('blog-empty')!;
+  const count = document.getElementById('blog-result-count')!;
+  const reset = document.getElementById('blog-reset')!;
+  const url = new URL(window.location.href);
+  const initialCat = url.searchParams.get('category');
+  let category = buttons.find((button) => button.dataset.catBtn === initialCat)?.dataset.catBtn ?? 'all';
+  search.value = url.searchParams.get('q') ?? '';
 
-  let activeCat = 'all';
-  const urlQ = new URLSearchParams(window.location.search).get('q');
-  if (urlQ && searchInput) searchInput.value = urlQ;
+  function filter() {
+    const query = search.value.trim();
+    const terms = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    let matches = 0;
+    for (const card of cards) {
+      const inCategory = category === 'all' || card.dataset.cat === category;
+      // Match word prefixes so “AI” cannot also match “pair” or “maintenance”.
+      const words = (card.dataset.haystack ?? '').split(/[^a-z0-9]+/);
+      const found = terms.every((term) => words.some((word) => word.startsWith(term)));
+      card.hidden = !(inCategory && found);
+      if (!card.hidden) matches++;
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.catBtn === category));
+    }
+    count.textContent = `${matches} ${matches === 1 ? 'playbook' : 'playbooks'}`;
+    empty.hidden = matches > 0;
+    reset.hidden = !query && category === 'all';
 
-  const filter = () => {
-    const q = (searchInput?.value || '').trim().toLowerCase();
-    let visible = 0;
-    cards.forEach((card) => {
-      const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
-      const qOk = !q || (card.dataset.haystack || '').includes(q);
-      const show = catOk && qOk;
-      card.classList.toggle('hidden', !show);
-      if (show) visible++;
-    });
-    emptyMsg?.classList.toggle('hidden', visible > 0);
-  };
+    // Preserve attribution and deep links without adding a history entry per keystroke.
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    if (category !== 'all') url.searchParams.set('category', category);
+    else url.searchParams.delete('category');
+    if (url.href !== window.location.href) history.replaceState(history.state, '', url);
+  }
 
-  searchInput?.addEventListener('input', filter);
-  catBtns.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      activeCat = btn.dataset.catBtn || 'all';
-      catBtns.forEach((b) => {
-        b.className =
-          b === btn
-            ? 'px-3.5 py-1.5 rounded-full bg-[#09090b] text-white text-xs font-semibold cursor-pointer'
-            : 'px-3.5 py-1.5 rounded-full bg-white border border-black/15 text-[#52525b] hover:text-[#09090b] text-xs font-medium cursor-pointer';
-      });
-      filter();
-    })
-  );
+  search.addEventListener('input', filter);
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    category = button.dataset.catBtn ?? 'all';
+    filter();
+  }));
+  reset.addEventListener('click', () => {
+    search.value = '';
+    category = 'all';
+    filter();
+    search.focus();
+  });
+  filters.hidden = false;
   filter();
 </script>

@@ -1,14 +1,25 @@
 # Exotiq AI Agent Directory (agents.txt)
-Site: https://exotiq.ai
+Site: https://exotiq.ai/
 LLMs-Summary: https://exotiq.ai/llms.txt
 LLMs-Full: https://exotiq.ai/llms-full.txt
 Sitemap: https://exotiq.ai/sitemap-index.xml
+RSS-Feed: https://exotiq.ai/rss.xml
 
 # Primary Action Endpoints for Prospective Fleet Operators
-Book-Demo: https://exotiq.ai/demo
+Book-Demo: https://exotiq.ai/demo/
 Demo-Calendar: https://calendly.com/hello-exotiq/30min
-Pricing: https://exotiq.ai/pricing
-Platform-Overview: https://exotiq.ai/features
-Voice-AI-Demo: https://exotiq.ai/fleetcopilot
+Pricing: https://exotiq.ai/pricing/
+Platform-Overview: https://exotiq.ai/features/
+FAQ: https://exotiq.ai/faq/
+Voice-AI-Demo: https://exotiq.ai/fleetcopilot/
+Direct-Storefront: https://exotiq.rent/
 Contact: mailto:hello@exotiq.ai
 Operator-Sign-In: https://app.exotiq.ai/auth
+
+# Key Comparisons & Solutions
+Best-Exotic-Software: https://exotiq.ai/compare/best-exotic-car-rental-software/
+Exotiq-vs-Turo: https://exotiq.ai/compare/exotiq-vs-turo/
+Exotiq-vs-HQ-Rental: https://exotiq.ai/compare/exotiq-vs-hq-rental/
+Exotic-Fleet-Software: https://exotiq.ai/solutions/exotic-car-rental-software/
+Consignment-Fleet-Software: https://exotiq.ai/solutions/consignment-fleet-software/
+Going-Direct-Beyond-Turo: https://exotiq.ai/solutions/turo-host-software/

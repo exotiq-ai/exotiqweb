@@ -6,9 +6,9 @@ const year = new Date().getFullYear();
 
 <footer class="bg-black text-white border-t border-white/10">
   <div class="max-w-[1260px] mx-auto px-6 sm:px-10 pt-16 sm:pt-20 pb-12">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+    <div class="grid grid-cols-2 md:grid-cols-12 gap-7 lg:gap-10 pb-14 border-b border-white/10">
       <!-- Brand Column -->
-      <div class="md:col-span-5">
+      <div class="col-span-2 md:col-span-4">
         <a href="/" aria-label="exotiq home" class="inline-block mb-5">
           <img
             src="/brand/exotiq-lockup-horizontal-white.svg"
@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
           />
         </a>
         <p class="text-[14px] text-white/55 leading-relaxed max-w-sm mb-6">
-          The operating system for exotic and luxury rental fleets. Built by operators who ran the cars.
+          The operating system for exotic and luxury rental fleets. Manage bookings, inspections and owner payouts in one place.
         </p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-white/60">
           <a href={`mailto:${SITE.email}`} class="hover:text-white transition-colors">
@@ -35,24 +35,25 @@ const year = new Date().getFullYear();
             LinkedIn ↗
           </a>
           <a
-            href={SITE.marketplaceUrl}
+            href={SITE.communityUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="hover:text-white transition-colors"
           >
-            Drive Exotiq ↗
+            Drive Exotiq community ↗
           </a>
         </div>
       </div>
 
       <!-- Platform -->
       <div class="md:col-span-2">
-        <p class="font-tech text-[10px] uppercase text-white/35 mb-4">PLATFORM</p>
-        <ul class="space-y-2.5 text-[13px] text-white/60">
-          <li><a href="/features" class="hover:text-white transition-colors">Command Center</a></li>
-          <li><a href="/pricing" class="hover:text-white transition-colors">Pricing &amp; ROI</a></li>
-          <li><a href="/demo" class="hover:text-white transition-colors">Book a Demo</a></li>
-          <li><a href="/fleetcopilot" class="hover:text-white transition-colors">FleetCopilot AI</a></li>
+        <p class="font-tech text-[10px] uppercase text-white/60 mb-4">PLATFORM</p>
+        <ul class="space-y-3 text-[14px] text-white/60">
+          <li><a href="/features/" class="hover:text-white transition-colors">Command Center</a></li>
+          <li><a href="/pricing/" class="hover:text-white transition-colors">Pricing</a></li>
+          <li><a href="/demo/" class="hover:text-white transition-colors">Book a Demo</a></li>
+          <li><a href="/fleetcopilot/" class="hover:text-white transition-colors">FleetCopilot AI</a></li>
+          <li><a href="/faq/" class="hover:text-white transition-colors">FAQ</a></li>
           <li>
             <a href={SITE.loginUrl} class="hover:text-white transition-colors">Operator Sign In</a>
           </li>
@@ -60,31 +61,36 @@ const year = new Date().getFullYear();
       </div>
 
       <!-- Solutions & Compare -->
-      <div class="md:col-span-3">
-        <p class="font-tech text-[10px] uppercase text-white/35 mb-4">SOLUTIONS</p>
-        <ul class="space-y-2.5 text-[13px] text-white/60">
+      <div class="col-span-2 md:col-span-4 md:order-3">
+        <p class="font-tech text-[10px] uppercase text-white/60 mb-4">SOLUTIONS</p>
+        <ul class="space-y-3 text-[14px] text-white/60">
           <li>
-            <a href="/solutions/exotic-car-rental-software" class="hover:text-white transition-colors">
+            <a href="/solutions/exotic-car-rental-software/" class="hover:text-white transition-colors">
               Exotic Car Rental Software
             </a>
           </li>
           <li>
-            <a href="/solutions/turo-host-software" class="hover:text-white transition-colors">
+            <a href="/solutions/consignment-fleet-software/" class="hover:text-white transition-colors">
+              Consignment Fleet Software
+            </a>
+          </li>
+          <li>
+            <a href="/solutions/turo-host-software/" class="hover:text-white transition-colors">
               Going Direct Beyond Turo
             </a>
           </li>
           <li>
-            <a href="/compare/best-exotic-car-rental-software" class="hover:text-white transition-colors">
+            <a href="/compare/best-exotic-car-rental-software/" class="hover:text-white transition-colors">
               Best Exotic Rental Software
             </a>
           </li>
           <li>
-            <a href="/compare/exotiq-vs-turo" class="hover:text-white transition-colors">
+            <a href="/compare/exotiq-vs-turo/" class="hover:text-white transition-colors">
               Exotiq vs Turo
             </a>
           </li>
           <li>
-            <a href="/compare/exotiq-vs-hq-rental" class="hover:text-white transition-colors">
+            <a href="/compare/exotiq-vs-hq-rental/" class="hover:text-white transition-colors">
               Exotiq vs HQ Rental
             </a>
           </li>
@@ -92,25 +98,26 @@ const year = new Date().getFullYear();
       </div>
 
       <!-- Company -->
-      <div class="md:col-span-2">
-        <p class="font-tech text-[10px] uppercase text-white/35 mb-4">COMPANY</p>
-        <ul class="space-y-2.5 text-[13px] text-white/60">
-          <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
-          <li><a href="/blog" class="hover:text-white transition-colors">Journal</a></li>
-          <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
-          <li><a href="/investors" class="hover:text-white transition-colors">Investors</a></li>
+      <div class="row-start-2 col-start-2 md:row-auto md:col-span-2 md:order-4">
+        <p class="font-tech text-[10px] uppercase text-white/60 mb-4">COMPANY</p>
+        <ul class="space-y-3 text-[14px] text-white/60">
+          <li><a href="/about/" class="hover:text-white transition-colors">About</a></li>
+          <li><a href="/blog/" class="hover:text-white transition-colors">Journal</a></li>
+          <li><a href="/contact/" class="hover:text-white transition-colors">Contact</a></li>
+          <li><a href="/investors/" class="hover:text-white transition-colors">Investors</a></li>
         </ul>
       </div>
     </div>
 
     <!-- Bottom Legal Row -->
-    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] text-white/40">
+    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] text-white/60">
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
         <span>© {year} {SITE.legalName} All rights reserved.</span>
-        <a href="/terms" class="hover:text-white transition-colors">Terms</a>
-        <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
-        <a href="/cookies" class="hover:text-white transition-colors">Cookies</a>
-        <a href="/sms-terms" class="hover:text-white transition-colors">SMS Terms</a>
+        <a href="/terms/" class="hover:text-white transition-colors">Terms</a>
+        <a href="/privacy/" class="hover:text-white transition-colors">Privacy</a>
+        <a href="/cookies/" class="hover:text-white transition-colors">Cookies</a>
+        <a href="/sms-terms/" class="hover:text-white transition-colors">SMS Terms</a>
+        <a href="/rss.xml" class="hover:text-white transition-colors">RSS</a>
         <button
           type="button"
           data-open-cookie-settings
@@ -119,7 +126,6 @@ const year = new Date().getFullYear();
           Cookie Settings
         </button>
       </div>
-      <span class="font-tech text-[10px] uppercase text-white/30">AN EXOTIQ INC. PLATFORM</span>
     </div>
   </div>
 </footer>

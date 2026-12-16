@@ -1,7 +1,27 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
-@import "@fontsource/playfair-display/400.css";
-@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/playfair-display/latin-400.css";
+@import "@fontsource/playfair-display/latin-400-italic.css";
+
+/* Latin-only variable Inter (avoids bundling unused Cyrillic/Greek/Vietnamese subsets) */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Metric-matched Inter fallback to keep CLS strictly at 0 during swap */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+  font-weight: 100 900;
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
 
 /* ---------------------------------------------------------------------------
    Self-hosted brand display face: Dfaalt (Bold 700 & SemiBold 600).
@@ -45,7 +65,7 @@
 
 @theme {
   --font-display: 'Dfaalt', 'Dfaalt Fallback', 'Dfaalt Fallback Android', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
 
@@ -63,6 +83,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
     background-color: #000000;
     color: #09090b;
     font-family: var(--font-sans);
@@ -78,6 +99,7 @@
     overflow-x: clip;
   }
 
+  h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
   *:focus-visible {
     outline: 2px solid #1b4596;
     outline-offset: 2px;
@@ -143,71 +165,123 @@
   border-color: rgba(255, 255, 255, 0.16);
 }
 
-.glass-cta {
-  background: rgba(9, 10, 13, 0.56);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
-}
-
-.glass-cta:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.65);
-}
-
-/* Subtle continuous hero drift (does not delay first-frame LCP paint) */
-.hero-drift {
-  animation: heroDrift 26s ease-in-out infinite alternate;
-  transform-origin: 62% 54%;
-}
-
-@keyframes heroDrift {
-  from { transform: scale(1); }
-  to { transform: scale(1.05); }
-}
-
-/* Scroll-scrubbed manifesto words */
-.m-word {
-  color: #d4d4d8;
-  transition: color 0.32s ease;
-}
-.m-word.is-lit {
-  color: #09090b;
-}
-
-/* Scroll reveal for below-the-fold architectural chapters */
-.reveal {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.js-ready .reveal:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-/* Swiss hairline stage tabs */
-.stage-tab {
+/* The Regera occupies the right side of the frame. Keep both ends of the car
+   visible when the composition changes to a vertical stack. */
+.fleet-hero {
   position: relative;
-  color: #71717a;
-  transition: color 0.2s ease;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background: #020202;
+  display: grid;
+  align-items: center;
+  min-height: clamp(660px, 89svh, 960px);
+  padding: 104px 5vw 80px;
 }
-.stage-tab:hover {
-  color: #09090b;
+.hero-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 7%;
+  mask-image: linear-gradient(to right, transparent, #000 45%);
 }
-.stage-tab[aria-selected="true"] {
-  color: #09090b;
-}
-.stage-tab[aria-selected="true"]::after {
+.hero-photo img { object-position: 48% 62%; }
+.hero-photo::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: #09090b;
+  inset: 0;
+  background:
+    linear-gradient(to right, #020202 0%, #020202a8 28%, transparent 56%),
+    linear-gradient(to bottom, #02020273, transparent 38%, transparent 85%, #020202 100%);
 }
+.hero-body { width: min(100%, 1260px); margin-inline: auto; }
+.hero-category {
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: .012em;
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-category::before { content: ''; width: 30px; height: 2px; background: #d4b46a; }
+#hero-title {
+  font-size: clamp(3.55rem, 6.5vw, 6.65rem);
+  line-height: .97;
+  letter-spacing: -.035em;
+}
+.hero-summary {
+  margin-top: clamp(20px, 2.2vw, 34px);
+  font-size: clamp(1rem, 1.32vw, 1.25rem);
+  line-height: 1.55;
+  max-width: min(41vw, 42ch);
+  color: #d7d7db;
+  text-wrap: pretty;
+}
+.hero-summary strong { color: white; font-weight: 600; white-space: nowrap; }
+.hero-actions, .hero-actions a { display: flex; align-items: center; }
+.hero-actions { margin-top: 32px; gap: clamp(16px, 2.2vw, 36px); flex-wrap: wrap; }
+.hero-actions a { min-height: 52px; font-weight: 550; font-size: 15px; gap: 10px; }
+.hero-demo {
+  padding: 0 24px;
+  background: white;
+  border-radius: 50px;
+  color: #09090b;
+  transition: background-color .2s;
+}
+.hero-demo:hover { background: #e5e5e7; }
+.hero-actions svg { transition: transform .2s; }
+.hero-demo:hover svg { transform: translateX(3px); }
+.hero-tour:hover svg { transform: translateY(3px); }
+@media (min-width: 1600px) {
+  .hero-photo { left: calc(50% - 590px); }
+}
+@media (max-width: 960px) {
+  .fleet-hero { padding: 130px 6vw 0; display: block; min-height: 0; }
+  .hero-photo {
+    position: relative;
+    width: 120vw;
+    height: 56vw;
+    margin: -10vw -10vw 0 -22vw;
+    inset: auto;
+    mask-image: linear-gradient(transparent, black 37%, black 82%, transparent);
+  }
+  .hero-photo img { object-position: 50% 94%; }
+  .hero-photo::after { display: none; }
+  .hero-body { position: relative; }
+  .hero-summary { max-width: 44ch; }
+  #hero-title { font-size: clamp(2.6rem, 12.6vw, 5.2rem); }
+  .hero-category { font-size: 14px; margin-bottom: 1rem; }
+}
+@media (max-width: 680px) {
+  .fleet-hero { padding: 112px 5vw 0; }
+  .hero-photo { width: 168vw; height: 82vw; margin: -10vw -25vw 0 -56vw; }
+  .hero-summary { font-size: 16px; line-height: 1.5; margin-top: 18px; }
+  .hero-actions { margin-top: 22px; gap: 14px; }
+  .hero-actions a { min-height: 48px; font-size: 14px; gap: 6px; }
+  .hero-demo { padding: 0 16px; }
+}
+@media (max-width: 375px) {
+  .hero-actions { gap: 12px; }
+  .hero-demo { padding: 0 12px; }
+  .hero-actions a { font-size: 13px; }
+  .hero-demo svg { display: none; }
+}
+
+/* Product tour */
+.stage-tab {
+  position: relative;
+  color: #52525b;
+  transition: color .2s ease;
+}
+.stage-tab svg { opacity: 0; transform: translateX(-6px); transition: transform .2s, opacity .2s; }
+.stage-tab:hover svg, .stage-tab[aria-selected="true"] svg { opacity: 1; transform: none; }
+.stage-tab:hover { color: #09090b; }
+.stage-tab[aria-selected="true"] { color: #1b4596; border-color: currentColor; box-shadow: inset 0 -1px; }
+.stage-tab[aria-selected="true"] span:last-of-type { font-weight: 650; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-stage-panel]:not([hidden]) { animation: tour-in .28s ease-out; }
+}
+@keyframes tour-in { from { opacity: .55; transform: translateY(4px); } }
 
 /* Hide scrollbars cleanly on horizontal tab strips */
 .no-scrollbar {
@@ -387,6 +461,24 @@ input[type="range"].swiss-slider::-moz-range-thumb {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-drift { animation: none; }
-  .reveal, .demand-bar, .m-word { transition: none !important; opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Keep focus distinct against both the photography and the paper surfaces. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #1b4596;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+header a:focus-visible, #mobile-nav-drawer :focus-visible, footer :focus-visible, .fleet-hero a:focus-visible {
+  outline-color: #64b5e5;
+  box-shadow: 0 0 0 3px #09090b;
+}
+@media (min-width: 961px) and (max-width: 1150px) {
+  .hero-photo { left: 14%; }
+  .hero-photo img { object-position: 34% 65%; }
+  .hero-actions a { font-size: 14px; }
+}
+@media (max-width: 355px) {
+  .hero-tour svg { display: none; }
 }

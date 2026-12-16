@@ -1,0 +1,108 @@
+---
+import CompareSolutionLayout from '../../components/CompareSolutionLayout.astro';
+---
+
+<CompareSolutionLayout
+  title="Exotic Car Consignment & Partner Payout Software | Exotiq"
+  description="Track per-vehicle P&L, gross revenue, fees, expenses, operator net margin, and vehicle partner ACH/Wire splits for consigned exotic and luxury cars with Exotiq Margin."
+  canonicalPath="/solutions/consignment-fleet-software/"
+  breadcrumbTitle="Consignment Fleet Software"
+  eyebrow="CONSIGNMENT & VEHICLE PARTNERS"
+  h1="Exotic car consignment software built for clean partner payouts."
+  lead="Scaling an exotic fleet with investor-owned or co-hosted vehicles breaks down the moment month-end spreadsheets drift. Exotiq Margin connects every reservation, fee, expense, and refund directly to the vehicle owner’s ledger so you know exact net profit and pending ACH or Wire payouts per car."
+  summaryPoints={[
+    'Per-vehicle P&L waterfall: gross booked revenue minus fees, expenses, and refunds equals true net margin per VIN.',
+    'Dedicated Vehicle Partners ledger tracking lifetime paid, pending balance, and ACH or Wire status for every owner.',
+    'Included inside every Exotiq plan ($39/car/mo Pro, $29/car/mo Business) alongside bookings, exotiq.rent, MotorIQ, and Vault.',
+  ]}
+  alternativeLabel="Manual Spreadsheets & Generic Rental Tools"
+  tableHeading="Purpose-built consignment accounting vs. manual Excel reconciliation."
+  comparisonRows={[
+    {
+      dimension: 'Per-Vehicle P&L',
+      exotiq: 'Live Margin view automatically tying bookings, processing fees, vehicle expenses, and refunds to each specific car.',
+      alternative: 'Exporting CSVs from Stripe, booking calendars, and bank accounts into monthly spreadsheets.',
+    },
+    {
+      dimension: 'Partner Split Tracking',
+      exotiq: 'Vehicle Partners ledger shows each owner’s split per reservation alongside lifetime paid and pending balances.',
+      alternative: 'Hand-typed Excel formulas prone to broken cell references or missed expense deductions.',
+    },
+    {
+      dimension: 'Payout Audit Trail',
+      exotiq: 'Tracks ACH and Wire payout status cleanly per vehicle owner inside the same Command Center as the trip.',
+      alternative: 'Screenshots of bank wires buried across email threads and WhatsApp chats.',
+    },
+    {
+      dimension: 'Expense & Maintenance Matching',
+      exotiq: 'Expense review queue logs tires, detailing, brakes, and maintenance straight against the exact vehicle.',
+      alternative: 'Shared credit card statements reconciled manually at month end.',
+    },
+    {
+      dimension: 'Damage & Compliance Proof',
+      exotiq: '4-step timestamped photo inspections and Vault policy/registration expiry alerts live on the same vehicle record.',
+      alternative: 'Disconnected Google Drive folders and driver phone camera rolls.',
+    },
+    {
+      dimension: 'Direct Storefront & Pricing',
+      exotiq: 'exotiq.rent direct checkout (0% Exotiq commission) plus MotorIQ event-demand pricing to maximize owner yields.',
+      alternative: 'Separate booking tools and static pricing tables that leave event revenue on the table.',
+    },
+  ]}
+  pillarsHeading="How top exotic operators scale consigned fleets without back-office chaos."
+  pillars={[
+    {
+      label: '01 · TRANSPARENT WATERFALL',
+      title: 'Every dollar tied to a reservation and VIN',
+      body: 'Vehicle owners only stay when statements are fast, verifiable, and consistent. Margin subtracts card fees, vehicle expenses, and refunds cleanly from each car’s gross revenue so there are zero surprises when payout day arrives.',
+    },
+    {
+      label: '02 · PAID VS. PENDING LEDGER',
+      title: 'Know what you owe before month end',
+      body: 'See lifetime payouts sent, open balances owed, and ACH or Wire payout status across every single investor partner in one screen — avoiding accidental overpayments or delayed owner wires.',
+    },
+    {
+      label: '03 · PROTECT INVESTOR ASSETS',
+      title: 'Timestamped 4-step photo walkarounds on every trip',
+      body: 'Consigning a $350,000 Ferrari or Lamborghini means zero tolerance for missing damage proof. Mobile Ops Mode locks odometer, fuel level, checklist, and multi-angle photos directly to every pickup and return.',
+    },
+    {
+      label: '04 · HIGHER OWNER RETURNS',
+      title: 'Keep 0% commission and capture event spikes',
+      body: 'Direct bookings via exotiq.rent avoid marketplace cuts, while MotorIQ creates date-specific event quotes around F1, Art Basel, and collector weeks — helping you deliver stronger net returns that attract more partner cars.',
+    },
+  ]}
+  fitHeading="Is Exotiq Margin right for your consignment program?"
+  bestForExotiq={[
+    'Exotic and luxury rental operators managing a mix of company-owned and investor/partner-owned vehicles.',
+    'Fleet founders who spend hours every month reconciling Stripe payouts, receipts, and owner split spreadsheets.',
+    'Operators pitching new vehicle investors who want institutional-grade P&L tracking and 4-step inspection records.',
+  ]}
+  bestForAlternative={[
+    'Pure peer-to-peer co-hosts who rely exclusively on Turo or Getaround auto-sync (Exotiq does not sync with Turo or Getaround).',
+    'Solo 1-car owners with no outside vehicle partners.',
+  ]}
+  relatedLinks={[
+    { label: 'Consignment Split & Payout Guide', href: '/blog/exotic-car-consignment-split-and-partner-payout-guide/' },
+    { label: 'Exotic Car Rental Software', href: '/solutions/exotic-car-rental-software/' },
+    { label: 'See Transparent Pricing', href: '/pricing/' },
+    { label: 'Read Full FAQ', href: '/faq/' },
+  ]}
+  faqs={[
+    {
+      question: 'Can Exotiq track both company-owned and consigned vehicles in the same fleet?',
+      answer:
+        'Yes. You can manage company-owned vehicles and investor-owned consignment cars side by side in the same Command Center, while tracking partner shares and ACH/Wire payouts specifically on consigned units inside Margin.',
+    },
+    {
+      question: 'What costs does Margin deduct before showing per-vehicle net margin?',
+      answer:
+        'Margin subtracts processing fees, vehicle-level expenses (such as detailing, tires, and maintenance logged in the expense queue), and refunds from gross booked revenue to display true net margin per vehicle.',
+    },
+    {
+      question: 'Is partner payout tracking an extra add-on fee?',
+      answer:
+        'No. Margin per-vehicle P&L and Vehicle Partners payout tracking are included in every Exotiq plan ($39/vehicle/month for 1–15 vehicles, $29/vehicle/month for 16–50 vehicles, custom for 51+).',
+    },
+  ]}
+/>

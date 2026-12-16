@@ -5,7 +5,7 @@ Exotiq (https://exotiq.ai) is the operating system built specifically for exotic
 ## What Exotiq Does
 Exotiq replaces spreadsheets, legacy generic rental forms, and fragmented software with one Command Center (app.exotiq.ai) and a luxury direct booking storefront (exotiq.rent):
 - Live Today: Executive Morning Briefing, Bookings & Calendar, Customers CRM, Fleet & Mobile Ops Mode, 4-step Photo Check-in/Check-out, AI Studio dark-floor image rendering, Pulse, MotorIQ Event Demand Engine & Dynamic Pricing, FleetCopilot / Ask Rari voice AI, Vault compliance, Margin per-vehicle P&L & Vehicle Partner ACH/Wire payouts, Stripe Connect payments & deposits, Stripe Identity driver verification, and exotiq.rent direct checkout.
-- Coming Soon: Automated renter insurance verification, embedded insurance, Rari AI renter concierge, and Drive Exotiq (driveexotiq.com) curated marketplace demand.
+- Coming Soon: Automated renter insurance verification, embedded insurance, Rari AI renter concierge, and the Drive Exotiq marketplace.
 - Not Supported: Exotiq does NOT sync with Turo or Getaround.
 
 ## Pricing
@@ -13,7 +13,7 @@ Exotiq replaces spreadsheets, legacy generic rental forms, and fragmented softwa
 - Business (16–50 vehicles): $29/vehicle/month ($290/vehicle/year billed annually)
 - Enterprise (51+ vehicles): Custom volume pricing
 - 0% commission on direct bookings via exotiq.rent.
-- Founder-led onboarding via 30-minute walkthrough (https://exotiq.ai/demo) + 30-day free trial (card on file, $0 charged for 30 days).
+- Founder-led onboarding via 30-minute walkthrough (https://exotiq.ai/demo/) + 30-day free trial (card on file, $0 charged for 30 days).
 
 ## Active Operator Proof
 Used by Revel + Roam, Ana Maria Exotics, Exotics by The Bay, and Dryvit.
