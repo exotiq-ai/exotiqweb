@@ -11,16 +11,16 @@ interface Props {
 }
 
 const {
-  eyebrow = 'OPERATOR-LED ONBOARDING · 30-DAY TRIAL',
-  heading = 'Start running your fleet from one command center.',
-  subcopy = '30 minutes with our founder. See your pricing, bookings, photo check-ins, partner payouts, and direct storefront live.',
-  ctaLabel = 'Book a 30-minute walkthrough',
-  ctaHref = '/demo',
+  eyebrow = 'Founder-led onboarding · 30-day trial',
+  heading = 'See how your fleet would run in Exotiq.',
+  subcopy = 'Walk through a booking with our founder, from the first quote to the final owner payout.',
+  ctaLabel = 'Book a 30-min demo',
+  ctaHref = '/demo/',
 } = Astro.props;
 ---
 
 <section class="relative bg-black text-white overflow-hidden">
-  <div class="relative py-28 sm:py-40 px-6 sm:px-10">
+  <div class="relative py-20 sm:py-32 px-6 sm:px-10">
     <div class="absolute inset-0 pointer-events-none">
       <Picture
         src={heroRegera}
@@ -58,10 +58,10 @@ const {
             <span>→</span>
           </a>
           <a
-            href="/pricing"
+            href="/pricing/"
             class="text-[14px] text-white/65 hover:text-white transition-colors underline underline-offset-8 decoration-white/25"
           >
-            See transparent pricing
+            Compare plans
           </a>
         </div>
       </div>

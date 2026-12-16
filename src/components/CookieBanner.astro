@@ -7,48 +7,45 @@
   id="cookie-banner"
   role="dialog"
   aria-label="Cookie consent"
-  class="hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-5 sm:max-w-lg z-50 rounded-2xl bg-[#0b0c0f]/95 backdrop-blur-xl border border-white/15 text-white p-4 sm:p-5 shadow-2xl"
+  class="hidden fixed bottom-3 inset-x-3 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[390px] z-50 rounded-2xl bg-[#0b0c0f]/95 backdrop-blur-xl border border-white/15 text-white p-3 sm:p-4 shadow-2xl"
 >
-  <p class="text-[13px] text-white/75 leading-relaxed mb-3.5">
-    We use essential cookies to run the site and optional cookies for analytics and ads.{' '}
-    <a href="/cookies" class="text-white underline underline-offset-4 hover:text-[#64B5E5]">
+  <p class="text-xs sm:text-[13px] text-white/85 leading-relaxed mb-2">
+    Essential cookies keep this site running. Analytics and ads are optional.{' '}
+    <a href="/cookies/" class="text-white underline underline-offset-4 hover:text-[#64B5E5]">
       Cookie policy
     </a>
   </p>
-  <div class="flex flex-wrap items-center gap-2">
+  <div class="grid grid-cols-[1fr_1.18fr_1fr] gap-1 sm:gap-2">
     <button
       id="cb-accept"
       type="button"
-      class="px-4 py-2 rounded-full bg-white text-[#09090b] text-xs font-semibold hover:bg-neutral-200 transition cursor-pointer"
+      class="min-h-10 rounded-full bg-white text-[#09090b] text-xs font-semibold hover:bg-neutral-200 transition cursor-pointer"
     >
       Accept all
     </button>
     <button
       id="cb-essential"
       type="button"
-      class="px-4 py-2 rounded-full border border-white/25 text-white text-xs font-medium hover:border-white/50 transition cursor-pointer"
+      class="min-h-10 rounded-full bg-white text-[#09090b] text-xs font-semibold hover:bg-neutral-200 transition cursor-pointer"
     >
       Essential only
     </button>
     <button
       id="cb-customize"
       type="button"
-      class="px-3 py-2 text-xs text-white/60 hover:text-white transition cursor-pointer"
+      class="min-h-10 rounded-full text-xs text-white/85 hover:text-white hover:underline underline-offset-4 transition cursor-pointer"
     >
       Customize
     </button>
   </div>
 </div>
 
-<!-- Preferences Modal -->
-<div
+<dialog
   id="cookie-modal"
-  role="dialog"
-  aria-modal="true"
   aria-labelledby="cookie-modal-title"
-  class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+  class="m-auto max-h-[90dvh] overflow-y-auto overscroll-contain w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-white text-[#09090b] shadow-2xl backdrop:bg-black/75"
 >
-  <div class="bg-white text-[#09090b] rounded-2xl border border-black/10 max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+  <div class="p-5 sm:p-8">
     <div class="flex items-start justify-between gap-4 pb-5 border-b border-black/10">
       <div>
         <h2 id="cookie-modal-title" class="font-dfaalt font-bold text-2xl">Cookie Preferences</h2>
@@ -58,7 +55,7 @@
         id="cm-close"
         type="button"
         aria-label="Close cookie preferences"
-        class="p-2 rounded-full hover:bg-black/5 text-[#52525b] cursor-pointer"
+        class="p-2 min-w-10 min-h-10 rounded-full hover:bg-black/5 text-[#52525b] cursor-pointer"
       >
         ✕
       </button>
@@ -77,7 +74,7 @@
           <p class="font-semibold">Analytics (GA4 &amp; PostHog)</p>
           <p class="text-xs text-[#71717a]">Helps us understand which pages and demos convert.</p>
         </div>
-        <input id="cm-analytics" type="checkbox" class="w-4 h-4 accent-[#09090b]" />
+        <input id="cm-analytics" type="checkbox" class="w-5 h-5 shrink-0 accent-[#09090b]" />
       </label>
       <label class="py-4 flex items-center justify-between gap-4 cursor-pointer">
         <div>
@@ -87,7 +84,7 @@
             Global Privacy Control detected — marketing remains off automatically.
           </p>
         </div>
-        <input id="cm-marketing" type="checkbox" class="w-4 h-4 accent-[#09090b]" />
+        <input id="cm-marketing" type="checkbox" class="w-5 h-5 shrink-0 accent-[#09090b]" />
       </label>
     </div>
 
@@ -95,20 +92,26 @@
       <button
         id="cm-essential"
         type="button"
-        class="px-4 py-2.5 rounded-full border border-black/15 text-xs font-medium hover:border-black/40 cursor-pointer"
+        class="px-2 sm:px-4 py-2.5 rounded-full border border-black/15 text-xs font-medium hover:border-black/40 cursor-pointer"
       >
         Essential only
       </button>
       <button
         id="cm-save"
         type="button"
-        class="px-5 py-2.5 rounded-full bg-[#09090b] text-white text-xs font-semibold hover:bg-neutral-800 cursor-pointer"
+        class="px-3 sm:px-5 py-2.5 rounded-full bg-[#09090b] text-white text-xs font-semibold hover:bg-neutral-800 cursor-pointer"
       >
         Save preferences
       </button>
     </div>
   </div>
-</div>
+</dialog>
+
+<style>
+  :global(html:has(#cookie-banner:not(.hidden))) { scroll-padding-bottom: 9rem; }
+  :global(html:has(#cookie-modal[open])) { overflow: hidden; }
+  #cookie-banner :focus-visible { outline-color: #64b5e5; }
+</style>
 
 <script>
   import {
@@ -123,7 +126,7 @@
   import { applyTrackingConsent } from '../scripts/trackers';
 
   const banner = document.getElementById('cookie-banner');
-  const modal = document.getElementById('cookie-modal');
+  const modal = document.querySelector<HTMLDialogElement>('#cookie-modal');
   const chkAnalytics = document.getElementById('cm-analytics') as HTMLInputElement | null;
   const chkMarketing = document.getElementById('cm-marketing') as HTMLInputElement | null;
   const gpcNote = document.getElementById('cm-gpc-note');
@@ -134,7 +137,7 @@
     const clean = writeConsent(effectiveConsent(prefs));
     applyTrackingConsent(clean);
     banner?.classList.add('hidden');
-    modal?.classList.add('hidden');
+    modal?.close();
   };
 
   const openModal = () => {
@@ -147,8 +150,7 @@
       chkMarketing.disabled = gpc;
     }
     gpcNote?.classList.toggle('hidden', !gpc);
-    banner?.classList.add('hidden');
-    modal?.classList.remove('hidden');
+    modal?.showModal();
   };
 
   if (!readConsent()) {
@@ -162,7 +164,7 @@
     applyAndStore({ essential: true, functional: false, analytics: false, marketing: false, timestamp: Date.now() })
   );
   document.getElementById('cb-customize')?.addEventListener('click', openModal);
-  document.getElementById('cm-close')?.addEventListener('click', () => modal?.classList.add('hidden'));
+  document.getElementById('cm-close')?.addEventListener('click', () => modal?.close());
   document.getElementById('cm-essential')?.addEventListener('click', () =>
     applyAndStore({ essential: true, functional: false, analytics: false, marketing: false, timestamp: Date.now() })
   );

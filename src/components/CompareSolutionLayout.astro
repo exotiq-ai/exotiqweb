@@ -21,7 +21,7 @@ interface Props {
   title: string;
   description: string;
   canonicalPath: string;
-  breadcrumbGroup: 'Compare' | 'Solutions';
+  sources?: Array<{ label: string; href: string }>;
   breadcrumbTitle: string;
   eyebrow: string;
   h1: string;
@@ -43,7 +43,7 @@ const {
   title,
   description,
   canonicalPath,
-  breadcrumbGroup,
+  sources = [],
   breadcrumbTitle,
   eyebrow,
   h1,
@@ -64,7 +64,6 @@ const {
 const schemas = [
   breadcrumbSchema([
     { name: 'Home', url: `${SITE.url}/` },
-    { name: breadcrumbGroup, url: `${SITE.url}${canonicalPath}` },
     { name: breadcrumbTitle, url: `${SITE.url}${canonicalPath}` },
   ]),
   faqPageSchema(faqs),
@@ -82,27 +81,27 @@ const schemas = [
   <section class="bg-black text-white pt-32 sm:pt-40 pb-20 sm:pb-24 px-6 sm:px-10 border-b border-white/10">
     <div class="max-w-[1160px] mx-auto">
       <p class="font-tech text-[11px] uppercase text-[#a7c2f5] mb-4">{eyebrow}</p>
-      <h1 class="font-dfaalt font-bold text-[38px] sm:text-[58px] leading-[1.03] max-w-4xl mb-6">
+      <h1 class="font-dfaalt font-bold text-[36px] sm:text-[58px] text-balance leading-[1.03] max-w-4xl mb-6">
         {h1}
       </h1>
-      <p class="text-[17px] sm:text-[19px] text-white/75 leading-relaxed max-w-3xl mb-10">
+      <p class="text-[17px] sm:text-[19px] text-white/75 leading-relaxed max-w-3xl text-pretty mb-10">
         {lead}
       </p>
 
       <div class="flex flex-wrap items-center gap-4 mb-12">
         <a
-          href="/demo"
+          href="/demo/"
           data-track-cta="book_demo_compare_hero"
           data-cta-location={canonicalPath}
           class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-white/90 transition-colors"
         >
-          Book a 30-Min Founder Demo
+          Book a 30-minute demo
         </a>
         <a
-          href="/pricing"
+          href="/pricing/"
           class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-white/25 text-white text-sm font-medium hover:bg-white/10 transition-colors"
         >
-          See Per-Vehicle Pricing
+          See pricing
         </a>
       </div>
 
@@ -127,30 +126,45 @@ const schemas = [
         </h2>
       </div>
 
-      <div class="overflow-x-auto bg-white border border-black/15">
-        <table class="w-full text-left border-collapse min-w-[640px]">
+      <div class="bg-white border border-black/15">
+        <table class="w-full text-left border-collapse">
+          <caption class="sr-only">{tableHeading}</caption>
           <thead>
             <tr class="bg-[#09090b] text-white">
-              <th class="py-4 px-5 font-tech text-[11px] uppercase w-[24%]">Capability</th>
-              <th class="py-4 px-5 font-tech text-[11px] uppercase w-[38%] text-[#a7c2f5]">
-                Exotiq Command Center + exotiq.rent
+              <th scope="col" class="sr-only md:not-sr-only md:py-4 md:px-5 font-tech text-[11px] uppercase md:w-[24%]">Capability</th>
+              <th scope="col" class="sr-only md:not-sr-only md:py-4 md:px-5 font-tech text-[11px] uppercase md:w-[38%] text-[#a7c2f5]">
+                Exotiq
               </th>
-              <th class="py-4 px-5 font-tech text-[11px] uppercase w-[38%] text-white/75">
+              <th scope="col" class="sr-only md:not-sr-only md:py-4 md:px-5 font-tech text-[11px] uppercase md:w-[38%]">
                 {alternativeLabel}
               </th>
             </tr>
           </thead>
           <tbody class="divide-y divide-black/10 text-sm">
             {comparisonRows.map((row) => (
-              <tr class="hover:bg-[#f7f6f3]/70 transition-colors">
-                <td class="py-4 px-5 font-semibold text-[#09090b] align-top">{row.dimension}</td>
-                <td class="py-4 px-5 text-[#09090b] align-top leading-relaxed">{row.exotiq}</td>
-                <td class="py-4 px-5 text-[#52525b] align-top leading-relaxed">{row.alternative}</td>
+              <tr class="max-md:grid md:hover:bg-[#f7f6f3]/70 transition-colors">
+                <th scope="row" class="py-4 px-5 font-semibold max-md:bg-[#09090b] max-md:text-white text-[#09090b] align-top">{row.dimension}</th>
+                <td class="py-4 px-5 text-[#09090b] align-top leading-relaxed bg-[#1b4596]/[0.04]">
+                  <span class="md:hidden block font-tech text-[11px] uppercase text-[#1b4596] mb-1" aria-hidden="true">Exotiq</span>
+                  {row.exotiq}
+                </td>
+                <td class="py-4 px-5 text-[#52525b] align-top leading-relaxed">
+                  <span class="md:hidden block font-tech text-[11px] uppercase mb-1" aria-hidden="true">{alternativeLabel}</span>
+                  {row.alternative}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      {sources.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 items-center text-sm">
+          <span class="font-tech text-[11px] uppercase text-[#52525b]">Source material</span>
+          {sources.map(({ label, href }) => (
+            <a href={href} class="text-[#1b4596] underline underline-offset-4">{label}</a>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 
@@ -158,7 +172,7 @@ const schemas = [
   <section class="bg-[#f7f6f3] py-20 sm:py-28 px-6 sm:px-10 border-b border-black/10">
     <div class="max-w-[1160px] mx-auto">
       <div class="max-w-2xl mb-12">
-        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">OPERATIONAL REALITY</p>
+        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">IN PRACTICE</p>
         <h2 class="font-dfaalt font-bold text-[30px] sm:text-[42px] leading-[1.06] text-[#09090b]">
           {pillarsHeading}
         </h2>
@@ -180,7 +194,7 @@ const schemas = [
   <section class="bg-white py-20 sm:py-24 px-6 sm:px-10 border-b border-black/10">
     <div class="max-w-[1160px] mx-auto">
       <div class="max-w-2xl mb-10">
-        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">HONEST FIT CHECK</p>
+        <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">MAKING THE DECISION</p>
         <h2 class="font-dfaalt font-bold text-[30px] sm:text-[40px] leading-[1.08] text-[#09090b]">
           {fitHeading}
         </h2>
@@ -199,13 +213,13 @@ const schemas = [
           </ul>
         </div>
         <div class="border border-black/15 p-7 sm:p-8 bg-white">
-          <p class="font-tech text-[10px] uppercase text-[#71717a] mb-3">
-            WHEN {alternativeLabel.toUpperCase()} MAKES SENSE
+          <p class="font-tech text-[10px] uppercase text-[#52525b] mb-3">
+            WHEN TO CONSIDER {alternativeLabel.toUpperCase()}
           </p>
           <ul class="space-y-3 text-sm text-[#52525b] leading-relaxed">
             {bestForAlternative.map((item) => (
               <li class="flex gap-2.5">
-                <span class="font-mono text-[#71717a]">—</span>
+                <span class="font-mono text-[#52525b]">—</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -215,7 +229,7 @@ const schemas = [
 
       {relatedLinks.length > 0 && (
         <div class="mt-12 pt-8 border-t border-black/10 flex flex-wrap items-center gap-3 text-xs">
-          <span class="font-tech uppercase text-[#71717a]">Related reading:</span>
+          <span class="font-tech uppercase text-[#52525b]">Related reading</span>
           {relatedLinks.map((link) => (
             <a
               href={link.href}
@@ -238,7 +252,7 @@ const schemas = [
 
   <ClosingBookend
     eyebrow="FOUNDER-LED DEMO"
-    heading="See your fleet running inside Exotiq."
-    subcopy="Book a 30-minute walkthrough with Gregory Ringler. Includes white-glove migration and a 30-day free trial (card on file, $0 charged for 30 days)."
+    heading="Bring one booking to the demo."
+    subcopy="Walk through pricing, pickup and payout with founder Gregory Ringler in 30 minutes. After onboarding, try Exotiq for 30 days with a card on file. Cancel before the trial ends to avoid a charge."
   />
 </BaseLayout>

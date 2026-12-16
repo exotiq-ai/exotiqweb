@@ -1,11 +1,12 @@
 /**
  * Consent-gated tracking & campaign attribution (GA4, Meta Pixel, PostHog).
- * Zero framework dependency. Loads third-party trackers lazily only when consented.
+ * GA4 uses denied-mode measurement before a choice. Meta and PostHog require opt-in.
  */
 
 import {
   effectiveConsent,
   hasGlobalPrivacyControl,
+  CONSENT_STORAGE_KEY,
   readConsent,
   type CookiePreferences,
 } from './consentStore';
@@ -42,19 +43,17 @@ let ga4Loaded = false;
 let metaPixelLoaded = false;
 let posthogLoading: Promise<void> | null = null;
 let posthogOptedIn = false;
-let posthogEnabled = false;
-let consentApplied = false;
+let analyticsEnabled = false;
+let marketingEnabled = false;
 
-export type ConversionType = 'contact_form' | 'calendar_booking' | 'demo_booked' | 'investor_form';
+export type ConversionType = 'contact_form' | 'calendar_opened' | 'demo_booked' | 'investor_form';
 
 const META_EVENT: Record<ConversionType, { name: string; custom?: boolean }> = {
   contact_form: { name: 'Lead' },
   investor_form: { name: 'Lead' },
-  calendar_booking: { name: 'ScheduleClick', custom: true },
+  calendar_opened: { name: 'ScheduleClick', custom: true },
   demo_booked: { name: 'Schedule' },
 };
-
-const pendingConversions: Array<[ConversionType, Record<string, unknown> | undefined]> = [];
 
 function gtag(...args: unknown[]): void {
   if (typeof window === 'undefined') return;
@@ -66,7 +65,7 @@ function gtag(...args: unknown[]): void {
   window.dataLayer.push(args);
 }
 
-export function loadGoogleAnalytics(): void {
+function loadGoogleAnalytics(): void {
   if (ga4Loaded || typeof window === 'undefined' || !GA4_ID) return;
   try {
     const script = document.createElement('script');
@@ -117,6 +116,7 @@ function loadMetaPixel(): void {
       script.src = 'https://connect.facebook.net/en_US/fbevents.js';
       document.head.appendChild(script);
     }
+    window.fbq?.('consent', 'grant');
     window.fbq?.('init', META_PIXEL_ID);
     window.fbq?.('track', 'PageView');
     metaPixelLoaded = true;
@@ -130,11 +130,16 @@ async function ensurePostHog(): Promise<typeof import('posthog-js').default | nu
   if (!posthogLoading) {
     posthogLoading = import('posthog-js')
       .then(({ default: posthog }) => {
+        if (!analyticsEnabled) {
+          posthogLoading = null;
+          return;
+        }
         posthog.init(POSTHOG_KEY, {
           api_host: POSTHOG_HOST,
           opt_out_capturing_by_default: true,
           persistence: 'localStorage+cookie',
           autocapture: true,
+          disable_session_recording: true,
           capture_pageview: false,
           capture_pageleave: true,
           person_profiles: 'identified_only',
@@ -146,13 +151,12 @@ async function ensurePostHog(): Promise<typeof import('posthog-js').default | nu
       });
   }
   await posthogLoading;
-  const mod = await import('posthog-js').catch(() => null);
-  return mod?.default ?? null;
+  return (window.posthog as typeof import('posthog-js').default | undefined) ?? null;
 }
 
 async function optInPostHog(): Promise<void> {
   const posthog = await ensurePostHog();
-  if (!posthog || posthogOptedIn) return;
+  if (!posthog || posthogOptedIn || !analyticsEnabled) return;
   try {
     posthog.opt_in_capturing();
     posthog.capture('$pageview');
@@ -165,7 +169,7 @@ async function optInPostHog(): Promise<void> {
 async function optOutPostHog(): Promise<void> {
   if (!posthogLoading) return;
   const posthog = await ensurePostHog();
-  if (!posthog) return;
+  if (!posthog || analyticsEnabled) return;
   try {
     posthog.opt_out_capturing();
     posthogOptedIn = false;
@@ -177,11 +181,11 @@ async function optOutPostHog(): Promise<void> {
 function withPostHog(
   fn: (posthog: NonNullable<Awaited<ReturnType<typeof ensurePostHog>>>) => void
 ): void {
-  if (!posthogEnabled) return;
+  if (!analyticsEnabled) return;
   void optInPostHog()
     .then(() => ensurePostHog())
     .then((ph) => {
-      if (ph) fn(ph);
+      if (ph && analyticsEnabled && posthogOptedIn) fn(ph);
     })
     .catch(() => {
       /* noop */
@@ -189,7 +193,7 @@ function withPostHog(
 }
 
 export function trackEngagement(name: string, props?: Record<string, unknown>): void {
-  if (ga4Loaded) {
+  if (ga4Loaded && analyticsEnabled) {
     try {
       gtag('event', name, props);
     } catch {
@@ -200,50 +204,66 @@ export function trackEngagement(name: string, props?: Record<string, unknown>): 
 }
 
 export function trackConversion(type: ConversionType, props?: Record<string, unknown>): void {
-  if (ga4Loaded) {
-    try {
-      gtag('event', type, props);
-    } catch {
-      /* noop */
-    }
-  }
-  if (!consentApplied) {
-    pendingConversions.push([type, props]);
-    return;
-  }
+  trackEngagement(type, props);
+  if (!marketingEnabled || !metaPixelLoaded || hasGlobalPrivacyControl()) return;
   const meta = META_EVENT[type];
-  if (metaPixelLoaded) {
-    try {
-      if (meta.custom) window.fbq?.('trackCustom', meta.name, props);
-      else window.fbq?.('track', meta.name, props);
-    } catch {
-      /* noop */
-    }
+  try {
+    window.fbq?.(meta.custom ? 'trackCustom' : 'track', meta.name, props);
+  } catch {
+    // An unavailable tracker must never interrupt submission or navigation.
   }
-  withPostHog((ph) => ph.capture(type, props));
 }
 
 export function applyTrackingConsent(chosen: CookiePreferences): void {
   const prefs = effectiveConsent(chosen);
   applyGoogleConsent(prefs);
-  loadGoogleAnalytics();
+  if (prefs.analytics) loadGoogleAnalytics();
 
-  posthogEnabled = prefs.analytics;
+  analyticsEnabled = prefs.analytics;
   if (prefs.analytics) void optInPostHog();
   else void optOutPostHog();
 
-  if (prefs.marketing) loadMetaPixel();
-
-  consentApplied = true;
-  const queued = pendingConversions.splice(0, pendingConversions.length);
-  for (const [type, props] of queued) {
-    const meta = META_EVENT[type];
-    if (metaPixelLoaded) {
-      if (meta.custom) window.fbq?.('trackCustom', meta.name, props);
-      else window.fbq?.('track', meta.name, props);
+  if (metaPixelLoaded && marketingEnabled !== prefs.marketing) {
+    try {
+      window.fbq?.('consent', prefs.marketing ? 'grant' : 'revoke');
+    } catch {
+      // The local event gate still applies if the SDK is unavailable.
     }
-    withPostHog((ph) => ph.capture(type, props));
   }
+  marketingEnabled = prefs.marketing;
+  if (marketingEnabled) loadMetaPixel();
+  captureAttribution();
+}
+
+// Consent Mode defaults are set synchronously in the head. Keep third-party work
+// out of first paint and never replay interactions that happened before opt-in.
+export function initTracking(): void {
+  const refresh = () => {
+    const current = readConsent();
+    if (current) applyTrackingConsent(current);
+  };
+  const saved = readConsent();
+  captureAttribution();
+  if (saved && (saved.analytics || saved.marketing)) {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(refresh, { timeout: 1500 });
+    else setTimeout(refresh, 300);
+  } else if (!saved) {
+    const controller = new AbortController();
+    const firstInteraction = () => {
+      controller.abort();
+      if (!readConsent()) loadGoogleAnalytics();
+    };
+    for (const event of ['keydown', 'pointerdown', 'scroll']) {
+      window.addEventListener(event, firstInteraction, { passive: true, signal: controller.signal });
+    }
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === CONSENT_STORAGE_KEY) refresh();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) refresh();
+  });
 }
 
 const ATTRIBUTION_KEYS = [
@@ -260,6 +280,14 @@ const ATTRIBUTION_STORAGE_KEY = 'exotiq_attribution';
 
 export function captureAttribution(): Record<string, string> {
   if (typeof window === 'undefined') return {};
+  if (!readConsent()?.marketing || hasGlobalPrivacyControl()) {
+    try {
+      sessionStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+    } catch {
+      // Storage may be blocked.
+    }
+    return {};
+  }
   const found: Record<string, string> = {};
   try {
     const stored = JSON.parse(sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY) ?? '{}');
@@ -276,9 +304,7 @@ export function captureAttribution(): Record<string, string> {
   }
   if (Object.keys(found).length > 0) {
     try {
-      if (readConsent()?.marketing && !hasGlobalPrivacyControl()) {
-        sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(found));
-      }
+      sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(found));
     } catch {
       /* noop */
     }

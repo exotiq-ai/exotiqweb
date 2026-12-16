@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import ProductPreview from '../components/ProductPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ClosingBookend from '../components/ClosingBookend.astro';
 import { SITE } from '../data/site';
@@ -37,7 +37,7 @@ const samplePrompts = [
   ])}
 >
   <!-- Obsidian Voice Studio Hero -->
-  <section class="bg-black text-white pt-36 sm:pt-44 pb-20 sm:pb-28 px-6 sm:px-10">
+  <section class="bg-black text-white pt-28 sm:pt-36 pb-20 sm:pb-28 px-6 sm:px-10">
     <div class="max-w-[1260px] mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6">
@@ -45,62 +45,52 @@ const samplePrompts = [
             FLEETCOPILOT™ · POWERED BY RARI
           </p>
           <h1 class="font-dfaalt font-bold text-[42px] sm:text-[64px] leading-[1.0] mb-6">
-            Talk to your fleet like a teammate.
+            Ask Rari which cars are free this weekend.
           </h1>
           <p class="text-[17px] text-white/65 leading-relaxed mb-9 max-w-xl">
-            Ask Rari connects directly to your live Command Center data — summarizing weekly revenue, flagging overdue returns, and answering operator questions by voice or text. Try a live voice session right here.
+            In FleetCopilot, ask about availability, overdue returns or weekly revenue. Try the public voice demo below with a sample question.
           </p>
 
-          <!-- Click-to-activate Voice Studio Stage (0 KB external script until clicked!) -->
-          <div class="rounded-2xl border border-white/15 bg-[#0d1017] p-6 sm:p-8">
-            <div class="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-white/10">
-              <div>
-                <p class="font-dfaalt font-semibold text-lg text-white">Live Voice Session · Rari</p>
-                <p class="text-xs text-white/55 mt-0.5">Requires microphone permission · Powered by ElevenLabs ConvAI</p>
-              </div>
-              <span class="font-tech text-[10px] uppercase text-[#64b5e5]">INTERACTIVE</span>
-            </div>
-
-            <div id="rari-launch-area" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="rounded-xl border border-white/15 bg-[#0d1017] p-5 sm:p-7">
+            <h2 class="font-dfaalt font-semibold text-xl text-white">Live voice demo</h2>
+            <p class="text-sm text-white/75 leading-relaxed mt-2 mb-5">
+              ElevenLabs powers this call and will request microphone access. Keep customer and business details private.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
               <button
                 id="btn-launch-rari"
                 type="button"
-                class="inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-full bg-white text-[#09090b] text-sm font-semibold hover:bg-neutral-200 transition-colors cursor-pointer"
+                aria-controls="rari-embed-mount"
+                class="inline-flex items-center justify-center gap-2.5 min-h-12 px-5 rounded-full bg-white text-[#09090b] text-sm font-semibold hover:bg-neutral-200 transition-colors cursor-pointer disabled:cursor-default disabled:opacity-80"
               >
-                <span>Start live voice demo</span>
-                <span>→</span>
+                Open voice demo
               </button>
               <a
-                href="/demo"
-                class="inline-flex items-center justify-center h-12 px-6 rounded-full border border-white/20 text-white text-sm font-medium hover:border-white/45 transition-colors"
+                href="/demo/"
+                data-track-cta="voice_founder_click"
+                data-cta-location="fleetcopilot"
+                class="inline-flex items-center min-h-11 text-white text-sm font-medium hover:underline underline-offset-4"
               >
-                Or book a 30-min human demo
+                Book a founder demo →
               </a>
             </div>
-
-            <div id="rari-widget-slot" class="hidden mt-6 pt-5 border-t border-white/10">
-              <p class="text-xs text-white/60 mb-4">
-                Rari is ready — click the voice control to start speaking.
-              </p>
-              <div id="rari-embed-mount" class="min-h-[84px] flex items-center justify-center"></div>
-            </div>
+            <p id="rari-status" role="status" class="empty:hidden text-sm text-white/80 mt-4"></p>
+            <div id="rari-embed-mount"></div>
           </div>
         </div>
 
         <div class="lg:col-span-6">
           <div class="rounded-xl overflow-hidden dark-frame-elevation bg-white">
-            <Picture
+            <ProductPreview
               src={imgRari}
-              formats={['avif', 'webp']}
               widths={[640, 1024, 1440]}
               sizes="(max-width: 1024px) 100vw, 620px"
               alt="FleetCopilot Ask Rari voice workspace inside Exotiq Command Center"
               loading="eager"
-              class="w-full h-auto block"
             />
           </div>
-          <p class="font-tech text-[10px] uppercase text-white/40 mt-4">
-            FLEETCOPILOT WORKSPACE · LIVE INSIDE COMMAND CENTER
+          <p class="text-sm text-white/75 mt-4">
+            In the app, choose “Start conversation” to see a transcript as you speak.
           </p>
         </div>
       </div>
@@ -113,7 +103,7 @@ const samplePrompts = [
       <div class="max-w-2xl mb-12">
         <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-3">TRY ASKING RARI</p>
         <h2 class="font-dfaalt font-bold text-[32px] sm:text-[44px] leading-[1.05] text-[#09090b]">
-          Built around real fleet-operator questions.
+          Four ways to start the conversation.
         </h2>
       </div>
 
@@ -121,7 +111,7 @@ const samplePrompts = [
         {samplePrompts.map((item) => (
           <div class="bg-white border border-black/15 p-6 sm:p-7">
             <p class="font-tech text-[10px] uppercase text-[#1b4596] mb-3">{item.category}</p>
-            <p class="font-editorial text-xl text-[#09090b] leading-snug">{item.prompt}</p>
+            <p class="font-dfaalt font-semibold text-xl text-[#09090b] leading-snug">{item.prompt}</p>
           </div>
         ))}
       </div>
@@ -134,32 +124,42 @@ const samplePrompts = [
 <script>
   import { trackEngagement } from '../scripts/trackers';
 
-  const btn = document.getElementById('btn-launch-rari');
-  const slot = document.getElementById('rari-widget-slot');
-  const mount = document.getElementById('rari-embed-mount');
-  let loaded = false;
+  const btn = document.querySelector<HTMLButtonElement>('#btn-launch-rari')!;
+  const status = document.querySelector<HTMLElement>('#rari-status')!;
+  const mount = document.querySelector<HTMLElement>('#rari-embed-mount')!;
 
-  btn?.addEventListener('click', () => {
-    trackEngagement('fleetcopilot_voice_activated', { page: '/fleetcopilot' });
-    slot?.classList.remove('hidden');
-    if (loaded) return;
-    loaded = true;
-    btn.textContent = 'Voice studio active';
-
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    btn.textContent = 'Loading…';
+    status.textContent = 'Connecting to ElevenLabs…';
     const script = document.createElement('script');
+    const widget = document.createElement('elevenlabs-convai');
+    widget.setAttribute('agent-id', 'agent_4301k0sa2925fax92p0dst6hezge');
+    widget.setAttribute('avatar-image-url', new URL('/icon-192.png', location.origin).href);
+
+    const fail = () => {
+      window.clearTimeout(timeout);
+      script.onload = null;
+      script.remove();
+      widget.remove();
+      status.textContent = 'The voice controls could not load. Retry or book a founder demo.';
+      btn.textContent = 'Retry voice demo';
+      btn.disabled = false;
+    };
+    const timeout = window.setTimeout(fail, 15000);
+    const activate = () => {
+      if (!customElements.get('elevenlabs-convai')) return fail();
+      mount.replaceChildren(widget);
+      window.clearTimeout(timeout);
+      btn.textContent = 'Voice controls open';
+      status.textContent = 'Select “Start a call” at the bottom of the screen when you’re ready.';
+      trackEngagement('fleetcopilot_voice_activated', { page: '/fleetcopilot' });
+    };
+    if (customElements.get('elevenlabs-convai')) return activate();
     script.src = 'https://elevenlabs.io/convai-widget/index.js';
     script.async = true;
-    script.onload = () => {
-      if (mount) {
-        mount.innerHTML = '<elevenlabs-convai agent-id="agent_4301k0sa2925fax92p0dst6hezge"></elevenlabs-convai>';
-      }
-    };
-    script.onerror = () => {
-      if (mount) {
-        mount.innerHTML =
-          '<p class="text-xs text-white/70">Voice widget could not load in this browser. <a href="/demo" class="underline text-white">Book a live 30-min walkthrough instead →</a></p>';
-      }
-    };
+    script.onload = activate;
+    script.onerror = fail;
     document.head.appendChild(script);
   });
 </script>

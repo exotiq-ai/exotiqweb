@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  searchable?: boolean;
+  showCategory?: boolean;
+}
+
+const { post, searchable = false, showCategory = true } = Astro.props;
+const { category, slug, title, excerpt, publishDate, author, tags, tldrShort } = post.data;
+const label = category.replace(/-/g, ' ');
+const date = new Date(publishDate).toLocaleDateString('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+const index = searchable
+  ? [title, excerpt, label, ...tags, author.name, tldrShort].join(' ').toLowerCase().replace(/-/g, ' ')
+  : undefined;
+---
+
+<article
+  data-blog-card
+  data-cat={category}
+  data-haystack={index}
+  class="group relative grid items-start gap-4 md:grid-cols-[12rem_minmax(0,1fr)_2.5rem] md:gap-8 lg:gap-14 py-7 sm:py-9 border-b border-black/15"
+>
+  <div class="flex flex-wrap md:flex-col items-baseline gap-2 md:gap-3">
+    {showCategory && (
+      <a
+        href={`/blog/category/${category}/`}
+        class="relative z-10 font-tech text-[11px] uppercase text-[#1b4596] hover:underline underline-offset-4"
+      >
+        {label}
+      </a>
+    )}
+    <time datetime={publishDate} class="font-mono text-xs text-[#52525b]">{date}</time>
+  </div>
+  <div class="max-w-3xl">
+    <h2 class="font-dfaalt font-bold text-[26px] sm:text-[32px] leading-[1.12] text-[#09090b] mb-3 group-hover:text-[#1b4596] transition-colors text-balance">
+      <a href={`/blog/${slug}/`} class="after:absolute after:inset-0">{title}</a>
+    </h2>
+    <p class="text-[15px] sm:text-base text-[#52525b] leading-relaxed text-pretty">{excerpt}</p>
+    <p class="text-xs mt-4 text-[#52525b]">{author.name}</p>
+  </div>
+  <span aria-hidden="true" class="absolute right-0 bottom-6 md:static md:self-start text-xl md:text-3xl group-hover:text-[#1b4596] pointer-events-none">→</span>
+</article>

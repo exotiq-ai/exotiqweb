@@ -1,4 +1,24 @@
-import { SITE, type FAQItem } from './site';
+import { SITE, PRICING_TIERS, type FAQItem } from './site';
+
+// Netlify serves directory routes with a trailing slash. Use the final URL for
+// the canonical, Open Graph and structured data, even when given a bare path.
+export function pageUrl(path: string) {
+  const url = new URL(path, SITE.url);
+  if (url.origin === SITE.url && !url.pathname.endsWith('/') && !url.pathname.endsWith('.html')) {
+    url.pathname += '/';
+  }
+  return url.href;
+}
+
+// Custom quotes have no public price. Only include published monthly offers.
+const monthlyOffers = PRICING_TIERS.flatMap((plan) => plan.monthlyPrice === null ? [] : [{
+  '@type': 'Offer',
+  name: plan.name,
+  price: plan.monthlyPrice,
+  priceCurrency: 'USD',
+  url: pageUrl('/pricing'),
+  description: `Per vehicle per month for ${plan.vehicleRange}. ${plan.tagline}`,
+}]);
 
 export const organizationSchema = {
   '@context': 'https://schema.org',
@@ -7,11 +27,10 @@ export const organizationSchema = {
   alternateName: 'Exotiq',
   legalName: SITE.legalName,
   url: `${SITE.url}/`,
-  logo: `${SITE.url}/brand/exotiq-lockup-horizontal-white.svg`,
+  logo: `${SITE.url}/brand/exotiq-mark-black.svg`,
   description:
     'The operating system for exotic and luxury car rental fleets. Dynamic event pricing, direct bookings, photo check-in/out, compliance, partner payouts, and AI operations in one command center.',
-  foundingDate: '2024-01-01',
-  founders: [
+  founder: [
     {
       '@type': 'Person',
       name: SITE.founder.name,
@@ -51,7 +70,7 @@ export const websiteSchema = {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate: `${SITE.url}/blog?q={search_term_string}`,
+      urlTemplate: `${SITE.url}/blog/?q={search_term_string}`,
     },
     'query-input': 'required name=search_term_string',
   },
@@ -65,17 +84,16 @@ export const softwareApplicationSchema = {
     'Fleet operating system for exotic and luxury car rental operators: MotorIQ event demand pricing, direct booking storefront (exotiq.rent), Stripe Connect, Stripe Identity verification, 4-step photo inspections, AI Studio image rendering, Margin per-vehicle P&L, consignment partner payouts, Vault compliance, and FleetCopilot AI.',
   url: `${SITE.url}/`,
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web, iOS, Android',
+  operatingSystem: 'Web',
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'USD',
-    lowPrice: '29',
-    highPrice: '39',
-    offerCount: '3',
-    availability: 'https://schema.org/InStock',
-    priceValidUntil: '2027-12-31',
+    lowPrice: Math.min(...monthlyOffers.map(({ price }) => price)),
+    highPrice: Math.max(...monthlyOffers.map(({ price }) => price)),
+    offerCount: monthlyOffers.length,
+    offers: monthlyOffers,
     description:
-      'Per-vehicle pricing with all capabilities included: Pro $39/vehicle/mo (1–15 vehicles), Business $29/vehicle/mo (16–50 vehicles), Enterprise custom (51+). 0% commission on direct bookings.',
+      'Monthly rates per vehicle. Enterprise pricing is available by request. Exotiq charges 0% commission on direct bookings.',
   },
   featureList: [
     'Executive Morning Briefing & Pulse live fleet operations',
@@ -91,7 +109,6 @@ export const softwareApplicationSchema = {
     'Vault compliance tracking & expiration alerts',
     'FleetCopilot & Ask Rari voice AI operations assistant',
   ],
-  screenshot: SITE.ogImage,
   author: {
     '@type': 'Organization',
     name: SITE.legalName,
@@ -103,40 +120,11 @@ export const pricingProductSchema = {
   '@type': 'Product',
   name: 'Exotiq Command Center',
   description:
-    'Per-vehicle operating system for exotic and luxury car rental fleets. All capabilities included, 0% direct booking commission, 30-day free trial after onboarding.',
+    'Fleet software with 0% direct booking commission and a 30-day free trial after onboarding. Enterprise pricing is available by request.',
   brand: { '@type': 'Brand', name: SITE.name },
-  url: `${SITE.url}/pricing`,
+  url: pageUrl('/pricing'),
   image: SITE.ogImage,
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'Pro',
-      price: '39',
-      priceCurrency: 'USD',
-      priceValidUntil: '2027-12-31',
-      availability: 'https://schema.org/InStock',
-      url: `${SITE.url}/pricing`,
-      description: '$39/vehicle/month (1–15 vehicles). All capabilities included. Annual billing saves 2 months.',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Business',
-      price: '29',
-      priceCurrency: 'USD',
-      priceValidUntil: '2027-12-31',
-      availability: 'https://schema.org/InStock',
-      url: `${SITE.url}/pricing`,
-      description: '$29/vehicle/month (16–50 vehicles). Volume rate with white-glove migration and up to 5 locations.',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Enterprise',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: `${SITE.url}/pricing`,
-      description: 'Custom volume pricing for fleets of 51+ vehicles with unlimited locations and dedicated SLA.',
-    },
-  ],
+  offers: monthlyOffers,
 };
 
 export function breadcrumbSchema(items: Array<{ name: string; url: string }>) {
@@ -147,7 +135,7 @@ export function breadcrumbSchema(items: Array<{ name: string; url: string }>) {
       '@type': 'ListItem',
       position: idx + 1,
       name: item.name,
-      item: item.url,
+      item: pageUrl(item.url),
     })),
   };
 }
@@ -181,7 +169,7 @@ export function articleSchema(post: {
     '@type': 'Article',
     headline: post.title,
     description: post.description,
-    url: `${SITE.url}/blog/${post.slug}`,
+    url: pageUrl(`/blog/${post.slug}`),
     image: SITE.ogImage,
     datePublished: post.publishDate,
     dateModified: post.updatedDate || post.publishDate,
@@ -194,7 +182,7 @@ export function articleSchema(post: {
       name: SITE.legalName,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE.url}/brand/exotiq-lockup-horizontal-white.svg`,
+        url: `${SITE.url}/brand/exotiq-mark-black.svg`,
       },
     },
   };

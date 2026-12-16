@@ -24,7 +24,7 @@ const formatLabel = (slug: string) =>
     .join(' ');
 
 const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const schemas: object[] = [
   articleSchema({
@@ -37,7 +37,7 @@ const schemas: object[] = [
   }),
   breadcrumbSchema([
     { name: 'Home', url: `${SITE.url}/` },
-    { name: 'Journal', url: `${SITE.url}/blog` },
+    { name: 'Journal', url: `${SITE.url}/blog/` },
     { name: post.data.title, url: `${SITE.url}/blog/${post.data.slug}` },
   ]),
 ];
@@ -57,28 +57,31 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
   <article class="bg-white pt-32 sm:pt-40 pb-20 sm:pb-28 px-6 sm:px-10">
     <div class="max-w-3xl mx-auto">
       <div class="flex flex-wrap items-center gap-3 text-xs mb-6">
-        <a href="/blog" class="text-[#71717a] hover:text-[#09090b]">← All playbooks</a>
+        <a href="/blog/" class="text-[#52525b] hover:text-[#09090b]">← All playbooks</a>
         <span class="text-black/20">/</span>
         <a
-          href={`/blog/category/${post.data.category}`}
+          href={`/blog/category/${post.data.category}/`}
           class="font-tech text-[10px] uppercase text-[#1b4596] hover:underline"
         >
           {formatLabel(post.data.category)}
         </a>
       </div>
 
-      <h1 class="font-dfaalt font-bold text-[36px] sm:text-[52px] leading-[1.06] text-[#09090b] mb-6">
+      <h1 class="font-dfaalt font-bold text-[32px] sm:text-[52px] text-balance [overflow-wrap:anywhere] leading-[1.06] text-[#09090b] mb-6">
         {post.data.title}
       </h1>
       <p class="text-[18px] text-[#52525b] leading-relaxed mb-8">{post.data.excerpt}</p>
 
-      <div class="flex flex-wrap items-center justify-between gap-4 py-4 mb-10 border-y border-black/10 text-xs text-[#71717a]">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-4 mb-10 border-y border-black/10 text-xs text-[#52525b]">
         <span>
           <strong class="text-[#09090b]">{post.data.author.name}</strong> · {post.data.author.role}
         </span>
-        <time datetime={post.data.publishDate} class="font-mono">
-          {formatDate(post.data.publishDate)}
-        </time>
+        <span class="flex flex-wrap gap-x-3 gap-y-1 font-mono">
+          <time datetime={post.data.publishDate}>{formatDate(post.data.publishDate)}</time>
+          {post.data.updatedDate && post.data.updatedDate !== post.data.publishDate && (
+            <time datetime={post.data.updatedDate}>Updated {formatDate(post.data.updatedDate)}</time>
+          )}
+        </span>
       </div>
 
       <!-- Executive TL;DR Summary -->
@@ -109,7 +112,7 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
         <div class="mt-12 pt-6 border-t border-black/10 flex flex-wrap gap-2">
           {post.data.tags.map((tag: string) => (
             <a
-              href={`/blog/tag/${tag}`}
+              href={`/blog/tag/${tag}/`}
               class="px-3 py-1 rounded-full border border-black/15 text-xs text-[#52525b] hover:border-black/40 hover:text-[#09090b]"
             >
               #{tag}
@@ -129,7 +132,24 @@ if (post.data.faqItems && post.data.faqItems.length > 0) {
 
   <ClosingBookend
     eyebrow="PUT THIS PLAYBOOK TO WORK"
-    heading="See how Exotiq automates this in your fleet."
-    subcopy="Book a 30-minute founder walkthrough and we’ll walk through your exact numbers and workflows live."
+    heading="See the tools behind a direct rental fleet."
+    subcopy="Bring your fleet size and a question about pricing or operations to a 30-minute demo with our founder."
   />
 </BaseLayout>
+
+<style>
+  @media (max-width: 480px) {
+    .prose-editorial :global(th), .prose-editorial :global(td) {
+      padding: 0.65rem 0.375rem;
+      font-size: 0.8125rem;
+      vertical-align: top;
+    }
+    .prose-editorial :global(th) {
+      letter-spacing: 0;
+      font-size: 0.6875rem;
+    }
+    .prose-editorial :global(td:first-child) {
+      white-space: nowrap;
+    }
+  }
+</style>

@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { parse } from 'parse5';
 
 const DIST = path.resolve('dist');
 const errors = [];
@@ -57,6 +58,7 @@ const requiredFiles = [
   'sms-terms/index.html',
   '404.html',
   'sitemap-index.xml',
+  'sitemap-0.xml',
   'robots.txt',
   'llms.txt',
   'llms-full.txt',
@@ -109,48 +111,136 @@ const forbiddenPatterns = [
   { label: 'External Google Fonts stylesheet request', regex: /fonts\.googleapis\.com/i },
 ];
 
+const origin = 'https://exotiq.ai';
+const pages = new Map();
+const routes = new Set();
+const titles = new Set();
+const assets = new Set(allFiles.map((file) => '/' + path.relative(DIST, file).split(path.sep).join('/')));
+
+function* elements(node) {
+  if (node.tagName) yield node;
+  for (const child of node.childNodes || []) yield* elements(child);
+}
+function attr(node, key) {
+  return node.attrs.find((a) => a.name === key)?.value;
+}
+function visibleText(node) {
+  if (!node || node.attrs?.some(({ name, value }) => name === 'aria-hidden' && value === 'true')) return '';
+  return node.value ?? (node.childNodes || []).map(visibleText).join('');
+}
+function clean(text) {
+  return text.replace(/\s+/g, ' ').trim();
+}
+
 for (const file of htmlFiles) {
-  const rel = path.relative(DIST, file);
+  const rel = path.relative(DIST, file).split(path.sep).join('/');
+  const route = '/' + rel.replace(/index\.html$/, '');
   const html = fs.readFileSync(file, 'utf8');
+  const tags = [...elements(parse(html))];
+  const getTags = (name) => tags.filter((el) => el.tagName === name);
+  const meta = (name) => getTags('meta').filter((el) =>
+    attr(el, 'name') === name || attr(el, 'property') === name
+  ).map((el) => attr(el, 'content'));
+  const ids = tags.map((el) => attr(el, 'id')).filter(Boolean);
+  const links = new Set();
+  if (new Set(ids).size !== ids.length) fail(rel + ': duplicate element IDs');
+  for (const el of tags) {
+    if (el.tagName === 'img' && attr(el, 'alt') === undefined) fail(rel + ': missing image alt attribute');
+    if (el.tagName === 'a') links.add(attr(el, 'href'));
+    if (el.tagName === 'link' && attr(el, 'rel') !== 'canonical') links.add(attr(el, 'href'));
+    if (attr(el, 'src')) links.add(attr(el, 'src'));
+    const srcset = attr(el, 'srcset');
+    if (srcset && !srcset.includes('data:')) {
+      for (const source of srcset.split(',')) links.add(source.trim().split(/\s+/)[0]);
+    }
+  }
+  links.add(meta('og:image')[0]);
+  links.add(meta('twitter:image')[0]);
+  pages.set(route, { ids: new Set(ids), links });
 
-  // Single <h1> check
-  const h1Matches = html.match(/<h1[\s>]/gi) || [];
-  if (h1Matches.length !== 1) {
-    fail(`${rel}: expected exactly 1 <h1>, found ${h1Matches.length}`);
+  if (getTags('h1').length !== 1) fail(rel + ': expected exactly one h1');
+  const title = clean(visibleText(getTags('title')[0]));
+  if (!title || titles.has(title)) fail(rel + ': title missing or reused');
+  titles.add(title);
+  if (meta('description').length !== 1 || !meta('description')[0]?.trim()) fail(rel + ': invalid description');
+  const noindex = route === '/404.html' || route === '/thanks/demo/';
+  if (meta('robots').length !== 1 || /\bnoindex\b/i.test(meta('robots')[0]) !== noindex) {
+    fail(rel + ': unexpected robots directive');
+  }
+  if (!noindex) routes.add(origin + route);
+  const canonicals = getTags('link').filter((el) => attr(el, 'rel') === 'canonical');
+  if (canonicals.length !== 1 || attr(canonicals[0], 'href') !== origin + route ||
+      meta('og:url')[0] !== origin + route) {
+    fail(rel + ': canonical and og:url must match ' + origin + route);
   }
 
-  // Title, meta description, canonical
-  if (!/<title>[^<]+<\/title>/i.test(html)) {
-    fail(`${rel}: missing <title>`);
-  }
-  if (!/<meta\s+name="description"\s+content="[^"]+"/i.test(html)) {
-    fail(`${rel}: missing meta description`);
-  }
-  if (!/<link\s+rel="canonical"\s+href="https:\/\/exotiq\.ai/i.test(html)) {
-    fail(`${rel}: missing or invalid canonical URL`);
-  }
-
-  // No duplicate Organization JSON-LD
-  const ldBlocks = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
-  let orgCount = 0;
-  for (const m of ldBlocks) {
+  const schemas = [];
+  for (const node of getTags('script').filter((el) => attr(el, 'type') === 'application/ld+json')) {
     try {
-      const parsed = JSON.parse(m[1]);
-      if (parsed['@type'] === 'Organization') orgCount++;
+      schemas.push(JSON.parse(visibleText(node)));
     } catch (err) {
-      fail(`${rel}: invalid JSON-LD block (${err.message})`);
+      fail(rel + ': invalid JSON-LD (' + err.message + ')');
     }
   }
-  if (orgCount > 1) {
-    fail(`${rel}: duplicate Organization JSON-LD (${orgCount} found)`);
+  const ofType = (type) => schemas.filter((schema) => schema['@type'] === type);
+  if (ofType('Organization').length > 1) fail(rel + ': duplicate Organization JSON-LD');
+  for (const { itemListElement } of ofType('BreadcrumbList')) {
+    const crumbs = itemListElement.map((item) => item.item);
+    if (crumbs.at(-1) !== origin + route || new Set(crumbs).size !== crumbs.length) {
+      fail(rel + ': duplicate or incorrect breadcrumb URL');
+    }
+    crumbs.forEach((url) => links.add(url));
   }
-
-  // Forbidden strings
+  // Compare visible questions and answers with the actual JSON-LD, not just its presence.
+  const details = getTags('details').filter((el) => attr(el, 'data-faq') !== undefined);
+  const questions = ofType('FAQPage').flatMap((schema) => schema.mainEntity);
+  if (details.length !== questions.length) fail(rel + ': visible and structured FAQ counts differ');
+  questions.forEach((item, i) => {
+    const nodes = details[i] ? [...elements(details[i])] : [];
+    const text = (tag) => clean(visibleText(nodes.find((el) => el.tagName === tag)));
+    if (text('summary') !== clean(item.name) || text('p') !== clean(item.acceptedAnswer.text)) {
+      fail(rel + ': FAQ differs from JSON-LD for ' + item.name);
+    }
+  });
   for (const { label, regex } of forbiddenPatterns) {
-    if (regex.test(html)) {
-      fail(`${rel}: matched forbidden pattern — ${label}`);
+    if (regex.test(html)) fail(rel + ': matched forbidden pattern — ' + label);
+  }
+}
+
+const redirectLinks = new Set();
+for (const [route, { links }] of pages) {
+  for (const link of links) {
+    if (!link || link === '#' || !URL.canParse(link, origin + route)) {
+      fail(route + ': missing or invalid link ' + link);
+      continue;
+    }
+    const { origin: host, pathname, hash } = new URL(link, origin + route);
+    if (host !== origin || assets.has(pathname)) continue;
+    const target = pages.get(pathname) ?? pages.get(pathname + '/');
+    if (!target) fail(route + ': broken internal link ' + link);
+    else if (hash && !target.ids.has(decodeURIComponent(hash.slice(1)))) fail(route + ': missing anchor ' + link);
+    if (!pages.has(pathname) && target) redirectLinks.add(pathname);
+  }
+}
+if (redirectLinks.size) warn('Use trailing slashes to avoid Netlify redirects: ' + [...redirectLinks].join(', '));
+
+// Each indexable page must appear exactly once, using its actual final URL.
+const locations = (name) => [...fs.readFileSync(path.join(DIST, name), 'utf8')
+  .matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+if (assets.has('/sitemap-index.xml')) {
+  const included = new Set();
+  for (const map of locations('sitemap-index.xml')) {
+    const url = new URL(map);
+    if (url.origin !== origin || !assets.has(url.pathname)) {
+      fail('Invalid sitemap reference: ' + map);
+      continue;
+    }
+    for (const entry of locations(url.pathname)) {
+      if (!routes.has(entry) || included.has(entry)) fail('Unexpected or duplicate sitemap URL: ' + entry);
+      included.add(entry);
     }
   }
+  for (const entry of routes) if (!included.has(entry)) fail('Missing from sitemap: ' + entry);
 }
 
 // Verify /terms preserves #renter-terms and #operator-terms anchors
@@ -159,14 +249,6 @@ const termsHtml = fs.existsSync(path.join(DIST, 'terms/index.html'))
   : '';
 if (!termsHtml.includes('id="renter-terms"') || !termsHtml.includes('id="operator-terms"')) {
   fail('terms/index.html: missing required #renter-terms or #operator-terms anchor IDs');
-}
-
-// Verify /thanks/demo is noindex
-const thanksHtml = fs.existsSync(path.join(DIST, 'thanks/demo/index.html'))
-  ? fs.readFileSync(path.join(DIST, 'thanks/demo/index.html'), 'utf8')
-  : '';
-if (!/noindex/i.test(thanksHtml)) {
-  fail('thanks/demo/index.html: must contain noindex robots meta');
 }
 
 // Check public txt files for forbidden strings
@@ -190,7 +272,7 @@ for (const f of jsFiles) {
   const gz = zlib.gzipSync(buf).length;
   const name = path.basename(f);
   // PostHog is dynamically imported only after analytics consent
-  if (name.toLowerCase().includes('posthog') || buf.includes('posthog')) {
+  if (name.toLowerCase().includes('posthog') || (name.startsWith('module.') && buf.includes('posthog'))) {
     lazyJsGzip += gz;
   } else {
     coreJsGzip += gz;
@@ -208,6 +290,7 @@ if (coreJsGzip > 25 * 1024) {
 }
 
 console.log(`\n📊 Exotiq Astro Build Verification`);
+console.log(`   Indexable pages  : ${routes.size}`);
 console.log(`   HTML pages built : ${htmlFiles.length}`);
 console.log(`   Core JS (gzip)   : ${(coreJsGzip / 1024).toFixed(2)} KB`);
 console.log(`   Lazy JS (gzip)   : ${(lazyJsGzip / 1024).toFixed(2)} KB (consent-gated PostHog)`);

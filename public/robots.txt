@@ -1,23 +1,7 @@
+# Allow public pages, including AI crawlers. Crawlers must be able to read
+# the noindex directives on confirmation and error pages.
 User-agent: *
 Allow: /
-Disallow: /thanks/
 Disallow: /admin/
-Disallow: /404
-
-# AI crawlers welcome for accurate product & documentation indexing
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
 
 Sitemap: https://exotiq.ai/sitemap-index.xml

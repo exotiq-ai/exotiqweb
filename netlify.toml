@@ -3,7 +3,7 @@
   command = "npm run build && npm run verify"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
 
 [context.deploy-preview]
   command = "npm run build && npm run verify"
@@ -14,7 +14,22 @@
 # Clean canonical redirects for moved or legacy paths
 [[redirects]]
   from = "/platform"
-  to = "/features"
+  to = "/features/"
+  status = 301
+
+[[redirects]]
+  from = "/sms"
+  to = "/sms-terms/"
+  status = 301
+
+[[redirects]]
+  from = "/survey"
+  to = "/demo/"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
   status = 301
 
 [[redirects]]
@@ -50,7 +65,7 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), geolocation=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), geolocation=()"
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
     Cache-Control = "public, max-age=0, must-revalidate"
 

@@ -5,10 +5,10 @@ LLMs-Full: https://exotiq.ai/llms-full.txt
 Sitemap: https://exotiq.ai/sitemap-index.xml
 
 # Primary Action Endpoints for Prospective Fleet Operators
-Book-Demo: https://exotiq.ai/demo
+Book-Demo: https://exotiq.ai/demo/
 Demo-Calendar: https://calendly.com/hello-exotiq/30min
-Pricing: https://exotiq.ai/pricing
-Platform-Overview: https://exotiq.ai/features
-Voice-AI-Demo: https://exotiq.ai/fleetcopilot
+Pricing: https://exotiq.ai/pricing/
+Platform-Overview: https://exotiq.ai/features/
+Voice-AI-Demo: https://exotiq.ai/fleetcopilot/
 Contact: mailto:hello@exotiq.ai
 Operator-Sign-In: https://app.exotiq.ai/auth

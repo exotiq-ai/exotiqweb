@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { SITE } from '../data/site';
+import { pageUrl } from '../data/structuredData';
 
 interface Props {
   title: string;
@@ -13,8 +14,6 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   structuredData?: object | object[];
-  preloadHeroAvif?: string;
-  preloadHeroWebp?: string;
   darkStart?: boolean;
 }
 
@@ -26,13 +25,11 @@ const {
   ogImage = SITE.ogImage,
   noindex = false,
   structuredData,
-  preloadHeroAvif,
-  preloadHeroWebp,
   darkStart = false,
 } = Astro.props;
 
 const formattedTitle = title.toLowerCase().includes('exotiq') ? title : `${title} | exotiq`;
-const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const canonicalUrl = pageUrl(canonicalPath);
 const jsonLdItems = structuredData
   ? Array.isArray(structuredData)
     ? structuredData
@@ -58,21 +55,13 @@ const jsonLdItems = structuredData
 
     <!-- Favicon & Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Preload ONLY the 2 above-the-fold self-hosted display cuts -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/FHDfaalt-Bold.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/FHDfaalt-SemiBold.woff2" crossorigin />
-
-    <!-- Route-scoped hero preload (only passed on homepage) -->
-    {preloadHeroAvif && (
-      <link rel="preload" as="image" type="image/avif" href={preloadHeroAvif} fetchpriority="high" />
-    )}
-    {!preloadHeroAvif && preloadHeroWebp && (
-      <link rel="preload" as="image" type="image/webp" href={preloadHeroWebp} fetchpriority="high" />
-    )}
 
     <!-- Open Graph & Twitter -->
     <meta property="og:type" content={ogType} />
@@ -139,74 +128,33 @@ const jsonLdItems = structuredData
     <Footer />
     <CookieBanner />
 
-    <!-- Unified lightweight UI + scroll reveal + CTA attribution runtime (~2KB) -->
+    <!-- Consent and CTA attribution -->
     <script>
       import {
-        applyTrackingConsent,
-        captureAttribution,
-        loadGoogleAnalytics,
+        initTracking,
         trackConversion,
         trackEngagement,
         withAttribution,
       } from '../scripts/trackers';
-      import { readConsent } from '../scripts/consentStore';
 
-      // Mark JS ready for progressive reveal enhancements
-      document.documentElement.classList.add('js-ready');
-
-      // 1. Progressive scroll-reveal observer for below-the-fold sections
-      const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && reveals.length > 0) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px 100px 0px', threshold: 0.01 }
-        );
-        reveals.forEach((el) => io.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('is-visible'));
-      }
-
-      // 2. Capture campaign attribution & wire outbound CTA tracking cleanly
-      captureAttribution();
+      initTracking();
       document.addEventListener('click', (event) => {
         const target = event.target as HTMLElement | null;
         const link = target?.closest?.('a[data-track-cta]') as HTMLAnchorElement | null;
         if (!link) return;
         const ctaName = link.dataset.trackCta || 'cta_click';
         const ctaLoc = link.dataset.ctaLocation || window.location.pathname;
-        trackEngagement(ctaName, { location: ctaLoc, href: link.getAttribute('href') || '' });
-        if (link.href.includes('calendly.com')) {
-          trackConversion('calendar_booking', { location: ctaLoc });
+        trackEngagement(ctaName, { location: ctaLoc, href: link.pathname });
+        if (link.hostname === 'calendly.com') {
+          trackConversion('calendar_opened', { location: ctaLoc });
         }
         if (link.dataset.carryAttribution === 'true') {
-          link.href = withAttribution(link.href);
+          const original = link.href;
+          link.href = withAttribution(original);
+          // Restore the canonical URL even on a modified click that keeps this tab open.
+          setTimeout(() => { link.href = original; }, 0);
         }
       });
-
-      // 3. Defer non-essential analytics bootstrap until idle so first paint stays instant
-      const initTrackers = () => {
-        const saved = readConsent();
-        if (saved) {
-          applyTrackingConsent(saved);
-        } else {
-          // Consent Mode v2 denied state: cookieless GA4 pings only until visitor decides
-          loadGoogleAnalytics();
-        }
-      };
-      const rIC = (window as unknown as { requestIdleCallback?: (cb: () => void) => void })
-        .requestIdleCallback;
-      if (typeof rIC === 'function') {
-        rIC(initTrackers);
-      } else {
-        setTimeout(initTrackers, 300);
-      }
     </script>
   </body>
 </html>

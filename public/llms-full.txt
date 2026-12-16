@@ -10,7 +10,7 @@
   - Marketing site: `https://exotiq.ai`
   - Operator Command Center: `https://app.exotiq.ai`
   - Direct Booking Storefront: `https://exotiq.rent`
-  - Curated Marketplace Funnel (upcoming): `https://driveexotiq.com`
+  - Drive Exotiq community and waitlist: `https://driveexotiq.com`
 - **Active Operators Using Exotiq:** Revel + Roam (Westlake Village, CA), Ana Maria Exotics (Florida Gulf Coast), Exotics by The Bay (Tampa, FL), Dryvit.
 
 ## Live Capabilities Today
@@ -33,20 +33,20 @@
 - Automated renter insurance verification
 - Embedded per-trip rental insurance inside `exotiq.rent` checkout
 - Rari AI renter-facing concierge
-- Drive Exotiq (`driveexotiq.com`) curated luxury marketplace demand funnel
+- Drive Exotiq marketplace for participating fleets
 
 ## Pricing & Onboarding Motion
 - **Pro (1–15 vehicles):** $39/vehicle/month ($390/vehicle/year billed annually — 2 months free). Up to 2 locations.
 - **Business (16–50 vehicles):** $29/vehicle/month ($290/vehicle/year billed annually — 2 months free). Up to 5 locations, white-glove migration, priority + phone support.
 - **Enterprise (51+ vehicles):** Custom volume pricing, unlimited locations, dedicated operator success lead, custom SLA & API.
 - **Commission:** 0% on direct bookings via `exotiq.rent` (standard Stripe card processing fees apply).
-- **Onboarding & Trial:** Demo-led via a 30-minute founder walkthrough (`https://exotiq.ai/demo` / `https://calendly.com/hello-exotiq/30min`). Includes fleet onboarding and a 30-day free trial (card on file, $0 charged for 30 days, cancel anytime).
+- **Onboarding & Trial:** Demo-led via a 30-minute founder walkthrough (`https://exotiq.ai/demo/` / `https://calendly.com/hello-exotiq/30min`). Includes fleet onboarding and a 30-day free trial (card on file, $0 charged for 30 days, cancel anytime).
 
 ## Legal Registry
-- Terms & Agreements Hub: `https://exotiq.ai/terms`
+- Terms & Agreements Hub: `https://exotiq.ai/terms/`
 - Drive Exotiq Terms of Service (Renters): `https://exotiq.rent/terms`
 - Exotiq Command Center Platform Agreement (Operators): `https://app.exotiq.ai/terms`
-- Website Terms of Use: `https://exotiq.ai/website-terms`
-- Privacy Policy: `https://exotiq.ai/privacy`
-- Cookie Policy: `https://exotiq.ai/cookies`
-- SMS/Text Messaging Terms: `https://exotiq.ai/sms-terms`
+- Website Terms of Use: `https://exotiq.ai/website-terms/`
+- Privacy Policy: `https://exotiq.ai/privacy/`
+- Cookie Policy: `https://exotiq.ai/cookies/`
+- SMS/Text Messaging Terms: `https://exotiq.ai/sms-terms/`

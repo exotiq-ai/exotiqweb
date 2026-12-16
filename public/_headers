@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), geolocation=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -15,3 +15,6 @@
 
 /brand/*
   Cache-Control: public, max-age=2592000
+
+/thanks/*
+  X-Robots-Tag: noindex, nofollow

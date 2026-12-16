@@ -17,97 +17,101 @@ const leadQuote = TESTIMONIALS[0];
     { name: 'Book a Demo', url: `${SITE.url}/demo` },
   ])}
 >
-  <section class="surface-dots pt-32 sm:pt-36 pb-24 sm:pb-32 px-6 sm:px-10">
+  <section class="surface-dots pt-28 sm:pt-36 pb-24 sm:pb-32 px-4 sm:px-10">
     <div class="max-w-[1260px] mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-16 items-start">
         <!-- Left Conversion Anchor Column -->
-        <div class="lg:col-span-5">
-          <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">
-            30-MINUTE FOUNDER WALKTHROUGH
-          </p>
-          <h1 class="font-dfaalt font-bold text-[40px] sm:text-[54px] leading-[1.01] text-[#09090b] mb-6">
-            See your fleet running on exotiq.
-          </h1>
-          <p class="text-[16px] text-[#52525b] leading-[1.65] mb-6">
-            No sales-rep script and no cold self-serve guesswork. Meet directly with Gregory to walk through your fleet workflow, model real pricing lift, and plan white-glove migration.
-          </p>
-
-          <!-- Dynamic Fleet Context Banner (populated when arriving from ROI calculator or Pricing) -->
-          <div
-            id="demo-context-pill"
-            class="hidden mb-7 px-4 py-3 border border-[#1b4596]/30 bg-[#1b4596]/[0.04] text-xs font-mono text-[#1b4596]"
-          ></div>
-
-          <!-- 3-Step Exact Agenda -->
-          <div class="border-t border-black/15 pt-6 mb-9">
-            <p class="font-tech text-[10px] uppercase text-[#71717a] mb-4">WHAT WE COVER IN 30 MINUTES</p>
-            <ol class="space-y-4 text-sm text-[#3f3f46]">
-              <li class="flex gap-3.5">
-                <span class="font-mono text-xs text-[#71717a] pt-0.5">01</span>
-                <span>
-                  <strong class="text-[#09090b]">Live Command Center tour:</strong> Morning Briefing, MotorIQ Event Demand Engine, 4-step photo check-in, Margin partner payouts, and your exotiq.rent storefront.
-                </span>
-              </li>
-              <li class="flex gap-3.5">
-                <span class="font-mono text-xs text-[#71717a] pt-0.5">02</span>
-                <span>
-                  <strong class="text-[#09090b]">Your real numbers:</strong> Validate commission savings and event-rate lift on your actual fleet mix and market.
-                </span>
-              </li>
-              <li class="flex gap-3.5">
-                <span class="font-mono text-xs text-[#71717a] pt-0.5">03</span>
-                <span>
-                  <strong class="text-[#09090b]">White-glove onboarding:</strong> We migrate your vehicles and activate your 30-day free trial (card on file, $0 charged for 30 days).
-                </span>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Founder Profile -->
-          <div class="flex items-center gap-4 pb-8 mb-8 border-b border-black/10">
-            <Picture
-              src={imgGregory}
-              formats={['avif', 'webp']}
-              fallbackFormat="jpeg"
-              widths={[160, 320]}
-              sizes="64px"
-              alt="Gregory Ringler, Founder and CEO of Exotiq"
-              loading="eager"
-              class="w-16 h-16 rounded-full object-cover grayscale contrast-110 border border-black/10 shrink-0"
-            />
-            <div>
-              <p class="font-dfaalt font-bold text-base text-[#09090b]">{SITE.founder.name}</p>
-              <p class="text-xs text-[#71717a]">{SITE.founder.role} · Built from scaling a luxury rental fleet</p>
-            </div>
-          </div>
-
-          <!-- Operator Proof Quote -->
-          <blockquote class="mb-8">
-            <p class="font-editorial text-[20px] leading-[1.4] text-[#09090b] mb-3">
-              “{leadQuote.quote}”
+        <div class="contents lg:block lg:col-span-5">
+          <div class="px-1 sm:px-0">
+            <p class="font-tech text-[11px] uppercase text-[#1b4596] mb-4">
+              30-MINUTE FOUNDER WALKTHROUGH
             </p>
-            <footer class="text-xs text-[#71717a]">
-              <strong class="text-[#09090b]">{leadQuote.name}</strong> · {leadQuote.company} · {leadQuote.market}
-            </footer>
-          </blockquote>
+            <h1 class="font-dfaalt font-bold text-[40px] sm:text-[54px] leading-[1.01] text-[#09090b] mb-6">
+              See your fleet running on Exotiq.
+            </h1>
+            <p class="text-[16px] text-[#52525b] leading-[1.65] mb-6">
+              Join founder Gregory Ringler for a live booking walkthrough. Bring your fleet size and day rate to compare costs.
+            </p>
 
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#71717a]">
-            {OPERATORS.map((op, i) => (
-              <>
-                {i > 0 && <span aria-hidden="true">·</span>}
-                <span class="font-medium text-[#3f3f46]">{op.name}</span>
-              </>
-            ))}
+            <!-- Dynamic Fleet Context Banner (populated when arriving from ROI calculator or Pricing) -->
+            <div
+              id="demo-context-pill"
+              class="hidden lg:mb-7 px-4 py-3 border border-[#1b4596]/30 bg-[#1b4596]/[0.04] text-xs font-mono text-[#1b4596]"
+            ></div>
+          </div>
+
+          <div class="order-3 px-1 sm:px-0">
+            <!-- 3-Step Exact Agenda -->
+            <div class="border-t border-black/15 pt-6 mb-9">
+              <p class="font-tech text-[10px] uppercase text-[#71717a] mb-4">WHAT WE COVER IN 30 MINUTES</p>
+              <ol class="space-y-4 text-sm text-[#3f3f46]">
+                <li class="flex gap-3.5">
+                  <span class="font-mono text-xs text-[#71717a] pt-0.5">01</span>
+                  <span>
+                    <strong class="text-[#09090b]">A booking from start to finish.</strong> Set an event rate, take a direct reservation, document handoff and review the partner payout.
+                  </span>
+                </li>
+                <li class="flex gap-3.5">
+                  <span class="font-mono text-xs text-[#71717a] pt-0.5">02</span>
+                  <span>
+                    <strong class="text-[#09090b]">Your numbers.</strong> Compare subscription costs and marketplace fees for the cars you run.
+                  </span>
+                </li>
+                <li class="flex gap-3.5">
+                  <span class="font-mono text-xs text-[#71717a] pt-0.5">03</span>
+                  <span>
+                    <strong class="text-[#09090b]">A migration plan.</strong> See what you’ll need to move your vehicles and start a 30-day trial. A card is required for the trial. The call is free.
+                  </span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Founder Profile -->
+            <div class="flex items-center gap-4 pb-8 mb-8 border-b border-black/10">
+              <Picture
+                src={imgGregory}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpeg"
+                widths={[160, 320]}
+                sizes="64px"
+                alt="Gregory Ringler, Founder and CEO of Exotiq"
+                loading="eager"
+                class="w-16 h-16 rounded-full object-cover grayscale contrast-110 border border-black/10 shrink-0"
+              />
+              <div>
+                <p class="font-dfaalt font-bold text-base text-[#09090b]">{SITE.founder.name}</p>
+                <p class="text-xs text-[#71717a]">{SITE.founder.role} · Built from scaling a luxury rental fleet</p>
+              </div>
+            </div>
+
+            <!-- Operator Proof Quote -->
+            <blockquote class="mb-8">
+              <p class="font-editorial text-[20px] leading-[1.4] text-[#09090b] mb-3">
+                “{leadQuote.quote}”
+              </p>
+              <footer class="text-xs text-[#71717a]">
+                <strong class="text-[#09090b]">{leadQuote.name}</strong> · {leadQuote.company} · {leadQuote.market}
+              </footer>
+            </blockquote>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#71717a]">
+              {OPERATORS.map((op, i) => (
+                <>
+                  {i > 0 && <span aria-hidden="true">·</span>}
+                  <span class="font-medium text-[#3f3f46]">{op.name}</span>
+                </>
+              ))}
+            </div>
           </div>
         </div>
 
         <!-- Right Column: Live Inline Calendly 30-Min Embed -->
-        <div class="lg:col-span-7">
+        <div class="order-2 min-w-0 lg:col-span-7">
           <div class="bg-white rounded-xl frame-elevation overflow-hidden">
-            <div class="px-6 py-4 border-b border-black/10 flex flex-wrap items-center justify-between gap-3 bg-[#fafafa]">
+            <div class="px-4 sm:px-6 py-4 border-b border-black/10 flex flex-wrap items-center justify-between gap-3 bg-[#fafafa]">
               <div>
                 <p class="font-semibold text-sm text-[#09090b]">Select a date &amp; time (30 min)</p>
-                <p class="text-xs text-[#71717a]">Instant calendar invite · Google Meet / Zoom</p>
+                <p class="text-xs text-[#71717a]">Video call details arrive with your invite</p>
               </div>
               <a
                 id="calendly-direct-fallback"
@@ -125,13 +129,13 @@ const leadQuote = TESTIMONIALS[0];
             <div class="relative min-h-[680px] bg-white">
               <div
                 id="calendly-fallback"
-                class="absolute inset-0 z-0 flex flex-col items-center justify-center p-8 text-center bg-white transition-opacity duration-300"
+                class="absolute inset-0 z-10 flex flex-col items-center p-5 sm:p-8 pt-14 sm:pt-16 text-center bg-white"
               >
-                <p class="font-dfaalt font-semibold text-lg text-[#09090b] mb-2">
-                  Loading Gregory’s calendar…
+                <p id="calendar-status" role="status" class="font-dfaalt font-semibold text-lg text-[#09090b] mb-2">
+                  Choose a time with Gregory
                 </p>
                 <p class="text-sm text-[#71717a] mb-6 max-w-sm">
-                  If your browser blocks embedded calendars, book directly on Calendly below.
+                  You can also book directly on Calendly.
                 </p>
                 <a
                   href={SITE.demoCalendlyUrl}
@@ -141,14 +145,14 @@ const leadQuote = TESTIMONIALS[0];
                   data-cta-location="demo_embed_fallback"
                   class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#09090b] text-white text-sm font-medium"
                 >
-                  Schedule 30-min demo on Calendly ↗
+                  Open Calendly ↗
                 </a>
               </div>
               <div
                 id="calendly-inline-container"
-                class="calendly-inline-widget relative z-10 w-full"
-                data-url={`${SITE.demoCalendlyUrl}?hide_gdpr_banner=1&background_color=ffffff&text_color=09090b&primary_color=1b4596`}
-                style="min-width: 300px; height: 680px;"
+                class="calendly-inline-widget invisible w-full"
+                data-url={`${SITE.demoCalendlyUrl}?hide_event_type_details=1&background_color=ffffff&text_color=09090b&primary_color=1b4596`}
+                style="height: 680px;"
               ></div>
             </div>
           </div>
@@ -168,81 +172,66 @@ const leadQuote = TESTIMONIALS[0];
 <script>
   import { trackConversion, trackEngagement } from '../scripts/trackers';
 
-  // Surface pre-selected fleet/plan context from ROI calculator or Pricing cards
-  const params = new URLSearchParams(window.location.search);
-  const fleet = params.get('fleet');
-  const rate = params.get('rate');
-  const plan = params.get('plan');
-  const pill = document.getElementById('demo-context-pill');
+  import { ROI_DEFAULTS } from '../data/site';
 
+  const params = new URLSearchParams(window.location.search);
+  const fleetSize = Number(params.get('fleet'));
+  const dailyRate = Number(params.get('rate'));
+  const planId = params.get('plan');
+  const plan = planId && /^(pro|business|enterprise)$/.test(planId) ? planId : null;
+  const fleet = Number.isInteger(fleetSize) && fleetSize >= ROI_DEFAULTS.minFleetSize &&
+    fleetSize <= ROI_DEFAULTS.maxFleetSize ? fleetSize : null;
+  const rate = dailyRate >= ROI_DEFAULTS.minDailyRate && dailyRate <= ROI_DEFAULTS.maxDailyRate &&
+    dailyRate % 50 === 0 ? dailyRate : null;
+  const pill = document.getElementById('demo-context-pill');
   if (pill && (fleet || plan)) {
-    pill.innerHTML = '';
-    const lead = document.createElement('span');
-    lead.className = 'whitespace-nowrap font-semibold';
-    lead.textContent = 'PREPARED FOR YOUR WALKTHROUGH';
-    pill.appendChild(lead);
-    const items: string[] = [];
+    const items = [];
     if (plan) items.push(`Plan: ${plan.toUpperCase()}`);
-    if (fleet) items.push(`Fleet: ${fleet} vehicles`);
-    if (rate) items.push(`Avg rate: $${Number(rate).toLocaleString('en-US')}/day`);
-    for (const txt of items) {
-      const sep = document.createElement('span');
-      sep.textContent = '·';
-      sep.setAttribute('aria-hidden', 'true');
-      const seg = document.createElement('span');
-      seg.className = 'whitespace-nowrap';
-      seg.textContent = txt;
-      pill.appendChild(sep);
-      pill.appendChild(seg);
-    }
+    if (fleet) items.push(`Fleet: ${fleet} ${fleet === 1 ? 'vehicle' : 'vehicles'}`);
+    if (fleet && rate) items.push(`Avg rate: $${rate.toLocaleString('en-US')}/day`);
+    pill.textContent = items.join(' · ');
     pill.classList.remove('hidden');
-    pill.classList.add('flex', 'flex-wrap', 'items-center', 'gap-x-2', 'gap-y-1');
   }
 
   const fallback = document.getElementById('calendly-fallback');
-  const hideFallback = () => {
-    if (!fallback) return;
-    fallback.classList.add('opacity-0', 'pointer-events-none');
-  };
+  const container = document.getElementById('calendly-inline-container');
+  const status = document.getElementById('calendar-status');
+  if (container && fallback && status) {
+    let ready = false;
+    let booked = false;
+    status.textContent = 'Loading Gregory’s calendar…';
+    const showFallback = () => {
+      if (!ready) status.textContent = 'Having trouble loading the calendar?';
+    };
+    const timeout = window.setTimeout(showFallback, 12000);
 
-  // Listen for Calendly ready + real confirmed booking event -> redirect to /thanks/demo
-  window.addEventListener('message', (e) => {
-    if (e.origin !== 'https://calendly.com') return;
-    if (e.data && typeof e.data === 'object') {
-      if (e.data.event === 'calendly.event_type_viewed' || e.data.event === 'calendly.page_height') {
-        hideFallback();
-      }
-      if (e.data.event === 'calendly.event_scheduled') {
-        trackConversion('demo_booked', {
-          meeting: '30min',
-          plan: plan || undefined,
-          fleet: fleet || undefined,
-        });
-        window.location.href = '/thanks/demo?meeting=30min';
-      }
-    }
-  });
-
-  // Load Calendly embed script ONLY on /demo
-  const loadCalendly = () => {
-    const container = document.getElementById('calendly-inline-container');
-    if (!container) return;
-    const observer = new MutationObserver(() => {
+    // Iframes also fire load on network failure. Only reveal the widget on a Calendly signal.
+    window.addEventListener('message', (e) => {
       const iframe = container.querySelector('iframe');
-      if (iframe) {
-        iframe.addEventListener('load', hideFallback, { once: true });
-        setTimeout(hideFallback, 1200);
-        observer.disconnect();
+      if (!iframe || e.source !== iframe.contentWindow || e.origin !== 'https://calendly.com') return;
+      const event = e.data?.event;
+      if (!ready && (event === 'calendly.event_type_viewed' || event === 'calendly.page_height')) {
+        ready = true;
+        clearTimeout(timeout);
+        iframe.title = 'Book a 30-minute Exotiq walkthrough';
+        fallback.classList.add('hidden');
+        container.classList.remove('invisible');
+        trackEngagement('demo_calendar_loaded', { plan: plan || 'general' });
+      }
+      if (event === 'calendly.date_and_time_selected') {
+        trackEngagement('demo_time_selected', { plan: plan || 'general' });
+      }
+      if (!booked && event === 'calendly.event_scheduled') {
+        booked = true;
+        trackConversion('demo_booked', { meeting: '30min', plan: plan ?? undefined, fleet: fleet ?? undefined });
+        window.location.assign('/thanks/demo/');
       }
     });
-    observer.observe(container, { childList: true, subtree: true });
-    const s = document.createElement('script');
-    s.src = 'https://assets.calendly.com/assets/external/widget.js';
-    s.async = true;
-    s.onload = () => {
-      trackEngagement('demo_calendar_loaded', { plan: plan || 'general' });
-    };
-    document.head.appendChild(s);
-  };
-  loadCalendly();
+
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    script.onerror = showFallback;
+    document.head.appendChild(script);
+  }
 </script>

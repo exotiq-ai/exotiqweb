@@ -1,156 +1,72 @@
 ---
-// Proaction-inspired sculptural telemetry widget for the MotorIQ Event Demand Engine.
+const markets = [
+  { key: 'miami', name: 'Miami', event: 'Art Basel', bars: [34, 48, 64, 92, 98, 71, 44], car: 'Ferrari 296 GTB', base: 1350, quote: 1680 },
+  { key: 'vegas', name: 'Las Vegas', event: 'Grand Prix', bars: [40, 58, 84, 98, 100, 78, 46], car: 'Lamborghini Revuelto', base: 2400, quote: 3350 },
+  { key: 'scottsdale', name: 'Scottsdale', event: 'Collector Week', bars: [38, 52, 76, 88, 91, 66, 40], car: 'Porsche 911 Turbo S', base: 1100, quote: 1450 },
+  { key: 'la', name: 'Los Angeles', event: 'Awards Week', bars: [42, 55, 62, 82, 86, 68, 49], car: 'Rolls-Royce Cullinan', base: 1500, quote: 1860 },
+];
+const dollars = (n: number) => '$' + n.toLocaleString('en-US');
 ---
 
-<div data-demand-widget class="bg-white rounded-xl frame-elevation p-7 sm:p-10">
-  <div class="flex flex-wrap items-baseline justify-between gap-4 pb-6 border-b border-black/10">
-    <div>
-      <p data-dw-eyebrow class="font-tech text-[10px] uppercase text-[#71717a]">
-        MIAMI, FL · 14-DAY EVENT WINDOW
-      </p>
-      <p data-dw-headline class="font-dfaalt font-bold text-2xl sm:text-3xl text-[#09090b] mt-1">
-        Up to +35% for exotics &amp; luxury
-      </p>
-    </div>
-    <p data-dw-crowd class="font-mono text-xs text-[#1b4596]">125K attendees · 8 events</p>
-  </div>
-
-  <!-- Minimalist Swiss vertical telemetry bars -->
-  <div class="h-44 flex items-end gap-2.5 sm:gap-3.5 pt-8 pb-3 border-b border-black/10">
-    {[
-      { lbl: 'D1', h: 34, peak: false },
-      { lbl: 'D2', h: 48, peak: false },
-      { lbl: 'D3', h: 64, peak: false },
-      { lbl: 'PEAK', h: 92, peak: true },
-      { lbl: 'PEAK', h: 98, peak: true },
-      { lbl: 'D6', h: 71, peak: false },
-      { lbl: 'D7', h: 44, peak: false },
-    ].map((b, i) => (
-      <div class="flex-1 h-full flex flex-col justify-end items-center gap-2">
-        <div
-          data-dw-bar={i}
-          class:list={[
-            'demand-bar w-full rounded-t-sm',
-            b.peak ? 'bg-[#1b4596]' : 'bg-[#e4e4e7]',
-          ]}
-          style={`height: ${b.h}%`}
-        />
-        <span
-          class:list={[
-            'text-[10px] font-mono',
-            b.peak ? 'text-[#1b4596] font-bold' : 'text-[#71717a]',
-          ]}
-        >
-          {b.lbl}
-        </span>
-      </div>
+<div data-demand-widget class="bg-white rounded-xl frame-elevation p-5 sm:p-8">
+  <p class="font-tech text-[10px] uppercase text-[#52525b]">Sample forecast · 7 days</p>
+  <div role="group" aria-label="Choose a market" class="grid grid-cols-2 sm:flex sm:justify-between gap-x-2 border-b border-black/10 mb-6 mt-2">
+    {markets.map((market, i) => (
+      <button type="button" data-dw-city={market.key} aria-pressed={i === 0 ? 'true' : 'false'}
+        class="text-left text-xs sm:text-sm font-medium min-h-11 text-[#52525b] hover:text-black aria-pressed:text-[#1b4596] border-b-2 border-transparent aria-pressed:border-current cursor-pointer">
+        {market.name}
+      </button>
     ))}
   </div>
 
-  <!-- Sample Rate Quote & Closed-Loop Backtest -->
-  <div class="pt-6 grid grid-cols-1 sm:grid-cols-[1fr_1.35fr_1fr] gap-5 text-sm">
-    <div>
-      <p class="text-xs text-[#71717a]">Flagship Vehicle</p>
-      <p data-dw-car class="font-semibold text-[#09090b] mt-0.5">Ferrari 296 GTB</p>
-    </div>
-    <div>
-      <p class="text-xs text-[#71717a]">Event Quote</p>
-      <p data-dw-quote class="font-mono text-[13px] font-semibold text-[#09090b] mt-0.5 whitespace-nowrap">$1,350 → $1,680 / day</p>
-    </div>
-    <div>
-      <p class="text-xs text-[#71717a]">Closed-Loop Proof</p>
-      <p data-dw-proof class="font-medium text-[#1b4596] mt-0.5">Backtested on Art Basel</p>
-    </div>
-  </div>
-
-  <!-- Quiet Market Selector Footer -->
-  <div class="mt-6 pt-5 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
-    <span class="font-tech text-[10px] uppercase text-[#71717a]">SWITCH MARKET MODEL</span>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium">
-      <button type="button" data-dw-city="miami" class="text-[#09090b] underline underline-offset-8 decoration-2 cursor-pointer">
-        Miami, FL
-      </button>
-      <button type="button" data-dw-city="vegas" class="text-[#71717a] hover:text-[#09090b] cursor-pointer">
-        Las Vegas, NV
-      </button>
-      <button type="button" data-dw-city="scottsdale" class="text-[#71717a] hover:text-[#09090b] cursor-pointer">
-        Scottsdale, AZ
-      </button>
-      <button type="button" data-dw-city="la" class="text-[#71717a] hover:text-[#09090b] cursor-pointer">
-        Westlake / LA
-      </button>
-    </div>
+  <div aria-live="polite" aria-atomic="true">
+    {markets.map((market, i) => (
+      <div data-dw-model={market.key} hidden={i > 0}>
+        <div class="flex items-baseline justify-between gap-3">
+          <p data-dw-headline class="font-dfaalt font-bold text-2xl sm:text-3xl text-[#09090b]">{market.event}</p>
+          <span class="font-mono text-xs text-[#52525b]">Demand / 100</span>
+        </div>
+        <div class="flex gap-2 sm:gap-3 mt-5 pb-4 border-b border-black/10">
+          {market.bars.map((value, day) => (
+            <div class="flex-1 text-center text-[11px] font-mono text-[#52525b]">
+              <div class="h-32 flex items-end">
+                <div data-dw-bar={day} style={`height:${value}%`} class:list={[
+                  'demand-bar w-full rounded-t-sm',
+                  value === Math.max(...market.bars) ? 'bg-[#1b4596]' : 'bg-[#d6dfef]',
+                ]}>
+                  <span class:list={['block mt-1', value === Math.max(...market.bars) ? 'text-white' : 'text-[#09090b]']}>{value}</span>
+                </div>
+              </div>
+              <div class="mt-2">D{day + 1}</div>
+            </div>
+          ))}
+        </div>
+        <div class="pt-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs text-[#52525b]">Vehicle</p>
+            <p data-dw-car class="text-sm font-semibold text-[#09090b] mt-1">{market.car}</p>
+          </div>
+          <div>
+            <p class="text-xs text-[#52525b]">Sample daily quote</p>
+            <p data-dw-quote class="font-mono text-[13px] font-semibold text-[#09090b] mt-1">
+              {dollars(market.base)} → {dollars(market.quote)}{' '}
+              <span class="text-[#1b4596]">+{((market.quote / market.base - 1) * 100).toFixed(1)}%</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    ))}
   </div>
 </div>
 
 <script>
-  const MODELS = {
-    miami: {
-      eyebrow: 'MIAMI, FL · 14-DAY EVENT WINDOW',
-      headline: 'Up to +35% for exotics & luxury',
-      crowd: '125K attendees · 8 events',
-      bars: [34, 48, 64, 92, 98, 71, 44],
-      car: 'Ferrari 296 GTB',
-      quote: '$1,350 → $1,680 / day',
-      proof: 'Backtested on Art Basel',
-    },
-    vegas: {
-      eyebrow: 'LAS VEGAS, NV · F1 GRAND PRIX WINDOW',
-      headline: 'Up to +42% for supercars & SUVs',
-      crowd: '315K attendees · 6 events',
-      bars: [40, 58, 84, 98, 100, 78, 46],
-      car: 'Lamborghini Revuelto',
-      quote: '$2,400 → $3,350 / day',
-      proof: 'Backtested on Vegas F1',
-    },
-    scottsdale: {
-      eyebrow: 'SCOTTSDALE, AZ · COLLECTOR WEEK',
-      headline: 'Up to +28% for exotics & SUVs',
-      crowd: '84K attendees · 5 events',
-      bars: [38, 52, 76, 88, 91, 66, 40],
-      car: 'Porsche 911 Turbo S',
-      quote: '$1,100 → $1,450 / day',
-      proof: 'Backtested on Barrett-Jackson',
-    },
-    la: {
-      eyebrow: 'WESTLAKE / LA · PREMIERE WEEKEND',
-      headline: 'Up to +24% for luxury & exotics',
-      crowd: '62K attendees · 6 events',
-      bars: [42, 55, 62, 82, 86, 68, 49],
-      car: 'Rolls-Royce Cullinan',
-      quote: '$1,500 → $1,860 / day',
-      proof: 'Backtested on Awards Week',
-    },
-  } as const;
-
-  document.querySelectorAll('[data-demand-widget]').forEach((root) => {
-    const btns = root.querySelectorAll<HTMLButtonElement>('[data-dw-city]');
-    const bars = root.querySelectorAll<HTMLElement>('[data-dw-bar]');
-
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.dwCity as keyof typeof MODELS;
-        const m = MODELS[key];
-        if (!m) return;
-        const set = (sel: string, txt: string) => {
-          const el = root.querySelector(sel);
-          if (el) el.textContent = txt;
-        };
-        set('[data-dw-eyebrow]', m.eyebrow);
-        set('[data-dw-headline]', m.headline);
-        set('[data-dw-crowd]', m.crowd);
-        set('[data-dw-car]', m.car);
-        set('[data-dw-quote]', m.quote);
-        set('[data-dw-proof]', m.proof);
-        bars.forEach((bar, i) => {
-          bar.style.height = `${m.bars[i]}%`;
-        });
-        btns.forEach((b) => {
-          const active = b === btn;
-          b.className = active
-            ? 'text-[#09090b] underline underline-offset-8 decoration-2 cursor-pointer'
-            : 'text-[#71717a] hover:text-[#09090b] cursor-pointer';
-        });
+  document.querySelectorAll('[data-demand-widget]').forEach(root => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-dw-city]');
+    const models = root.querySelectorAll<HTMLElement>('[data-dw-model]');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        models.forEach(model => model.hidden = model.dataset.dwModel !== button.dataset.dwCity);
       });
     });
   });

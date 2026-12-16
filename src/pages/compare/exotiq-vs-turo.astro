@@ -3,118 +3,115 @@ import CompareSolutionLayout from '../../components/CompareSolutionLayout.astro'
 ---
 
 <CompareSolutionLayout
-  title="Exotiq vs. Turo — Direct Exotic Fleet OS vs. Marketplace | exotiq"
-  description="Compare running your own direct exotic car rental brand on Exotiq (0% commission, full customer ownership, MotorIQ pricing) versus relying on Turo marketplace fees."
+  title="Exotiq vs. Turo for Exotic Rental Fleets"
+  description="Compare Turo’s marketplace with a direct booking site on Exotiq. Weigh host share, payment costs, pricing tools and the work of finding renters."
   canonicalPath="/compare/exotiq-vs-turo"
-  breadcrumbGroup="Compare"
   breadcrumbTitle="Exotiq vs. Turo"
-  eyebrow="DIRECT FLEET VS. MARKETPLACE"
-  h1="Exotiq vs. Turo: Own your renters, keep 100% of your booking revenue."
-  lead="Turo is a consumer peer-to-peer marketplace that owns the customer relationship and takes a substantial cut of every trip. Exotiq is the operating system and direct booking storefront (exotiq.rent) for exotic operators building an independent rental brand — with 0% booking commission."
+  eyebrow="DIRECT BOOKINGS AND MARKETPLACES"
+  h1="Exotiq or Turo? Start with where your renters come from."
+  lead="Turo helps guests discover your cars in a marketplace. Exotiq gives your business a storefront and the tools to manage bookings you bring in yourself."
   summaryPoints={[
-    '0% commission on direct bookings via exotiq.rent vs. 15%–40% marketplace revenue share and guest fees.',
-    'Full ownership of your renter CRM, repeat VIP bookings, security deposit rules, and brand identity.',
-    'Important clarity: Exotiq does NOT sync with Turo or Getaround. It is purpose-built to power your own independent direct fleet.',
+    'Exotiq takes 0% commission on direct bookings. Subscription and payment processing costs apply.',
+    'Your share of a Turo trip depends on the earnings plan and, in some markets, booking lead time.',
+    'Exotiq does not sync with Turo or Getaround. Plan how you’ll keep calendars separate.',
   ]}
-  alternativeLabel="Turo (Peer-to-Peer Marketplace)"
-  tableHeading="Independent direct fleet OS vs. peer-to-peer marketplace."
+  alternativeLabel="Turo"
+  tableHeading="What changes when you take bookings directly?"
   comparisonRows={[
     {
-      dimension: 'Business Model',
-      exotiq: 'Your own independent direct rental brand powered by Exotiq Command Center + exotiq.rent storefront.',
-      alternative: 'Third-party marketplace where renters book Turo first and compare your cars strictly by price.',
+      dimension: 'Finding renters',
+      exotiq: 'Share an exotiq.rent booking link on your website, in ads or with local referral partners.',
+      alternative: 'Guests search for cars and book through the Turo marketplace.',
     },
     {
-      dimension: 'Commission & Fees',
-      exotiq: '0% booking commission. Flat $39/vehicle/mo (1–15) or $29/vehicle/mo (16–50) software fee.',
-      alternative: '15%–40% host protection cut plus significant marketplace trip fees charged to your renters.',
+      dimension: 'Cost',
+      exotiq: 'Pro is $39 per car per month for 1–15 vehicles. Business is $29 for 16–50. Larger fleets get a quote. Budget separately for payment processing, marketing and coverage.',
+      alternative: 'Turo pays a share of the trip price. Check your earnings plan and trip receipt to see the exact amount.',
     },
     {
-      dimension: 'Customer Ownership & CRM',
-      exotiq: 'Full renter database, trip history, VIP profiles, and direct repeat booking links with zero intermediary.',
-      alternative: 'Marketplace controls messaging, customer contact data, and repeat booking discovery.',
+      dimension: 'Renter records',
+      exotiq: 'Keep profiles, trip histories and repeat bookings for your direct renters in one place.',
+      alternative: 'Use the Turo trip record and messaging tools to coordinate with your guests.',
     },
     {
-      dimension: 'Pricing Control',
-      exotiq: 'MotorIQ Event Demand Engine surfaces local F1, Art Basel, and conference surges with operator-approved dynamic rates.',
-      alternative: 'Marketplace pricing algorithms prioritize marketplace fill rate over individual exotic margins.',
+      dimension: 'Pricing',
+      exotiq: 'MotorIQ highlights nearby events and suggests rates for specific dates. You decide which changes to apply.',
+      alternative: 'Turo applies dynamic prices to listings and allows hosts to customize rates on the calendar.',
     },
     {
-      dimension: 'Payments & Verification',
-      exotiq: 'Direct Stripe Connect payouts, customizable security deposits, and Stripe Identity KYC built in.',
-      alternative: 'Marketplace payout schedules, standardized protection plans, and marketplace-controlled claims.',
+      dimension: 'Payments and verification',
+      exotiq: 'You set deposit rules and use Stripe Connect for payments and Stripe Identity for driver verification.',
+      alternative: 'Guests book through Turo. Hosts choose an earnings plan and receive payouts through the platform.',
     },
     {
-      dimension: 'Turo Calendar Sync?',
-      exotiq: 'No. Exotiq does not sync with Turo or Getaround — designed specifically for direct-booking operators.',
-      alternative: 'Native inside Turo only.',
-    },
-    {
-      dimension: 'Consignment & Fleet Accounting',
-      exotiq: 'Margin tracks per-vehicle P&L, expenses, and partner ACH/Wire splits automatically.',
-      alternative: 'Basic host earnings export; no consignment partner accounting or fleet P&L.',
+      dimension: 'Calendar',
+      exotiq: 'You manage direct reservations in Exotiq. Block any dates reserved through other channels yourself.',
+      alternative: 'Manage marketplace availability and trip dates on your Turo calendar.',
     },
   ]}
-  pillarsHeading="Why established exotic fleets graduate to direct bookings."
+  sources={[
+    { label: 'Turo host earnings', href: 'https://help.turo.com/earnings-and-host-share-r1zDrNlNc' },
+    { label: 'Turo vehicle pricing', href: 'https://help.turo.com/en_us/setting-your-vehicle-price-S12VrVlVc' },
+  ]}
+  pillarsHeading="Run the numbers on your last month."
   pillars={[
     {
-      label: '01 · MARGIN RETENTION',
-      title: 'Stop surrendering 25%+ of every $1,400/day rental',
-      body: 'On a 15-car exotic fleet, marketplace commissions and guest fees drain tens of thousands of dollars per month. Moving repeat clients and paid traffic onto your own exotiq.rent storefront lets you keep the margin while offering renters a cleaner price.',
+      label: '01 · TRIP REVENUE',
+      title: 'Start with actual payouts',
+      body: 'Pick a car and add up what you received for its trips last month. Use trip receipts to account for the plan you chose and any changes in host share.',
     },
     {
-      label: '02 · VIP REPEAT BUSINESS',
-      title: 'Your brand on the storefront, not a commodity grid',
-      body: 'Exotic renters book experiences, reliability, and white-glove concierge delivery. Exotiq gives you AI Studio showroom imagery, your own branded booking link, and a Customers CRM so every VIP books direct next time.',
+      label: '02 · CUSTOMER ACQUISITION',
+      title: 'Estimate the cost of a new renter',
+      body: 'List the channels that already bring you direct inquiries. Include ad spend, referral costs and staff time in your cost per paid reservation.',
     },
     {
-      label: '03 · OPERATIONAL CONTROL',
-      title: 'Run multi-location ops on your own terms',
-      body: 'Set your own security deposit rules, run 4-step timestamped photo check-ins via Mobile Ops Mode, track every insurance and registration expiration in Vault, and manage vehicle partner splits in Margin.',
+      label: '03 · OPERATING COSTS',
+      title: 'Count the costs you take on',
+      body: 'Include the software subscription, payment processing, commercial coverage, driver screening and the work of managing support and disputes.',
     },
     {
-      label: '04 · UPCOMING MARKETPLACE DEMAND',
-      title: 'Built-in path to Drive Exotiq',
-      body: 'As we roll out Drive Exotiq (driveexotiq.com), verified Exotiq operators will also gain curated luxury demand flowing straight into their exotiq.rent booking engine — without sacrificing brand identity.',
+      label: '04 · UTILIZATION',
+      title: 'Test a slower month',
+      body: 'Model how many days you expect to book through your own channels. Repeat the calculation with fewer paid days to see how much demand matters.',
     },
   ]}
-  fitHeading="Deciding between Turo and your own direct fleet OS."
+  fitHeading="Which model fits your fleet today?"
   bestForExotiq={[
-    'Operators with 5+ exotic or luxury vehicles ready to own their customers and eliminate marketplace commissions.',
-    'Former Turo Power Hosts who already have commercial rental insurance and want a true direct booking storefront.',
-    'Fleets attracting direct demand via Instagram, Google, hotel concierges, events, and repeat VIP renters.',
-    'Operators managing investor/consignment vehicles who need clean per-VIN P&L and ACH/Wire partner payouts.',
+    'Your business attracts direct inquiries through your website, ads, hotels or repeat renters.',
+    'Your team can handle the responsibilities of an independent rental business.',
+    'You need per-vehicle reporting and partner payout tracking.',
   ]}
   bestForAlternative={[
-    'Brand-new 1–2 car hosts testing vehicle rental demand for the first time without commercial rental insurance.',
-    'Hosts who rely exclusively on passive peer-to-peer marketplace search traffic and do not want to run direct bookings.',
+    'You rely on marketplace search to put your vehicles in front of guests.',
+    'You prefer handling trips within a marketplace and choosing from its earnings plans.',
   ]}
   relatedLinks={[
-    { label: 'Graduating from Turo to Direct', href: '/solutions/turo-host-software' },
-    { label: 'Best Exotic Car Rental Software', href: '/compare/best-exotic-car-rental-software' },
-    { label: 'Exotiq vs. HQ Rental', href: '/compare/exotiq-vs-hq-rental' },
-    { label: 'Calculate Your Fleet Economics', href: '/pricing' },
+    { label: 'Plan a direct channel', href: '/solutions/turo-host-software/' },
+    { label: 'Buyer’s guide', href: '/compare/best-exotic-car-rental-software/' },
+    { label: 'Exotiq vs. HQ Rental', href: '/compare/exotiq-vs-hq-rental/' },
+    { label: 'Calculate fleet costs', href: '/pricing/' },
   ]}
   faqs={[
     {
       question: 'Does Exotiq sync calendars or listings with Turo or Getaround?',
       answer:
-        'No. Exotiq does not integrate or sync with Turo or Getaround. Exotiq is an independent operating system and direct booking storefront (exotiq.rent) built for fleet operators running their own direct rental business.',
+        'No. Exotiq handles direct bookings on exotiq.rent. If you use multiple channels, manage each calendar separately to prevent double bookings.',
     },
     {
-      question: 'Can I switch from Turo to Exotiq without starting from scratch?',
+      question: 'Can I get help setting up my own rental site?',
       answer:
-        'Yes. During your 30-minute founder walkthrough and onboarding, we help set up your fleet inventory, AI Studio vehicle photos, exotiq.rent booking flow, Stripe Connect payouts, and MotorIQ pricing bands so you can start taking direct bookings quickly.',
+        'Yes. During onboarding, we help set up fleet inventory, AI Studio vehicle photos, the exotiq.rent storefront, Stripe Connect payouts and MotorIQ pricing.',
     },
     {
-      question: 'Does Exotiq provide rental insurance like Turo protection plans?',
+      question: 'Does Exotiq include rental insurance?',
       answer:
-        'Today, operators use their own commercial rental insurance (and track policy compliance in Vault). Automated renter insurance verification and native embedded per-trip insurance are actively on our upcoming roadmap.',
+        'No. Operators arrange their own coverage. Vault tracks policy documents and expirations. Embedded insurance is on the roadmap.',
     },
     {
-      question: 'How much can a 15-car fleet save by booking direct?',
+      question: 'How much does the software cost for a 15-car fleet?',
       answer:
-        'At $1,200/day and 45% utilization across 15 vehicles, even moving half of your volume away from a 25% marketplace cut saves over $30,000 per month — while Exotiq Pro costs $585/month total for all 15 cars.',
+        'At $39 per vehicle on monthly Pro billing, the total is $585 per month. Exotiq charges 0% direct booking commission. Payment processing, marketing and coverage are separate costs. Whether you save money depends on your own demand and expenses.',
     },
   ]}
 />
