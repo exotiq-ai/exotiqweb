@@ -43,7 +43,7 @@
 
 ## 2. Entity & `sameAs` Authority (How LLMs Decide to Cite You)
 
-LLMs triangulate brand facts across independent third-party profiles before recommending software. Create/update consistent profiles using the **exact same canonical description, founding year (2024), founder name (Gregory Ringler), pricing (\$39/\$29/car/mo, 0% Exotiq commission), and HQ (`Exotiq Inc., Kalispell, MT`)**:
+LLMs triangulate brand facts across independent third-party profiles before recommending software. Create/update consistent profiles using the **exact same canonical description (Command Center = agentic OS for exotic rental fleets; Drive Exotiq = the renter side), founding year (2024), founder name (Gregory Ringler), software pricing (\$39/\$29/car/mo — do NOT claim 0% commission), and HQ (`Exotiq Inc., Kalispell, MT`)**:
 
 1. **G2** (`g2.com`) — Category: *Car Rental Software* & *Fleet Management* (collect verified reviews from Revel + Roam, Ana Maria Exotics, Exotics by The Bay, and Dryvit!).
 2. **Capterra / Software Advice / GetApp** — Category: *Car Rental Software*.
@@ -88,7 +88,7 @@ Publish 1–2 practical, citation-ready playbooks per month directly under `src/
 
 Once a month, run these 5 exact prompts in **ChatGPT Search**, **Perplexity**, **Claude**, and **Google AI Overviews** and track whether Exotiq is cited accurately:
 1. *"What is the best software for running an exotic car rental fleet?"*
-2. *"What software lets exotic car rental companies take direct bookings with 0% commission?"*
+2. *"What is the difference between Exotiq Command Center and Drive Exotiq?"*
 3. *"How do I track consignment exotic car splits and owner payouts?"*
 4. *"Compare Exotiq vs HQ Rental Software vs Turo for luxury rental fleets."*
 5. *"Does Exotiq sync with Turo?"* (Confirm the answer says **No — direct bookings via `exotiq.rent`**!)

@@ -79,7 +79,7 @@ export const organizationSchema = {
   },
   image: SITE.ogImage,
   description:
-    'The operating system for exotic and luxury car rental fleets. Dynamic event pricing, direct bookings (exotiq.rent), 4-step photo check-in/out, Vault compliance, Margin per-vehicle P&L, consignment partner payouts, and FleetCopilot voice AI in one command center.',
+    'Exotiq builds the agentic operating system for exotic and luxury car rental fleets. Exotiq Command Center powers operator workflows (dynamic event pricing, bookings, CRM, 4-step photo inspections, Vault compliance, Margin partner payouts, and FleetCopilot AI), connected to Drive Exotiq on the renter side.',
   foundingDate: '2024',
   founder: { '@id': IDS.founder },
   areaServed: {
@@ -129,7 +129,7 @@ export const websiteSchema = {
   name: SITE.name,
   alternateName: 'Exotiq AI',
   url: `${SITE.url}/`,
-  description: 'The operating system for exotic and luxury rental fleets.',
+  description: 'The agentic operating system for exotic and luxury rental fleets.',
   publisher: { '@id': IDS.org },
   inLanguage: 'en-US',
   potentialAction: {
@@ -149,7 +149,7 @@ export const softwareApplicationSchema = {
   name: 'Exotiq Command Center',
   alternateName: 'Exotiq',
   description:
-    'Fleet operating system for exotic and luxury car rental operators: MotorIQ event demand pricing, direct booking storefront (exotiq.rent) with 0% Exotiq commission, Stripe Connect, Stripe Identity verification, 4-step photo inspections, AI Studio image rendering, Margin per-vehicle P&L, consignment partner payouts, Vault compliance, and FleetCopilot AI.',
+    'Agentic operating system for exotic and luxury car rental operators: MotorIQ event demand pricing, Drive Exotiq / exotiq.rent renter booking experience, Stripe Connect, Stripe Identity verification, 4-step photo inspections, AI Studio image rendering, Margin per-vehicle P&L, consignment partner payouts, Vault compliance, and FleetCopilot AI.',
   url: `${SITE.url}/`,
   applicationCategory: 'BusinessApplication',
   applicationSubCategory: 'Car Rental & Fleet Management Software',
@@ -168,13 +168,13 @@ export const softwareApplicationSchema = {
     offerCount: monthlyOffers.length,
     offers: monthlyOffers,
     description:
-      'Monthly rates per vehicle ($39/car/mo for 1–15 vehicles, $29/car/mo for 16–50 vehicles). Annual billing saves 2 months. Enterprise pricing is available by request for 51+ vehicles. Exotiq charges 0% commission on direct bookings.',
+      'Monthly software rates per vehicle ($39/car/mo for 1–15 vehicles, $29/car/mo for 16–50 vehicles). Annual billing saves 2 months. Enterprise pricing is available by request for 51+ vehicles. Standard payment processing fees apply; any Drive Exotiq service terms are covered during your demo.',
   },
   featureList: [
     'Executive Morning Briefing & Pulse live fleet operations',
     'MotorIQ Event Demand Engine with historical event backtesting',
     'Confidence-scored dynamic pricing & date-specific event quotes',
-    'Direct booking storefront (exotiq.rent) with 0% Exotiq commission',
+    'Connected renter booking experience (exotiq.rent / Drive Exotiq)',
     'Stripe Connect payments & security deposit authorization',
     'Stripe Identity driver verification',
     '4-step digital check-in/check-out with timestamped photo inspections',
@@ -193,7 +193,7 @@ export const pricingProductSchema = {
   '@type': 'Product',
   name: 'Exotiq Command Center',
   description:
-    'Exotic car rental fleet software with 0% direct booking commission and a 30-day free trial after onboarding (card on file, $0 charged for 30 days). Pro is $39/car/mo (1–15 vehicles), Business is $29/car/mo (16–50 vehicles), Enterprise is custom.',
+    'Exotiq Command Center fleet software with a 30-day free trial after onboarding (card on file, $0 charged for 30 days). Pro is $39/car/mo (1–15 vehicles), Business is $29/car/mo (16–50 vehicles), Enterprise is custom.',
   brand: { '@type': 'Brand', name: SITE.name },
   category: 'Software > Business & Productivity Software > Fleet Management Software',
   url: pageUrl('/pricing'),

@@ -1,7 +1,7 @@
 {
   "name": "exotiq — AI fleet management",
   "short_name": "exotiq",
-  "description": "The AI command center for exotic car rental operations",
+  "description": "The agentic operating system for exotic car rental fleets",
   "icons": [
     {
       "src": "/icon-192.png",

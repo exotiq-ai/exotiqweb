@@ -52,7 +52,7 @@ const initial = estimateFleet(ROI_DEFAULTS.defaultFleetSize, ROI_DEFAULTS.defaul
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-6 border-b border-black/10" aria-live="polite" aria-atomic="true">
     {[
       ['lift', 'Extra revenue'],
-      ['cost', 'Exotiq cost'],
+      ['cost', 'Software cost'],
       ['net', 'After subscription'],
     ].map(([key, label]) => (
       <div class="flex sm:flex-col justify-between items-baseline gap-2">
@@ -69,7 +69,7 @@ const initial = estimateFleet(ROI_DEFAULTS.defaultFleetSize, ROI_DEFAULTS.defaul
 
   <div class="pt-6 flex flex-wrap items-center justify-between gap-5">
     <p class="text-xs leading-relaxed text-[#52525b] max-w-md">
-      This example applies the rate increase to every rented day over a 365-day year. It assumes unchanged demand and excludes other costs. Actual results vary.
+      This example applies the rate increase to every rented day over a 365-day year. It assumes unchanged demand and excludes payment processing, service fees, and other operating costs. Actual results vary.
     </p>
     <a
       data-fe-cta

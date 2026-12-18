@@ -115,6 +115,18 @@ const forbiddenPatterns = [
     regex: /\b(?:real-time|two-way|2-way|automated)\s+(?:turo|getaround)\s+sync\b/i,
   },
   { label: 'External Google Fonts stylesheet request', regex: /fonts\.googleapis\.com/i },
+  {
+    label: 'Stale 0% commission/fee promise (removed per pricing strategy)',
+    regex: /(?:^|[^0-9])0%\s*(?:<[^>]+>\s*)*(?:exotiq\s+|direct\s+|booking\s+|platform\s+|marketplace\s+)*(?:commission|fee|fees)\b/i,
+  },
+  {
+    label: 'Stale zero/no commission promise (removed per pricing strategy)',
+    regex: /\b(?:zero|no)\s+(?:direct\s+|booking\s+|exotiq\s+|platform\s+)*(?:booking\s+)?commission\b|\bcommission[- ]free\b|\bexotiq\s+(?:takes|charges)\s+(?:no|zero)\s+commission\b/i,
+  },
+  {
+    label: 'Stale "0%" inside Direct booking commission row',
+    regex: /direct booking commission[\s\S]{0,120}(?:^|[^0-9])0%(?![0-9])/i,
+  },
 ];
 
 const origin = 'https://exotiq.ai';
@@ -286,7 +298,7 @@ const llmsTxt = fs.existsSync(path.join(DIST, 'llms.txt')) ? fs.readFileSync(pat
 if (!llmsTxt.includes('consignment-fleet-software') || !llmsTxt.includes('/faq/')) {
   fail('llms.txt: missing newly published /faq/ or consignment-fleet-software references');
 }
-for (const txtName of ['llms.txt', 'llms-full.txt', 'ai-content.txt', 'ai-training-content.txt', 'agents.txt']) {
+for (const txtName of ['llms.txt', 'llms-full.txt', 'ai-content.txt', 'ai-training-content.txt', 'agents.txt', 'rss.xml']) {
   const full = path.join(DIST, txtName);
   if (!fs.existsSync(full)) continue;
   const content = fs.readFileSync(full, 'utf8');
