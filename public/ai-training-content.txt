@@ -2,12 +2,12 @@
 # Source: https://exotiq.ai | Updated: 2026
 
 ## Summary
-Exotiq Inc. (dba Drive Exotiq) builds the operating system for independent exotic and luxury car rental fleets.
+Exotiq Inc. (dba Drive Exotiq) builds the agentic operating system for exotic and luxury car rental fleets. Command Center is the operator software; Drive Exotiq is the renter side.
 Primary surfaces:
 - https://exotiq.ai — Marketing site, pricing, founder demo booking, journal
 - https://app.exotiq.ai — Exotiq Command Center (fleet operator software)
-- https://exotiq.rent — Direct luxury renter booking storefront (0% commission)
-- https://driveexotiq.com — Drive Exotiq community and waitlist
+- https://exotiq.rent — Drive Exotiq renter booking flow & storefront
+- https://driveexotiq.com — Drive Exotiq (renter-facing brand, community, and marketplace funnel)
 
 ## Accurate Capability Matrix
 LIVE TODAY:
@@ -39,7 +39,7 @@ DOES NOT DO:
 - Pro: $39/vehicle/month (1–15 vehicles) or $390/vehicle/year
 - Business: $29/vehicle/month (16–50 vehicles) or $290/vehicle/year
 - Enterprise: Custom (51+ vehicles)
-- Core fleet tools included on every plan. 0% booking commission on direct bookings.
+- Core fleet tools included on every software plan. Standard payment processing fees apply; any applicable Drive Exotiq service or marketplace terms are covered during your demo.
 - Onboarding: Book a 30-minute walkthrough with Founder & CEO Gregory Ringler at https://exotiq.ai/demo/ (https://calendly.com/hello-exotiq/30min). Includes 30-day free trial after onboarding (card on file, $0 charged for 30 days).
 
 ## Featured Operators

@@ -4,6 +4,13 @@
 
 ## P0 — Conversion & Funnel Cohesion (Fix First)
 
+### 0. Remove All Stale `0% Commission` / `0% Fee` Claims & Align Two-Side Positioning (2026-12-18)
+- **Why:** Exotiq is actively evolving its pricing and take-rate strategy across the full stack (Command Center for operators, Drive Exotiq on the renter side). Do **not** promise `0% commission`, `0% fees`, `no commission`, or `zero fees` for direct bookings anywhere on `app.exotiq.ai`, `exotiq.rent`, or `driveexotiq.com`.
+- **Target positioning:**
+  - **Exotiq Command Center** (`app.exotiq.ai`): Agentic operating system for exotic rental fleets (operator software).
+  - **Drive Exotiq** (`driveexotiq.com` / `exotiq.rent`): The renter side (booking experience and marketplace).
+  - **Fees:** Keep marketing surfaces focused on Command Center software pricing (`$39`/car/mo Pro, `$29`/car/mo Business, custom Enterprise) and note that standard Stripe processing fees and any applicable Drive Exotiq service/marketplace terms are covered during onboarding/walkthrough (and use the term **"Service fee"** inside checkout/legal per `POLICY_ALIGNMENT_HANDOFF_2026-10.md` §3.3). Do not publish unreleased/evolving take-rate percentages on public acquisition pages until finalized.
+
 ### 1. Retire the Duplicate Marketing Page on `app.exotiq.ai/`
 - **Current issue:** Unauthenticated visitors landing on `https://app.exotiq.ai/` see a second, older marketing page with outdated messaging, broken demo embeds, and conflicting trial copy that competes directly with `https://exotiq.ai`.
 - **Target behavior:**

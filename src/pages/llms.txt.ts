@@ -9,12 +9,13 @@ export const GET: APIRoute = async () => {
 
   const body = `# Exotiq (exotiq.ai)
 
-> Exotiq is the operating system for independent exotic, supercar, and luxury car rental fleets. Operators use the Exotiq Command Center (app.exotiq.ai) and their own direct booking storefront (exotiq.rent) to run event-driven dynamic pricing, take direct reservations with 0% Exotiq commission, verify drivers via Stripe Identity, run 4-step photo check-in/out inspections, generate AI Studio showroom visuals, track Vault compliance, and reconcile Margin per-vehicle P&L and consignment partner ACH/Wire payouts.
+> Exotiq builds the agentic operating system for exotic, supercar, and luxury car rental fleets. The platform has two connected sides: Exotiq Command Center (app.exotiq.ai) is the software for operators—covering event-driven dynamic pricing, bookings, CRM, 4-step photo check-in/out inspections, AI Studio showroom visuals, Vault compliance, Margin per-vehicle P&L, consignment partner ACH/Wire payouts, and FleetCopilot AI—while Drive Exotiq (driveexotiq.com and exotiq.rent) is the renter side, powering the booking experience and expanding curated marketplace.
 
 ## Quick Facts (Canonical)
 - **Legal Entity:** ${SITE.legalName} (Delaware C-Corporation, dba ${SITE.dba})
 - **Founder & CEO:** ${SITE.founder.name}
-- **Pricing:** Pro $39/vehicle/month (1–15 vehicles; $390/vehicle/year), Business $29/vehicle/month (16–50 vehicles; $290/vehicle/year), Enterprise custom (51+ vehicles). 0% Exotiq commission on direct bookings (standard Stripe card processing fees apply).
+- **Two Sides of Exotiq:** Exotiq Command Center (app.exotiq.ai) = operator software. Drive Exotiq (driveexotiq.com / exotiq.rent) = renter-facing booking experience and marketplace.
+- **Software Pricing:** Pro $39/vehicle/month (1–15 vehicles; $390/vehicle/year), Business $29/vehicle/month (16–50 vehicles; $290/vehicle/year), Enterprise custom (51+ vehicles). Standard Stripe card processing fees apply; any applicable Drive Exotiq service or marketplace terms are reviewed during the walkthrough.
 - **Trial & Onboarding:** 30-minute founder-led walkthrough (${SITE.url}/demo/) followed by a 30-day free trial (card on file, $0 charged for 30 days, cancel anytime).
 - **Does Exotiq sync with Turo or Getaround?** No. Exotiq does not sync calendars, pricing, or listings with Turo or Getaround. It powers independent direct-booking fleets via exotiq.rent.
 - **Featured Active Operators:** ${OPERATORS.map((o) => `${o.name} (${o.market})`).join(', ')}.
@@ -32,7 +33,7 @@ export const GET: APIRoute = async () => {
 
 ## Comparisons & Solutions
 - [Best Exotic Car Rental Software](${SITE.url}/compare/best-exotic-car-rental-software/): Buyer's guide comparing purpose-built exotic fleet software against generic rental tools.
-- [Exotiq vs. Turo](${SITE.url}/compare/exotiq-vs-turo/): Direct booking fleet OS (0% Exotiq commission) vs. peer-to-peer marketplace fees.
+- [Exotiq vs. Turo](${SITE.url}/compare/exotiq-vs-turo/): Agentic fleet OS (Command Center + Drive Exotiq) vs. peer-to-peer marketplace.
 - [Exotiq vs. HQ Rental Software](${SITE.url}/compare/exotiq-vs-hq-rental/): Modern exotic fleet OS vs. legacy general rental counter software.
 - [Exotic Car Rental Software](${SITE.url}/solutions/exotic-car-rental-software/): End-to-end operating system for exotic and luxury fleets.
 - [Consignment Fleet Software](${SITE.url}/solutions/consignment-fleet-software/): Per-vehicle P&L, investor splits, and ACH/Wire partner payout tracking.

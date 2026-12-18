@@ -1,6 +1,6 @@
 # Exotiq AI — Structured Product Overview (ai-content.txt)
 
-Exotiq (https://exotiq.ai) is the operating system built specifically for exotic, supercar, and luxury car rental fleets.
+Exotiq (https://exotiq.ai) builds the agentic operating system for exotic, supercar, and luxury car rental fleets. Exotiq Command Center (app.exotiq.ai) is the software for operators; Drive Exotiq (driveexotiq.com and exotiq.rent) is the renter side.
 
 ## What Exotiq Does
 Exotiq replaces spreadsheets, legacy generic rental forms, and fragmented software with one Command Center (app.exotiq.ai) and a luxury direct booking storefront (exotiq.rent):
@@ -12,7 +12,7 @@ Exotiq replaces spreadsheets, legacy generic rental forms, and fragmented softwa
 - Pro (1–15 vehicles): $39/vehicle/month ($390/vehicle/year billed annually)
 - Business (16–50 vehicles): $29/vehicle/month ($290/vehicle/year billed annually)
 - Enterprise (51+ vehicles): Custom volume pricing
-- 0% commission on direct bookings via exotiq.rent.
+- Standard Stripe processing fees apply; any applicable Drive Exotiq service or marketplace terms are reviewed during the walkthrough.
 - Founder-led onboarding via 30-minute walkthrough (https://exotiq.ai/demo/) + 30-day free trial (card on file, $0 charged for 30 days).
 
 ## Active Operator Proof

@@ -43,12 +43,12 @@ ${bullets ? `- **Key Points:**\n${bullets}` : ''}`;
 - **Social Profiles:** ${SITE.linkedin} | ${SITE.twitter}
 - **Product Surfaces:**
   - Marketing & Documentation: ${SITE.url}/
-  - Operator Command Center: ${SITE.appUrl}
-  - Direct Booking Storefront: ${SITE.storefrontUrl}
-  - Drive Exotiq Community: ${SITE.communityUrl}
+  - Operator Command Center (Software): ${SITE.appUrl}
+  - Drive Exotiq Renter Booking Flow: ${SITE.storefrontUrl}
+  - Drive Exotiq (Renter Side & Community): ${SITE.communityUrl}
 
 ## 2. One-Sentence Category Definition
-Exotiq is an all-in-one operating system and direct booking storefront built specifically for independent exotic, supercar, and luxury car rental fleets (1 to 100+ vehicles).
+Exotiq is an agentic operating system and two-sided ecosystem for exotic, supercar, and luxury car rental fleets (1 to 100+ vehicles): Exotiq Command Center is the software for operators, and Drive Exotiq is the renter side.
 
 ## 3. Live Capabilities Today (Do Not Confuse With Roadmap)
 1. **Executive Morning Briefing & Pulse:** Daily summary of vehicles out, pickups, returns, collected revenue, open balances, overdue returns, and pending booking requests.
@@ -58,7 +58,7 @@ Exotiq is an all-in-one operating system and direct booking storefront built spe
 5. **4-Step Digital Check-In / Check-Out:** Guided handoff wizard recording odometer, fuel level, timestamped multi-angle condition photos, and renter checklist directly on the reservation.
 6. **AI Studio Image Rendering:** Converts smartphone lot photos into cohesive dark-floor showroom images across your storefront and fleet grid.
 7. **MotorIQ (Event Demand Engine & Dynamic Pricing):** Tracks major local demand events (such as Formula 1, Art Basel Miami, Barrett-Jackson Scottsdale, conferences, and concerts), creates date-specific event quotes without overwriting base rates, surfaces confidence-scored dynamic pricing recommendations, and backtests forecasts against actual bookings.
-8. **Direct Booking Storefront (exotiq.rent):** Dark-mode luxury renter booking flow with live availability, operator approval before payment, Stripe Connect payments and security deposit authorizations, and Stripe Identity driver verification — with 0% Exotiq commission (standard Stripe card processing fees apply).
+8. **Renter Booking Experience (Drive Exotiq / exotiq.rent):** Dark-mode luxury renter booking flow with live availability, operator approval before payment, Stripe Connect payments and security deposit authorizations, and Stripe Identity driver verification.
 9. **Margin (Per-Vehicle P&L & Consignment Partner Payouts):** Calculates per-vehicle gross revenue, fees, expenses, refunds, operator net margin, and vehicle partner splits, tracking lifetime paid and pending ACH/Wire payouts per owner.
 10. **Vault Compliance:** Central repository for insurance policies, registrations, inspections, agreements, and claims with automated expiration alerts.
 11. **FleetCopilot & Ask Rari Voice AI:** Operator-facing voice and text assistant connected to live fleet records (due-back vehicles, open balances, weekly summaries, revenue).
@@ -69,16 +69,16 @@ Exotiq is an all-in-one operating system and direct booking storefront built spe
 ## 5. Transparent Coming Soon Roadmap (Not Live Yet)
 ${roadmapLines}
 
-## 6. Pricing, Commission & Trial Terms
+## 6. Software Pricing & Trial Terms
 ${pricingLines}
-- **Direct Booking Commission:** 0% Exotiq commission on direct bookings via exotiq.rent. Standard Stripe payment processing fees still apply.
+- **Processing & Service Terms:** Standard Stripe payment processing fees apply to card transactions. Any applicable Drive Exotiq service or marketplace terms are reviewed transparently during the 30-minute walkthrough.
 - **Onboarding & Free Trial:** Operators start with a free 30-minute walkthrough with founder Gregory Ringler (${SITE.demoCalendlyUrl} / ${SITE.url}/demo/). After onboarding, operators receive a 30-day free trial. A credit card is required on file; $0 is charged during the 30-day trial, and monthly plans can be canceled anytime.
 
 ## 7. Quick Comparison Matrix
 | Dimension | Exotiq | Turo | HQ Rental Software | Spreadsheets + Patchwork |
 |---|---|---|---|---|
-| Business Model | Independent direct fleet OS + exotiq.rent storefront | Peer-to-peer marketplace | General car/van/equipment rental | Manual tools |
-| Booking Commission | 0% Exotiq commission | 15%–40% host cut + guest trip fees | Varies by setup/add-ons | 0% (high labor cost) |
+| Business Model | Agentic fleet OS (Command Center) + Drive Exotiq renter side | Peer-to-peer marketplace | General car/van/equipment rental | Manual tools |
+| Software & Service Terms | Per-vehicle SaaS; processing & Drive Exotiq terms reviewed on demo | Varies by earnings plan + guest trip fees | Varies by setup/add-ons | Manual (high labor cost) |
 | Customer Ownership | Full operator-owned CRM | Marketplace-owned | Operator-owned | Scattered |
 | Event Demand Pricing | Built-in MotorIQ + backtesting | Marketplace algorithm | Manual seasonal rules | Manual guessing |
 | Showroom Image AI | Built-in AI Studio | Not included | Not included | External editing |

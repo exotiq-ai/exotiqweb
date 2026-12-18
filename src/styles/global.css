@@ -205,8 +205,8 @@
 }
 .hero-category::before { content: ''; width: 30px; height: 2px; background: #d4b46a; }
 #hero-title {
-  font-size: clamp(3.55rem, 6.5vw, 6.65rem);
-  line-height: .97;
+  font-size: clamp(2.85rem, 4.7vw, 4.85rem);
+  line-height: .98;
   letter-spacing: -.035em;
 }
 .hero-summary {
@@ -249,13 +249,13 @@
   .hero-photo::after { display: none; }
   .hero-body { position: relative; }
   .hero-summary { max-width: 44ch; }
-  #hero-title { font-size: clamp(2.6rem, 12.6vw, 5.2rem); }
+  #hero-title { font-size: clamp(1.95rem, 9.2vw, 3.85rem); line-height: .99; }
   .hero-category { font-size: 14px; margin-bottom: 1rem; }
 }
 @media (max-width: 680px) {
   .fleet-hero { padding: 112px 5vw 0; }
   .hero-photo { width: 168vw; height: 82vw; margin: -10vw -25vw 0 -56vw; }
-  .hero-summary { font-size: 16px; line-height: 1.5; margin-top: 18px; }
+  .hero-summary { font-size: 15px; line-height: 1.5; margin-top: 16px; }
   .hero-actions { margin-top: 22px; gap: 14px; }
   .hero-actions a { min-height: 48px; font-size: 14px; gap: 6px; }
   .hero-demo { padding: 0 16px; }

@@ -128,10 +128,10 @@ export const PLAN_DIFFERENCES = [
   { feature: 'Vehicles', pro: '1–15', business: '16–50', enterprise: '51+' },
   { feature: 'Locations', pro: 'Up to 2', business: 'Up to 5', enterprise: 'Unlimited' },
   { feature: 'All Core Capabilities', pro: 'Included', business: 'Included', enterprise: 'Included' },
-  { feature: 'Direct Booking Commission', pro: '0%', business: '0%', enterprise: '0%' },
+  { feature: 'Renter Checkout (exotiq.rent)', pro: 'Included', business: 'Included', enterprise: 'Included' },
   { feature: 'Onboarding & Migration', pro: 'Founder-led', business: 'White-glove', enterprise: 'Dedicated team' },
   { feature: 'Support', pro: '24hr chat', business: 'Priority + phone', enterprise: 'Dedicated (1hr)' },
-  { feature: 'Drive Exotiq Marketplace', pro: 'Included at launch', business: 'Included at launch', enterprise: 'Priority placement' },
+  { feature: 'Drive Exotiq Marketplace', pro: 'Eligible at launch', business: 'Eligible at launch', enterprise: 'Priority placement' },
   { feature: 'API & Custom SLA', pro: '—', business: '—', enterprise: 'Included (99.9%)' },
 ] as const;
 
@@ -143,6 +143,11 @@ export interface FAQItem {
 // Single source of truth rendered visibly AND mirrored 1:1 into FAQPage JSON-LD.
 export const CORE_FAQS: FAQItem[] = [
   {
+    question: 'What is the difference between Exotiq Command Center and Drive Exotiq?',
+    answer:
+      'Exotiq Command Center (app.exotiq.ai) is the agentic operating system for fleet operators—handling pricing, bookings, CRM, inspections, compliance, partner payouts, and FleetCopilot AI. Drive Exotiq (driveexotiq.com and exotiq.rent) is the renter side, powering the booking experience and expanding curated marketplace for participating fleets.',
+  },
+  {
     question: 'How do onboarding and the 30-day free trial work?',
     answer:
       'Start by booking a 30-minute walkthrough directly with our founder. We tailor the Command Center to your fleet, help migrate your vehicles and existing records, and activate your 30-day free trial (card on file, $0 charged for 30 days, cancel anytime before the trial ends).',
@@ -150,7 +155,7 @@ export const CORE_FAQS: FAQItem[] = [
   {
     question: 'How does per-vehicle pricing work?',
     answer:
-      'Pro is $39 per vehicle per month for 1–15 vehicles ($390/vehicle/year billed annually). Business drops to $29 per vehicle per month for 16–50 vehicles ($290/vehicle/year billed annually). Enterprise is custom for 51+ vehicles. Every plan includes the core fleet tools and 0% commission on direct bookings. Standard card processing fees apply.',
+      'Command Center software is priced per vehicle: Pro is $39 per vehicle per month for 1–15 vehicles ($390/vehicle/year billed annually), Business is $29 per vehicle per month for 16–50 vehicles ($290/vehicle/year billed annually), and Enterprise is custom for 51+ vehicles. Every plan includes the core fleet tools. Standard payment processing fees apply, and any applicable Drive Exotiq service terms are covered during your walkthrough.',
   },
   {
     question: 'Does Exotiq sync with Turo or Getaround?',
